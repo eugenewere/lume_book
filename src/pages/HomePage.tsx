@@ -2,6 +2,7 @@ import { MetaTags } from "../components/seo/MetaTags";
 import { HomeFAQ } from "../components/features/FAQ";
 import { Testimonials } from "../components/features/Testimonials";
 import { BookTopics } from "../components/features/BookTopics/BookTopics";
+import { PricingTiers } from "../components/features/PricingTiers";
 import { useCallback } from "react";
 import { useDispatch } from "react-redux";
 import { HeroSection } from "../components/features/HeroSection/HeroSection";
@@ -20,6 +21,7 @@ export const HomePage = () => {
       <HeroSection onCreateBook={handleCreateBook} />
       <BookTopics />
       <Testimonials />
+      <PricingTiers />
       <HomeFAQ />
     </>
   );

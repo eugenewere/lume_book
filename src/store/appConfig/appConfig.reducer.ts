@@ -5,6 +5,7 @@ import { appConfigThunkActionsBuilder } from "./appConfig.thunk-builder";
 const initialState: AppConfigState = {
   bookCatalogue: [],
   categories: [],
+  pricingTiers: [],
 };
 
 export const appConfigSlice = createSlice({
