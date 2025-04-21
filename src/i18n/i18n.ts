@@ -5,6 +5,11 @@ import { initReactI18next } from "react-i18next";
 import translationEN from "./locales/en/translation.json";
 import translationES from "./locales/es/translation.json";
 import translationFR from "./locales/fr/translation.json";
+import privacyPolicyEN from "./locales/en/privacy-policy.json";
+import privacyPolicyES from "./locales/es/privacy-policy.json";
+import privacyPolicyFR from "./locales/fr/privacy-policy.json";
+import termsOfServiceEN from "./locales/en/terms-of-service.json";
+import shippingPolicyEN from "./locales/en/shipping-policy.json";
 
 // Define available languages
 export const languages = {
@@ -18,12 +23,17 @@ i18n.use(initReactI18next).init({
   resources: {
     en: {
       translation: translationEN,
+      privacyPolicy: privacyPolicyEN,
+      "shipping-policy": shippingPolicyEN,
+      termsOfService: termsOfServiceEN,
     },
     es: {
       translation: translationES,
+      privacyPolicy: privacyPolicyES,
     },
     fr: {
       translation: translationFR,
+      privacyPolicy: privacyPolicyFR,
     },
   },
   lng: localStorage.getItem("i18nextLng") || "en",

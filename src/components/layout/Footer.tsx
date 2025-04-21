@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
-import { APP_NAME } from "../../constants/app";
+import { APP_NAME, ROUTES } from "../../constants/app";
 import Logo from "../../assets/images/logos/Whimsy_logo_squre_transparent.png";
 
 const footerLinks = {
   legal: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms of Service", href: "/terms" },
-    { label: "Shipping Policy", href: "/shipping" },
-    { label: "FAQ", href: "/faq" },
+    { label: "Privacy Policy", href: ROUTES.PRIVACY_POLICY },
+    { label: "Terms of Service", href: ROUTES.TERMS_OF_SERVICE },
+    { label: "Shipping Policy", href: ROUTES.SHIPPING_POLICY },
+    { label: "FAQ", href: ROUTES.FAQ },
   ],
   social: [
     { label: "Facebook", href: "https://facebook.com" },
@@ -21,8 +21,11 @@ export const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-black text-white">
-      <div className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
+    <footer className="relative bg-black text-white">
+      {/* Gradient overlay at the top of the footer for a smooth transition */}
+      <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent to-black opacity-80"></div>
+
+      <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
         {/* Main content - Column on mobile, Row on desktop */}
         <div className="flex flex-col md:flex-row md:justify-center md:space-x-8 items-center">
           {/* Left side - Brand and subscription */}

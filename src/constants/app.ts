@@ -9,12 +9,16 @@ export const ROUTES = {
   HOME: "/",
   ABOUT: "/about",
   CONTACT: "/contact",
+  SHIPPING_POLICY: "/shipping-policy",
+  PRIVACY_POLICY: "/privacy-policy",
   LOGIN: "/login",
   EDITOR: "/editor",
+  ORDER_COMPLETE: "/order-complete",
+  TERMS_OF_SERVICE: "/terms-of-service",
+  FAQ: "/faq",
 };
 
 export const NAV_LINKS = [
-  { label: "Home", href: ROUTES.HOME },
   { label: "About", href: ROUTES.ABOUT },
   { label: "Contact", href: ROUTES.CONTACT },
 ];

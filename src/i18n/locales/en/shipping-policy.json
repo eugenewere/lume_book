@@ -1,0 +1,58 @@
+{
+  "shippingPolicy": {
+    "title": "Shipping Policy",
+    "lastUpdated": "Last updated: Feb 21, 2025",
+    "introduction": {
+      "title": "Introduction",
+      "text": "This Shipping Policy outlines the terms and conditions for the delivery of physical products ordered through Whimsy-AI.com. By placing an order with us, you agree to the terms described in this policy."
+    },
+    "processingTimes": {
+      "title": "Order Processing Times",
+      "processingTime": "All orders are processed within 1-3 business days after receiving your order confirmation. Custom-printed children's books may require additional processing time of 2-4 business days due to the personalized nature of these products.",
+      "trackingInfo": "You will receive a shipping confirmation email with tracking information once your order has been shipped."
+    },
+    "shippingMethods": {
+      "title": "Shipping Methods and Timeframes",
+      "domestic": {
+        "title": "Domestic Shipping (United States)",
+        "standardShipping": "Standard Shipping: 5-7 business days",
+        "expeditedShipping": "Expedited Shipping: 2-3 business days",
+        "priorityShipping": "Priority Shipping: 1-2 business days"
+      },
+      "international": {
+        "title": "International Shipping",
+        "deliveryTime": "We ship to most countries worldwide. International orders typically arrive within 7-21 business days, depending on the destination country and local customs procedures.",
+        "customsFees": "Please note that any customs fees, taxes, or duties are the responsibility of the recipient and are not included in our shipping charges."
+      }
+    },
+    "shippingRates": {
+      "title": "Shipping Rates",
+      "rateInfo": "Shipping rates vary based on the weight of your order, the shipping method selected, and your delivery location. The exact shipping cost will be calculated and displayed during checkout before payment is processed.",
+      "freeShipping": "Orders over $50 qualify for free standard shipping within the United States."
+    },
+    "trackingOrders": {
+      "title": "Tracking Your Order",
+      "trackingInfo": "Once your order ships, you will receive a shipping confirmation email with a tracking number and instructions on how to track your package. You can also view your order status by logging into your account on our website."
+    },
+    "deliveryIssues": {
+      "title": "Delivery Issues",
+      "reportingIssues": "If you experience any issues with your delivery, such as damaged packages, incorrect items, or missing products, please contact our customer support team within 7 days of receiving your order.",
+      "lostPackages": "In the rare event that your package is lost or significantly delayed, please contact us, and we will work with the shipping carrier to resolve the issue or arrange for a replacement."
+    },
+    "returnsAndExchanges": {
+      "title": "Returns and Exchanges",
+      "returnPolicy": "Please refer to our separate Return Policy for detailed information about returns, exchanges, and refunds. Generally, we accept returns of non-personalized items within 30 days of delivery.",
+      "customItems": "Due to the personalized nature of our custom children's books, these items are non-returnable unless they arrive damaged or defective."
+    },
+    "changes": {
+      "title": "Changes to This Shipping Policy",
+      "text": "We reserve the right to modify this Shipping Policy at any time. Changes will be effective immediately upon posting to our website. We encourage you to review this policy regularly to stay informed about our shipping practices."
+    },
+    "contactUs": {
+      "title": "Contact Us",
+      "text": "If you have any questions about our shipping policy or need assistance with an order, please don't hesitate to contact our customer support team.",
+      "email": "Email: support@whimsy-ai.com",
+      "whatsapp": "WhatsApp: +1-415-523-8886"
+    }
+  }
+}

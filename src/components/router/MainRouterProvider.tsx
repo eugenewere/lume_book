@@ -4,22 +4,25 @@ import { EditorLayout } from "../layout/EditorLayout";
 import { ProtectedRoute } from "../layout/ProtectedRoute";
 import { HomePage } from "../../pages/HomePage";
 import { NotFoundPage } from "../../pages/NotFoundPage";
-import { TestPage } from "../../pages/TestPage";
 import { LoginPage } from "../../pages/LoginPage";
 import { EditorPage } from "../../pages/EditorPage";
 import { OrderCompletePage } from "../../pages/OrderCompletePage";
+import { PrivacyPolicyPage } from "../../pages/PrivacyPolicyPage";
+import { TermsOfServicePage } from "../../pages/TermsOfServicePage";
 import { RoutesWrapper } from "./RouterWrapper/RouterWrapper";
+import { ShippingPolicyPage } from "../../pages/ShippingPolicyPage";
+import { ROUTES } from "../../constants/app";
 
 // AppRoutes contains just the route definitions
 const AppRoutes = () => {
   return (
     <Routes>
       {/* Auth routes - outside main layout */}
-      <Route path="login" element={<LoginPage />} />
+      <Route path={ROUTES.LOGIN} element={<LoginPage />} />
 
       {/* Editor page - custom layout with footer but no header */}
       <Route
-        path="editor"
+        path={ROUTES.EDITOR}
         element={
           <EditorLayout>
             <EditorPage />
@@ -28,7 +31,7 @@ const AppRoutes = () => {
       />
 
       <Route
-        path="/"
+        path={ROUTES.HOME}
         element={
           <Layout>
             <Outlet />
@@ -38,10 +41,19 @@ const AppRoutes = () => {
         <Route index element={<HomePage />} />
 
         {/* Order complete page */}
-        <Route path="order-complete" element={<OrderCompletePage />} />
+        <Route path={ROUTES.ORDER_COMPLETE} element={<OrderCompletePage />} />
 
-        {/* Test page for Tailwind */}
-        <Route path="test" element={<TestPage />} />
+        {/* Privacy Policy page */}
+        <Route path={ROUTES.PRIVACY_POLICY} element={<PrivacyPolicyPage />} />
+
+        {/* Shipping Policy page */}
+        <Route path={ROUTES.SHIPPING_POLICY} element={<ShippingPolicyPage />} />
+
+        {/* Terms of Service page */}
+        <Route
+          path={ROUTES.TERMS_OF_SERVICE}
+          element={<TermsOfServicePage />}
+        />
 
         {/* Protected routes example */}
         <Route

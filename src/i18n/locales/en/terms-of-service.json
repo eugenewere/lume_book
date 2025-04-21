@@ -1,0 +1,46 @@
+{
+  "termsOfService": {
+    "title": "Terms of Service",
+    "lastUpdated": "Last updated: Feb 21, 2025",
+    "introduction": {
+      "title": "Introduction",
+      "content": "Welcome to Whimsy-AI.com, owned and operated by Whimsy-AI LLC (\"we,\" \"us,\" or \"our\"). By accessing or using our website, app, or any of our services (collectively, the \"Services\"), you agree to these Terms of Service (\"Terms\"). These Terms apply to all users of our Services. Please read them carefully. By accessing or using the Services, you represent that you are at least 18 years old."
+    },
+    "accountRegistration": {
+      "title": "Account Registration",
+      "oneAccountPerUser": "Each individual user may create only one account. You are responsible for maintaining the security of your account and ensuring that your account information is accurate and up-to-date.",
+      "passwordSecurity": "We recommend creating a strong password to protect your account. Please keep your password confidential and notify us immediately of any unauthorized access."
+    },
+    "usageOfServices": {
+      "title": "Usage of Services",
+      "description": "Our Services are intended to provide AI-driven tools, content, and functionalities. You agree to use our Services lawfully and responsibly. This includes not attempting to gain unauthorized access, disrupt service, or use the platform for purposes other than those intended."
+    },
+    "intellectualProperty": {
+      "title": "Intellectual Property",
+      "serviceContent": "All content, including text, graphics, logos, images, and software (collectively, \"Content\"), is the intellectual property of Whimsy-AI LLC or its licensors. You are not permitted to reproduce, distribute, modify, or create derivative works from our Content without express written permission.",
+      "userContent": "By uploading or submitting any content (such as text, images, or other materials) to Whimsy-AI.com, you grant us a non-exclusive, royalty-free, worldwide license to use, reproduce, modify, and display your content solely for the purpose of providing and improving our Services. You warrant that you have all necessary rights to grant this license."
+    },
+    "limitationOfLiability": {
+      "title": "Limitation of Liability",
+      "content": "To the fullest extent permitted by law, Whimsy-AI LLC's liability for any claims arising from your use of our Services will be limited to the amount you have paid to us, if any, in the 12 months preceding the incident. We will not be liable for indirect, incidental, special, or consequential damages of any kind arising out of or in connection with these Terms, the Services, or the inability to use the Services."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "content": "Please refer to our Privacy Policy for information about how we collect, use, and share your personal information. By using the Services, you consent to our collection and use of your data as described in our Privacy Policy."
+    },
+    "governingLaw": {
+      "title": "Governing Law",
+      "content": "These Terms and any disputes arising from your use of our Services will be governed by the laws of the State of California, USA, without regard to its conflict of law principles."
+    },
+    "amendments": {
+      "title": "Amendments",
+      "content": "We reserve the right to amend these Terms at any time. If we make significant changes, we will notify you via email or through a notification on our website or app. Your continued use of the Services after such modifications constitutes your acceptance of the updated Terms."
+    },
+    "contactInformation": {
+      "title": "Contact Information",
+      "email": "support@whimsy-ai.com",
+      "phone": "+1 (415) 523-8886",
+      "content": "If you have any questions, concerns, or need support regarding these Terms or our Services, please reach out via email or phone."
+    }
+  }
+}

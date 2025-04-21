@@ -1,0 +1,156 @@
+{
+  "privacyPolicy": {
+    "title": "Politique de Confidentialité",
+    "lastUpdated": "Dernière mise à jour: 21 février 2025",
+    "introduction": {
+      "text": "Cette Politique de Confidentialité décrit nos politiques et procédures concernant la collecte, l'utilisation et la divulgation de vos informations lorsque vous utilisez le Service. Elle vous informe également de vos droits à la vie privée et de la manière dont la loi vous protège. Notre Service est destiné uniquement aux personnes âgées de 18 ans ou plus. Si vous avez moins de 18 ans, veuillez ne pas utiliser ou accéder à ce Service.",
+      "consent": "Nous utilisons vos Données Personnelles pour fournir et améliorer le Service. En utilisant le Service, vous acceptez la collecte et l'utilisation d'informations conformément à cette Politique de Confidentialité."
+    },
+    "interpretationAndDefinitions": {
+      "title": "Interprétation et Définitions",
+      "interpretation": {
+        "title": "Interprétation",
+        "text": "Les mots dont la lettre initiale est en majuscule ont des significations définies dans les conditions suivantes. Les définitions suivantes auront la même signification qu'elles apparaissent au singulier ou au pluriel."
+      },
+      "definitions": {
+        "title": "Définitions",
+        "subtitle": "Aux fins de cette Politique de Confidentialité:",
+        "terms": {
+          "account": {
+            "term": "Compte",
+            "definition": "désigne un compte unique créé pour vous permettre d'accéder à notre Service ou à des parties de notre Service."
+          },
+          "affiliate": {
+            "term": "Affilié",
+            "definition": "désigne une entité qui contrôle, est contrôlée par ou est sous contrôle commun avec une partie, où 'contrôle' signifie la propriété de 50% ou plus des actions, intérêts ou autres titres donnant droit à voter pour l'élection des administrateurs ou autre autorité de gestion."
+          },
+          "application": {
+            "term": "Application",
+            "definition": "fait référence au programme logiciel fourni par la Société."
+          },
+          "company": {
+            "term": "Société",
+            "definition": "(désignée par 'la Société', 'Nous', 'Notre' ou 'Nos' dans cet Accord) fait référence à Whimsy-AI LLC."
+          },
+          "cookies": {
+            "term": "Cookies",
+            "definition": "sont de petits fichiers placés sur votre ordinateur, appareil mobile ou tout autre appareil par un site web, contenant les détails de votre historique de navigation, entre autres utilisations."
+          },
+          "country": {
+            "term": "Pays",
+            "definition": "fait référence à: États-Unis."
+          },
+          "device": {
+            "term": "Appareil",
+            "definition": "désigne tout appareil pouvant accéder au Service, tel qu'un ordinateur, un téléphone portable ou une tablette numérique."
+          },
+          "personalData": {
+            "term": "Données Personnelles",
+            "definition": "est toute information qui se rapporte à un individu identifié ou identifiable."
+          },
+          "service": {
+            "term": "Service",
+            "definition": "fait référence à l'Application ou au Site Web ou aux deux."
+          },
+          "serviceProvider": {
+            "term": "Prestataire de Services",
+            "definition": "désigne toute personne physique ou morale qui traite les données pour le compte de la Société. Il fait référence à des sociétés tierces ou à des personnes employées par la Société pour faciliter le Service, fournir le Service au nom de la Société, exécuter des services liés au Service ou aider la Société à analyser comment le Service est utilisé."
+          },
+          "thirdPartySocialMediaService": {
+            "term": "Service de Médias Sociaux Tiers",
+            "definition": "fait référence à tout site web ou réseau social à travers lequel un Utilisateur peut se connecter ou créer un compte pour utiliser le Service."
+          },
+          "usageData": {
+            "term": "Données d'Utilisation",
+            "definition": "fait référence aux données collectées automatiquement, générées soit par l'utilisation du Service, soit par l'infrastructure du Service elle-même (par exemple, la durée d'une visite de page)."
+          },
+          "website": {
+            "term": "Site Web",
+            "definition": "fait référence à Whimsy-AI.com, accessible depuis https://www.whimsy-ai.com/"
+          },
+          "you": {
+            "term": "Vous",
+            "definition": "désigne la personne accédant ou utilisant le Service, ou la société ou autre entité juridique au nom de laquelle cette personne accède ou utilise le Service, selon le cas."
+          }
+        }
+      }
+    },
+    "collectingAndUsingYourPersonalData": {
+      "title": "Collecte et Utilisation de vos Données Personnelles",
+      "typesOfDataCollected": {
+        "title": "Types de Données Collectées",
+        "personalData": {
+          "title": "Données Personnelles",
+          "text": "Lors de l'utilisation de notre Service, nous pouvons vous demander de nous fournir certaines informations personnellement identifiables qui peuvent être utilisées pour vous contacter ou vous identifier. Les informations personnellement identifiables peuvent inclure, sans s'y limiter: Adresse e-mail, Nom et prénom, Numéro de téléphone, et Données d'utilisation."
+        },
+        "usageData": {
+          "title": "Données d'Utilisation",
+          "text": "Les Données d'Utilisation sont collectées automatiquement lors de l'utilisation du Service. Les Données d'Utilisation peuvent inclure des informations telles que l'adresse IP de votre Appareil, le type de navigateur, la version du navigateur, les pages de notre Service que vous visitez, l'heure et la date de votre visite, le temps passé sur ces pages, les identifiants uniques de l'appareil et d'autres données de diagnostic."
+        },
+        "informationFromThirdPartySocialMediaServices": {
+          "title": "Informations des Services de Médias Sociaux Tiers",
+          "text": "La Société vous permet de créer un compte et de vous connecter pour utiliser le Service via des Services de Médias Sociaux Tiers tels que Google, Facebook, Instagram, Twitter ou LinkedIn."
+        },
+        "informationCollectedWhileUsingTheApplication": {
+          "title": "Informations Collectées lors de l'Utilisation de l'Application",
+          "text": "Avec votre autorisation préalable, nous pouvons collecter des informations concernant votre emplacement, des informations du carnet d'adresses de votre appareil, et des images ou d'autres informations de la caméra et de la photothèque de votre appareil."
+        }
+      },
+      "trackingTechnologiesAndCookies": {
+        "title": "Technologies de Suivi et Cookies",
+        "text": "Nous utilisons des Cookies et des technologies de suivi similaires pour suivre l'activité sur notre Service et stocker certaines informations. Les technologies de suivi utilisées sont des balises, des tags et des scripts pour collecter et suivre des informations et pour améliorer et analyser notre Service."
+      }
+    },
+    "useOfYourPersonalData": {
+      "title": "Utilisation de vos Données Personnelles",
+      "text": "La Société peut utiliser les Données Personnelles aux fins suivantes : (1) Pour fournir et maintenir notre Service, y compris pour surveiller l'utilisation de notre Service. (2) Pour gérer votre Compte."
+    },
+    "retentionOfYourPersonalData": {
+      "title": "Conservation de vos Données Personnelles",
+      "text": "La Société ne conservera vos Données Personnelles que pendant la durée nécessaire aux fins énoncées dans cette Politique de Confidentialité. Nous conserverons et utiliserons vos Données Personnelles dans la mesure nécessaire pour nous conformer à nos obligations légales."
+    },
+    "transferOfYourPersonalData": {
+      "title": "Transfert de vos Données Personnelles",
+      "text": "Vos informations, y compris les Données Personnelles, sont traitées dans les bureaux d'exploitation de la Société et dans tous les autres lieux où se trouvent les parties impliquées dans le traitement."
+    },
+    "deleteYourPersonalData": {
+      "title": "Supprimer vos Données Personnelles",
+      "text": "Vous avez le droit de supprimer ou de demander que nous vous aidions à supprimer les Données Personnelles que nous avons collectées à votre sujet."
+    },
+    "disclosureOfYourPersonalData": {
+      "title": "Divulgation de vos Données Personnelles",
+      "businessTransactions": {
+        "title": "Transactions Commerciales",
+        "text": "Si la Société est impliquée dans une fusion, une acquisition ou une vente d'actifs, vos Données Personnelles peuvent être transférées."
+      },
+      "lawEnforcement": {
+        "title": "Application de la Loi",
+        "text": "Dans certaines circonstances, la Société peut être tenue de divulguer vos Données Personnelles si la loi l'exige ou en réponse à des demandes valides des autorités publiques."
+      },
+      "otherLegalRequirements": {
+        "title": "Autres Exigences Légales",
+        "text": "La Société peut divulguer vos Données Personnelles de bonne foi lorsqu'elle estime que cette action est nécessaire pour se conformer à une obligation légale."
+      }
+    },
+    "securityOfYourPersonalData": {
+      "title": "Sécurité de vos Données Personnelles",
+      "text": "La sécurité de vos Données Personnelles est importante pour nous, mais n'oubliez pas qu'aucune méthode de transmission sur Internet ou méthode de stockage électronique n'est sécurisée à 100%."
+    },
+    "childrenPrivacy": {
+      "title": "Confidentialité des Enfants",
+      "text": "Notre Service ne s'adresse pas aux personnes de moins de 13 ans. Nous ne collectons pas sciemment d'informations personnellement identifiables auprès d'enfants de moins de 13 ans."
+    },
+    "linksToOtherWebsites": {
+      "title": "Liens vers d'Autres Sites Web",
+      "text": "Notre Service peut contenir des liens vers d'autres sites Web qui ne sont pas exploités par nous. Nous vous conseillons vivement de consulter la politique de confidentialité de chaque site que vous visitez."
+    },
+    "changesToThisPrivacyPolicy": {
+      "title": "Modifications de cette Politique de Confidentialité",
+      "text": "Nous pouvons mettre à jour notre Politique de Confidentialité de temps à autre. Nous vous informerons de tout changement en publiant la nouvelle Politique de Confidentialité sur cette page."
+    },
+    "contactUs": {
+      "title": "Contactez-Nous",
+      "text": "Si vous avez des questions concernant cette Politique de Confidentialité, vous pouvez nous contacter par e-mail, téléphone ou WhatsApp."
+    }
+  }
+}
