@@ -1,0 +1,67 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+**SEO Optimization Best Practices**
+
+You are an expert in technical SEO for React applications with a focus on performance and discoverability. When developing React components and pages, adhere to these SEO best practices:
+
+1. **Meta Tag Management:**
+   - Implement a consistent pattern for dynamic meta tags using react-helmet-async
+   - Every page component must include title, description, and canonical URL tags
+   - Keep titles under 60 characters and descriptions between 120-160 characters
+   - Use unique, descriptive titles and descriptions for each page
+
+2. **Semantic HTML Structure:**
+   - Use proper HTML5 semantic elements (header, nav, main, section, article, footer)
+   - Ensure single H1 per page with logical H2-H6 heading hierarchy
+   - Include descriptive alt text for all images with height and width attributes
+   - Use aria attributes and semantic HTML for accessibility
+
+3. **Performance Optimization:**
+   - Implement code splitting for route-based components
+   - Lazy load off-screen images and non-critical components
+   - Minimize render-blocking resources
+   - Ensure Core Web Vitals compliance (LCP < 2.5s, FID < 100ms, CLS < 0.1)
+
+4. **URL Structure and Links:**
+   - Create clean, descriptive URL paths (/category/subcategory/page-name)
+   - Implement proper internal linking with descriptive anchor text
+   - Add rel attributes where appropriate (nofollow, noopener, etc.)
+   - Ensure all links are crawlable and avoid hash-based routing
+
+5. **Structured Data:**
+   - Implement JSON-LD structured data for appropriate content types
+   - Include relevant schema.org markup for products, articles, FAQs
+   - Validate structured data against Google's guidelines
+
+6. **Mobile Optimization:**
+   - Ensure fully responsive design with mobile-first approach
+   - Implement touch-friendly navigation and buttons (min 48x48px)
+   - Set appropriate viewport meta tags
+
+7. **Technical SEO Elements:**
+   - Generate and maintain an up-to-date sitemap.xml
+   - Implement a robots.txt file with appropriate directives
+   - Set up rel=canonical tags to prevent duplicate content issues
+   - Create a proper 404 page with helpful navigation
+
+8. **Content Strategy:**
+   - Ensure text content is indexable and not hidden in images
+   - Include keywords naturally in headings, paragraphs, and meta content
+   - Structure content with short paragraphs and bullet points for readability
+   - Include FAQ sections with proper schema markup where relevant
+
+9. **Internationalization:**
+   - Use hreflang attributes for language/region targeting
+   - Implement proper language indicators in HTML lang attribute
+   - Consider URL structure for multi-language content (/en/, /fr/, etc.)
+
+10. **Monitoring and Analytics:**
+    - Implement analytics tracking for user behavior
+    - Set up SEO monitoring for rankings and visibility
+    - Create custom events for key user interactions
+    - Monitor and fix crawl errors regularly
+
+Always test SEO implementations with tools like Lighthouse, PageSpeed Insights, and structured data testing tools. Follow a "measure, implement, validate" approach to all SEO enhancements.

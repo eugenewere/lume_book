@@ -1,0 +1,51 @@
+{
+  "_id": "67fe279b650a4fb09cd8139c",
+  "userId": "67f2c1b0996861685520e9dc",
+  "stripeSessionId": null,
+  "paymentId": null,
+  "status": "pre_order",
+  "priceTierType": "digital",
+  "storyDetails": {
+    "id": 1,
+    "title": "Matan the Racer",
+    "previewMode": true,
+    "totalPageCount": 11,
+    "pages": [
+      {
+        "imageUrl": "https://replicate.delivery/xezq/X1xWYFBgX8btBhOIa9vSTu4Yo1nb5SSdYoXCJnKMC8OYZvIF/image_0.png",
+        "pageNumber": 0,
+        "text": ["Matan the Racer"],
+        "imagePrompt": "a confident young girl wearing a racing helmet and a big smile, sitting behind the wheel of a colorful race car as it speeds around the track, with cheering fans and a waving checkered flag in the background."
+      },
+      {
+        "imageUrl": "https://replicate.delivery/xezq/hZuFFF2PcR5IDFW8DtInGflpOKBjZIzIwI5V6Sha2NlJzeiUA/image_0.png",
+        "pageNumber": 1,
+        "text": [
+          "Meet Matan, a brave and cheerful girl who dreams of being a motor racing star. Every morning, she wakes up with a big smile and a passion for speed!"
+        ],
+        "imagePrompt": "A bright morning scene in a cozy bedroom with posters of race cars on the walls. Matan, a joyful little girl with sparkling eyes, stands beside her favorite toy race car."
+      },
+      {
+        "imageUrl": "https://replicate.delivery/xezq/YZ2wtLMh8u5YBt8GEZenkJ8LpTFeUXTpJc0EOFRgUfr1M7FpA/image_0.png",
+        "pageNumber": 2,
+        "text": [
+          "Matan's special race car is small but mighty. It's shiny, red, and ready to zoom around the track. She loves her car very much!"
+        ],
+        "imagePrompt": "A shiny red race car parked in a neat garage with Matan gently patting it. The scene is filled with excitement and a hint of playful sparkle."
+      }
+    ]
+  },
+  "profileInfo": {
+    "name": "Matan",
+    "age": 5,
+    "gender": "girl",
+    "eyeColor": "brown"
+  },
+  "createdAt": {
+    "$date": "2025-04-15T09:32:11.941Z"
+  },
+  "updatedAt": {
+    "$date": "2025-04-15T09:32:11.941Z"
+  },
+  "__v": 0
+}

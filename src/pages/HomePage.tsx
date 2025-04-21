@@ -1,0 +1,26 @@
+import { MetaTags } from "../components/seo/MetaTags";
+import { HomeFAQ } from "../components/features/FAQ";
+import { Testimonials } from "../components/features/Testimonials";
+import { BookTopics } from "../components/features/BookTopics/BookTopics";
+import { useCallback } from "react";
+import { useDispatch } from "react-redux";
+import { HeroSection } from "../components/features/HeroSection/HeroSection";
+import { flowsActions } from "../store/flows/flows.actions";
+
+export const HomePage = () => {
+  const dispatch = useDispatch();
+
+  const handleCreateBook = useCallback(() => {
+    dispatch(flowsActions.startBookCreation());
+  }, []);
+
+  return (
+    <>
+      <MetaTags />
+      <HeroSection onCreateBook={handleCreateBook} />
+      <BookTopics />
+      <Testimonials />
+      <HomeFAQ />
+    </>
+  );
+};

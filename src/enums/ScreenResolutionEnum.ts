@@ -1,0 +1,7 @@
+export enum ScreenResolutionEnum {
+  SCREEN_SM_MAX = 601,
+  SCREEN_MD_MAX = 901,
+  SCREEN_LG_MAX = 1281,
+  SCREEN_XL_MAX = 1921,
+  SCREEN_UNLIMITED_MAX = 9999,
+}

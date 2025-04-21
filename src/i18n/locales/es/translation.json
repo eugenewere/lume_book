@@ -1,0 +1,29 @@
+{
+  "app": {
+    "name": "Aplicación React Moderna",
+    "description": "Una aplicación React moderna con TypeScript y Tailwind CSS"
+  },
+  "navigation": {
+    "home": "Inicio",
+    "about": "Nosotros",
+    "contact": "Contacto",
+    "getStarted": "Comenzar"
+  },
+  "home": {
+    "title": "Bienvenido a la Aplicación React Moderna",
+    "subtitle": "Un kit de inicio de React con todas las funciones con TypeScript y Tailwind CSS",
+    "cta": "Comenzar"
+  },
+  "footer": {
+    "copyright": "© {{year}} Aplicación React Moderna. Todos los derechos reservados."
+  },
+  "notFound": {
+    "title": "Página No Encontrada",
+    "message": "Lo sentimos, la página que estás buscando no existe.",
+    "goHome": "Volver al inicio"
+  },
+  "errors": {
+    "somethingWrong": "Algo salió mal",
+    "tryAgain": "Intentar de nuevo"
+  }
+}

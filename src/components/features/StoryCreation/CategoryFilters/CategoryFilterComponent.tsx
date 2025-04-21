@@ -1,0 +1,98 @@
+import React, { useEffect } from "react";
+import { Button } from "../../../ui/Button";
+import { StoryOption } from "../StorySelectionStep";
+import { BookTopicT } from "../../../../models/bookTopic.model";
+
+interface CategoryFilterComponentProps {
+  storyOptions: StoryOption[];
+  bookTopics: BookTopicT[];
+  selectedCategory: string;
+  setSelectedCategory: (category: string) => void;
+  setFilteredStories: (stories: StoryOption[]) => void;
+  setAnimateCards: (animate: boolean) => void;
+}
+
+export const CategoryFilterComponent: React.FC<
+  CategoryFilterComponentProps
+> = ({
+  storyOptions,
+  bookTopics,
+  selectedCategory,
+  setSelectedCategory,
+  setFilteredStories,
+  setAnimateCards,
+}) => {
+  // Make sure the initial filter is applied correctly
+  useEffect(() => {
+    if (selectedCategory === "all") {
+      setFilteredStories(storyOptions);
+    } else {
+      handleCategorySelect(selectedCategory);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Handle category selection
+  const handleCategorySelect = (category: string) => {
+    setSelectedCategory(category);
+
+    // Filter stories based on the selected category
+    if (category === "all") {
+      setFilteredStories(storyOptions);
+    } else {
+      // Find the selected topic
+      const selectedTopic = bookTopics.find(
+        (topic) => topic.category === category
+      );
+
+      // If topic has no books, show empty state
+      if (!selectedTopic || selectedTopic.books.length === 0) {
+        setFilteredStories([]);
+      } else {
+        // Filter stories by the selected category
+        const filtered = storyOptions.filter(
+          (story) => story.category === category
+        );
+        setFilteredStories(filtered);
+      }
+    }
+
+    // Trigger animation
+    setAnimateCards(false);
+    setTimeout(() => setAnimateCards(true), 50);
+  };
+
+  return (
+    <div className="mb-8">
+      <h3 className="text-lg font-medium text-white mb-4">Story Categories:</h3>
+      <div className="flex flex-wrap gap-3">
+        <Button
+          onClick={() => handleCategorySelect("all")}
+          variant={selectedCategory === "all" ? "primary" : "secondary"}
+          className={`rounded-full text-sm py-2 px-5 transition-all duration-200 ${
+            selectedCategory === "all" ? "ring-2 ring-amber-300/70" : ""
+          }`}
+        >
+          All Categories
+        </Button>
+
+        {bookTopics.map((topic) => (
+          <Button
+            key={topic._id}
+            onClick={() => handleCategorySelect(topic.category)}
+            variant={
+              selectedCategory === topic.category ? "primary" : "secondary"
+            }
+            className={`rounded-full text-sm py-2 px-5 transition-all duration-200 ${
+              selectedCategory === topic.category
+                ? "ring-2 ring-amber-300/70"
+                : ""
+            }`}
+          >
+            {topic.title}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+};

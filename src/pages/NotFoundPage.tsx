@@ -1,0 +1,62 @@
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { MetaTags } from "../components/seo/MetaTags";
+import { Button } from "../components/ui/Button";
+import whimsyLogo from "../assets/images/logos/Whimsy_logo_squre_transparent_2.png";
+
+export const NotFoundPage = () => {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <MetaTags
+        title={t("notFound.title")}
+        description={t("notFound.message")}
+        noIndex={true}
+      />
+      <div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 px-4 py-16 text-center">
+        <div className="max-w-md">
+          <h1 className="mb-6 text-3xl font-bold text-primary-400">
+            Oops! Something went wonky!
+          </h1>
+
+          <div className="mb-6">
+            <img
+              src={whimsyLogo}
+              alt="Whimsy AI Mascot"
+              className="mx-auto h-32 w-32"
+            />
+          </div>
+
+          <div className="mb-8 rounded-lg bg-gray-800 p-6 text-left">
+            <p className="mb-4 text-lg text-white">
+              Our magical robots are having a little hiccup! Don't worry, it
+              happens to the best of us.
+            </p>
+            <p className="text-gray-300">
+              You can try going back home. If the problem continues, our
+              friendly support team would love to help!
+            </p>
+          </div>
+
+          <div className="mb-8 rounded-lg bg-gray-800 p-6 text-left">
+            <div className="mb-2">
+              <span className="mr-2 text-primary-400">WhatsApp:</span>
+              <span className="text-white">+1-415-523-8886</span>
+            </div>
+            <div>
+              <span className="mr-2 text-primary-400">Email:</span>
+              <span className="text-white">support@Whimsy-AI.com</span>
+            </div>
+          </div>
+
+          <Link to="/">
+            <Button size="lg" className="w-full sm:w-auto">
+              Back to Homepage
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </>
+  );
+};

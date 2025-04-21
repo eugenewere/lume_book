@@ -1,0 +1,106 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+📚 AI Children’s Book Creator — Project Overview & Instructions
+🧠 Project Summary
+This web app allows users to create personalized children's books using AI-generated images of their child. The process includes story selection, input of child-specific traits, photo upload, and AI-powered cover image generation. The final book is delivered as a downloadable PDF, with an option to order a printed version.
+
+🛠 Tech Stack
+Layer	Tech
+Frontend	React + TypeScript
+Backend	Node.js + TypeScript
+Database	MongoDB
+Image Gen	Replicate API
+Cloud Storage	AWS S3
+Deployment	AWS / Vercel (optional)
+Payments Stripe
+PDF Generation	Custom Node Service or External Lib
+🧭 App Flow
+User Signup/Login
+
+Auth via email/password (or social login integration)
+
+JWT/session-based authentication
+
+Story Selection
+
+Display a list/grid of available story templates
+
+User selects a story to personalize
+
+Child Details Form
+
+Input fields: name, age, hairstyle, eye color, etc.
+
+Image upload field for child's photo
+
+AI Image Generation
+
+Upload image to backend
+
+Backend sends image + metadata to Replicate API
+
+Receive generated image and store in S3
+
+Book Preview and Finalization
+
+Render a live preview of the book with custom images and child data
+
+Allow user to confirm and generate final PDF
+
+Download / Print
+
+Option to download PDF
+
+Optional integration with a print-on-demand service for physical books
+
+⚙️ Backend Responsibilities
+Handle user authentication and sessions
+
+Process and sanitize form data
+
+Manage file uploads (image of the child)
+
+Integrate with Replicate for image generation
+
+Store generated assets securely in AWS S3
+
+Generate and serve PDFs
+
+Handle book order logic (digital/physical)
+
+🎨 Frontend Responsibilities
+Responsive and mobile-friendly UI
+
+Flow: Onboarding → Story Picker → Form → Image Upload → Preview → Final Book
+
+Form validation (e.g. using react-hook-form + zod)
+
+Show progress/spinner during AI generation
+
+Display previews with generated images
+
+Payment and download/print options
+
+🧪 Scaling Considerations
+Use job queues (e.g., BullMQ, SQS) for image generation requests
+
+Rate-limit users to prevent abuse
+
+Use signed URLs for secure S3 uploads/downloads
+
+Cache popular books/images if possible
+
+Consider background generation of PDF instead of real-time
+
+Additional Rules:
+Form handling:
+   - Configure react-hook-form with zod validation
+   - Create reusable form components (Input, Select, Checkbox)
+   - Implement error handling and accessibility features
+   - Schemas should be in dedicated folders.
+
+Component handling:
+   - Each time generating a new component, arrange and place it in the correct folder.
