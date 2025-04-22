@@ -93,7 +93,7 @@ export const OTPVerificationForm = ({
 
   return (
     <FormProvider {...formMethods}>
-      <form onSubmit={formMethods.handleSubmit(onSubmit)}>
+      <form onSubmit={formMethods.handleSubmit(onSubmit)} autoComplete="on">
         <div className="mb-6">
           <h2 className="mb-2 text-center text-lg font-medium text-gray-900">
             Enter Verification Code
@@ -111,6 +111,7 @@ export const OTPVerificationForm = ({
             inputMode="numeric"
             className={`${inputStyle} text-center text-xl tracking-widest`}
             aria-required="true"
+            autoComplete="one-time-code"
           />
         </div>
 

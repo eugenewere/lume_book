@@ -12,6 +12,7 @@ import { VerifyOTPAndLoginResponse } from "../types/auth/verifyOTPAndLogin.type"
 import { authApiService } from "../services/http/auth.service";
 import { LoggedInUser } from "../models/user.model";
 import { authActions } from "../store/auth/auth.actions";
+import { ROUTES } from "../constants/app";
 
 export const LoginPage = () => {
   const isLoading = useSelector(globalSelectors.isLoading);
@@ -46,10 +47,9 @@ export const LoginPage = () => {
       };
 
       dispatch(authActions.login(user));
-
-      window.location.href = "/";
+      window.location.href = ROUTES.HOME;
     },
-    [dispatch]
+    []
   );
 
   const handleVerificationError = useCallback((error: unknown) => {

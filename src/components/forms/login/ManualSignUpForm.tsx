@@ -56,7 +56,7 @@ export const ManualSignUpForm = ({
 
   return (
     <FormProvider {...formMethods}>
-      <form onSubmit={formMethods.handleSubmit(onSubmit)}>
+      <form onSubmit={formMethods.handleSubmit(onSubmit)} autoComplete="on">
         <div className="mb-4 grid grid-cols-1 gap-4">
           <ControlledInput
             name="email"
@@ -65,6 +65,7 @@ export const ManualSignUpForm = ({
             placeholder="Enter your email address"
             className={inputStyle}
             aria-required="true"
+            autoComplete="email"
           />
           <ControlledInput
             name="phone"
@@ -72,6 +73,7 @@ export const ManualSignUpForm = ({
             type="tel"
             placeholder="Enter your phone number"
             className={inputStyle}
+            autoComplete="tel"
           />
         </div>
 
