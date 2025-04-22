@@ -82,6 +82,13 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
       }
 
       const imageUrls = generateStoryCoverResponse.data.imageUrls;
+
+      if (imageUrls.length === 0) {
+        setGenerateError("No images generated. Please try again.");
+        setIsGenerating(false);
+        return;
+      }
+
       setGeneratedImages(imageUrls);
       setSelectedImageIndex(0);
 
