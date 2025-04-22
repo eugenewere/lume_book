@@ -7,6 +7,7 @@ import { StorySelectionStep } from "./StorySelectionStep";
 import { CustomizeStoryStep } from "./CustomizeStoryStep";
 import { X } from "lucide-react";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
+import { useScrollLock } from "../../../hooks/useScrollLock";
 
 export enum BookCreationStep {
   CHILD_PROFILE = "CHILD_PROFILE",
@@ -21,6 +22,7 @@ export const StoryCreationFlow: React.FC = () => {
 
   const [isOpen, setIsOpen] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  useScrollLock(isOpen);
 
   useEffect(() => {
     setIsOpen(true);
