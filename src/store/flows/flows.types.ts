@@ -1,23 +1,26 @@
+import { BookCreationStep } from "../../components/features/StoryCreation/StoryCreationFlow";
 import { BookCatalogue } from "../../models/bookCatalogue.model";
 import { ChildProfile } from "../../types/child/child.types";
 
-export enum BookCreationStep {
-  IDLE = "IDLE",
-  CHILD_PROFILE = "CHILD_PROFILE",
-  PHOTO_UPLOAD = "PHOTO_UPLOAD",
-  STORY_SELECTION = "STORY_SELECTION",
-  CUSTOMIZE_STORY = "CUSTOMIZE_STORY",
-  CHECKOUT = "CHECKOUT",
+export interface FlowsState {
+  bookCreation: BookCreationFlowState;
 }
 
 export interface BookCreationFlowState {
   active: boolean;
-  // childProfile: ChildProfile | null;
-  // generatedChildImage: string | null;
-  childImageUrl?: string;
-  selectedStoryInfo: Partial<BookCatalogue> | null;
+  selectedStoryInfo: Pick<BookCatalogue, "id"> | null;
+  currentStep?: BookCreationStep;
+  childProfile?: ChildProfile;
+  uploadedImage?: UploadedImage;
 }
 
-export interface FlowsState {
-  bookCreation: BookCreationFlowState;
+export type ImageMetaData = {
+  fileName?: string;
+  type?: string;
+  size?: number;
+  lastModified?: number;
+};
+
+export interface UploadedImage extends ImageMetaData {
+  src?: string;
 }

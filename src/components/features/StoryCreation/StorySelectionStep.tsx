@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
-import { stepsSharedDataRef } from "./StoryCreationFlow";
+import { BookCreationStep } from "./StoryCreationFlow";
 import { ArrowLeft } from "lucide-react";
 import { CategoryFilterComponent } from "./CategoryFilters/CategoryFilterComponent";
 import { EmptyStateComponent } from "./CategoryFilters/EmptyStateComponent";
@@ -9,6 +9,10 @@ import { appConfigSelectors } from "../../../store/appConfig/appConfig.selectors
 import { BookTopicT } from "../../../models/bookTopic.model";
 import { BookCatalogue } from "../../../models/bookCatalogue.model";
 import { BookCategoryEnum } from "../../../enums/server.enum";
+import { useAppDispatch } from "../../../store";
+import { flowsActions } from "../../../store/flows/flows.actions";
+import { editorActions } from "../../../store/editor/editor.actions";
+import { flowsSelectors } from "../../../store/flows/flows.selectors";
 
 export interface StoryOption {
   id: string;
@@ -20,16 +24,15 @@ export interface StoryOption {
 }
 
 interface StorySelectionStepProps {
-  onStorySelected: (storyId: string) => void;
-  onBack?: () => void;
-  stepsSharedData: stepsSharedDataRef;
+  handleIsTransition: (isTransitioning: boolean) => void;
 }
 
 export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
-  onStorySelected,
-  onBack,
-  stepsSharedData,
+  handleIsTransition,
 }) => {
+  const dispatch = useAppDispatch();
+  const childProfile = useSelector(flowsSelectors.childProfile);
+  const uploadedImageSrc = useSelector(flowsSelectors.uploadedImageSrc);
   const bookTopics: BookTopicT[] =
     useSelector(appConfigSelectors.bookTopics) || [];
 
@@ -80,34 +83,52 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
     }
   }, [selectedCategory, storyOptions]);
 
+  const handleStorySelected = (storyId: string) => {
+    handleIsTransition(true);
+    dispatch(
+      flowsActions.setBookCreationFlowStep(BookCreationStep.CUSTOMIZE_STORY)
+    );
+    handleIsTransition(false);
+
+    dispatch(flowsActions.setSelectedStory({ id: +storyId }));
+    dispatch(editorActions.setChildBookInfo({ selectedStoryId: storyId }));
+  };
+
+  const handleBack = useCallback(() => {
+    handleIsTransition(true);
+    dispatch(
+      flowsActions.setBookCreationFlowStep(BookCreationStep.CHILD_PROFILE)
+    );
+    handleIsTransition(false);
+  }, [handleIsTransition]);
+
   return (
     <div className="p-6 h-full w-full overflow-auto bg-gradient-to-b from-slate-800 to-slate-900">
       <div className="flex items-center mb-6">
-        {onBack && (
-          <button
-            onClick={onBack}
-            className="mr-3 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
-            aria-label="Go back"
-          >
-            <ArrowLeft size={20} className="text-white" />
-          </button>
-        )}
+        <button
+          onClick={handleBack}
+          className="mr-3 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+          aria-label="Go back"
+        >
+          <ArrowLeft size={20} className="text-white" />
+        </button>
+
         <h1 className="text-2xl font-bold text-white">Choose a Story</h1>
       </div>
 
       <div className="mb-8 mt-6 bg-slate-700/40 backdrop-blur-sm rounded-xl p-6 flex items-center shadow-md border border-slate-600/30">
-        {stepsSharedData.uploadedImageSrc && (
+        {uploadedImageSrc && (
           <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-amber-300/70 mr-5 shadow-sm">
             <img
-              src={stepsSharedData.uploadedImageSrc}
-              alt={`${stepsSharedData.childProfile?.name}'s profile`}
+              src={uploadedImageSrc}
+              alt={`${childProfile?.name}'s profile`}
               className="h-full w-full object-cover"
             />
           </div>
         )}
         <div className="flex-1">
           <h2 className="text-2xl font-bold text-white">
-            {stepsSharedData.childProfile?.name}'s Story Adventure
+            {childProfile?.name}'s Story Adventure
           </h2>
           <p className="text-amber-200/90 mt-2 text-lg">
             Choose a magical story to begin!
@@ -132,14 +153,14 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
               story={story}
               index={index}
               animateCards={animateCards}
-              onStorySelected={onStorySelected}
+              onStorySelected={handleStorySelected}
               bookTopics={bookTopics}
             />
           ))}
         </div>
       ) : (
         <EmptyStateComponent
-          childName={stepsSharedData.childProfile?.name!}
+          childName={childProfile?.name!}
           onReset={() => setSelectedCategory("all")}
         />
       )}

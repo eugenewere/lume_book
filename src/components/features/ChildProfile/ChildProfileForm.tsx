@@ -9,12 +9,14 @@ import {
   childProfileSchema,
   ChildProfileFormData,
 } from "../../../types/schemas/child-profile.schema";
-import { stepsSharedDataRef } from "../StoryCreation/StoryCreationFlow";
+import { BookCreationStep } from "../StoryCreation/StoryCreationFlow";
+import { useAppDispatch } from "../../../store";
+import { flowsActions } from "../../../store/flows/flows.actions";
+import { useSelector } from "react-redux";
+import { flowsSelectors } from "../../../store/flows/flows.selectors";
 
 interface ChildProfileFormProps {
-  onSubmit: () => void;
-  stepsSharedData?: stepsSharedDataRef;
-  onPhotoUploadClick?: () => void;
+  handleIsTransition: (isTransitioning: boolean) => void;
 }
 
 const hairColorOptions: SelectOption[] = [
@@ -41,12 +43,15 @@ const genderOptions: SelectOption[] = [
 ];
 
 export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
-  onSubmit,
-  stepsSharedData,
-  onPhotoUploadClick,
+  handleIsTransition,
 }) => {
+  const dispatch = useAppDispatch();
+  const uploadedImageSrc = useSelector(flowsSelectors.uploadedImageSrc);
+  const hasUploadedImage = useSelector(flowsSelectors.hasUploadedImage);
+  const childProfile = useSelector(flowsSelectors.childProfile);
+
   const [imageObjectUrl, setImageObjectUrl] = useState<string | null>(
-    stepsSharedData?.uploadedImageSrc || null
+    uploadedImageSrc || null
   );
 
   const {
@@ -56,25 +61,38 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
   } = useForm<ChildProfileFormData>({
     resolver: zodResolver(childProfileSchema),
     defaultValues: {
-      name: stepsSharedData?.childProfile?.name || "",
-      age: stepsSharedData?.childProfile?.age || 5,
-      hairColor: stepsSharedData?.childProfile?.hairColor || "brown",
-      eyeColor: stepsSharedData?.childProfile?.eyeColor || "brown",
-      gender: stepsSharedData?.childProfile?.gender || "girl",
+      name: childProfile?.name || "",
+      age: childProfile?.age || 5,
+      hairColor: childProfile?.hairColor || "brown",
+      eyeColor: childProfile?.eyeColor || "brown",
+      gender: childProfile?.gender || "girl",
     },
   });
 
   const onFormSubmit = useCallback(
     (data: ChildProfileFormData) => {
-      if (!stepsSharedData?.uploadedImageFile) {
+      if (!hasUploadedImage) {
+        dispatch(
+          flowsActions.setBookCreationFlowStep(BookCreationStep.PHOTO_UPLOAD)
+        );
         return;
       }
 
-      stepsSharedData.childProfile = data;
-      onSubmit();
+      dispatch(flowsActions.setBookCreationChildProfile(data));
+      handleIsTransition(true);
+      dispatch(
+        flowsActions.setBookCreationFlowStep(BookCreationStep.STORY_SELECTION)
+      );
+      handleIsTransition(false);
     },
-    [stepsSharedData, onSubmit]
+    [handleIsTransition, hasUploadedImage]
   );
+
+  const handlePhotoUploadClick = useCallback(() => {
+    dispatch(
+      flowsActions.setBookCreationFlowStep(BookCreationStep.PHOTO_UPLOAD)
+    );
+  }, []);
 
   return (
     <form
@@ -89,7 +107,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
         <div className="mb-6 flex flex-col items-center">
           <div
             className="relative mb-4 h-32 w-32 cursor-pointer overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700"
-            onClick={onPhotoUploadClick}
+            onClick={handlePhotoUploadClick}
           >
             {imageObjectUrl ? (
               <img
@@ -121,9 +139,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
             )}
             <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-40 opacity-0 transition-opacity hover:opacity-100">
               <span className="text-sm font-medium text-white">
-                {stepsSharedData?.uploadedImageFile
-                  ? "Change Photo"
-                  : "Add Photo"}
+                {hasUploadedImage ? "Change Photo" : "Add Photo"}
               </span>
             </div>
           </div>
@@ -131,11 +147,9 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
             type="button"
             variant="outline"
             size="sm"
-            onClick={onPhotoUploadClick}
+            onClick={handlePhotoUploadClick}
           >
-            {stepsSharedData?.uploadedImageFile
-              ? "Change Photo"
-              : "Upload Photo"}
+            {hasUploadedImage ? "Change Photo" : "Upload Photo"}
           </Button>
         </div>
 

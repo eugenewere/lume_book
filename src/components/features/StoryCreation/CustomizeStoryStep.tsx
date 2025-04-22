@@ -1,6 +1,6 @@
-import React, { useCallback, useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { stepsSharedDataRef } from "./StoryCreationFlow";
+import React, { useCallback, useEffect, useState } from "react";
+import { useSelector } from "react-redux";
+import { BookCreationStep } from "./StoryCreationFlow";
 import { Button } from "../../ui/Button";
 import { ArrowLeft, RefreshCw, Check, AlertTriangle } from "lucide-react";
 import { storiesApiService } from "../../../services/http/stories.service";
@@ -9,19 +9,23 @@ import { authSelectors } from "../../../store/auth/auth.selectors";
 import { AuthRequiredComponent } from "./AuthRequiredComponent";
 import { editorActions } from "../../../store/editor/editor.actions";
 import { editorSelectors } from "../../../store/editor/editor.selectors";
+import { useAppDispatch } from "../../../store";
+import { flowsActions } from "../../../store/flows/flows.actions";
+import { useNavigate } from "react-router-dom";
+import { flowsSelectors } from "../../../store/flows/flows.selectors";
+import { useUploadedImageFile } from "../../../hooks/useUploadedImageFile";
 
-interface CustomizeStoryStepProps {
-  stepsSharedData: stepsSharedDataRef;
-  onBack?: () => void;
-  onApprove?: () => void;
-}
+interface CustomizeStoryStepProps {}
 
-export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
-  stepsSharedData,
-  onBack,
-  onApprove,
-}) => {
-  const dispatch = useDispatch();
+export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+
+  const childProfile = useSelector(flowsSelectors.childProfile);
+  const uploadedImageFile = useUploadedImageFile();
+  const uploadedImageSrc = useSelector(flowsSelectors.uploadedImageSrc);
+  const hasUploadedImage = useSelector(flowsSelectors.hasUploadedImage);
+
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedImages, setGeneratedImages] = useState<string[]>([]);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -33,8 +37,9 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
   const handleGenerateImage = useCallback(async () => {
     if (
       !selectedStoryId ||
-      !stepsSharedData.childProfile ||
-      !stepsSharedData.uploadedImageFile
+      !childProfile ||
+      !hasUploadedImage ||
+      !uploadedImageFile
     ) {
       return;
     }
@@ -49,10 +54,10 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
     setGenerateError(null);
 
     const profileInfo: ProfileInfo = {
-      name: stepsSharedData.childProfile.name,
-      age: stepsSharedData.childProfile.age,
-      gender: stepsSharedData.childProfile.gender || "neutral", // Provide a default value
-      eyeColor: stepsSharedData.childProfile.eyeColor || "brown", // Provide a default value
+      name: childProfile.name,
+      age: childProfile.age,
+      gender: childProfile.gender || "neutral", // Provide a default value
+      eyeColor: childProfile.eyeColor || "brown", // Provide a default value
     };
 
     try {
@@ -60,7 +65,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
         await storiesApiService.controlledGenerateStoryCover({
           storyId: selectedStoryId.toString(),
           profileInfo,
-          image: stepsSharedData.uploadedImageFile,
+          image: uploadedImageFile,
         });
 
       if (
@@ -82,7 +87,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
 
       dispatch(
         editorActions.setChildBookInfo({
-          childProfile: stepsSharedData.childProfile,
+          childProfile,
           generatedCoverImage: imageUrls[0],
           uploadedImageSrc: generateStoryCoverResponse.data.childImageUrl,
         })
@@ -93,7 +98,39 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
     } finally {
       setIsGenerating(false);
     }
-  }, [stepsSharedData, selectedStoryId, isAuthenticated, dispatch]);
+  }, [
+    childProfile,
+    hasUploadedImage,
+    uploadedImageFile,
+    selectedStoryId,
+    isAuthenticated,
+    dispatch,
+  ]);
+
+  React.useEffect(() => {
+    if (
+      generatedImages.length === 0 &&
+      selectedStoryId &&
+      hasUploadedImage &&
+      uploadedImageFile &&
+      !isGenerating &&
+      isAuthenticated &&
+      !authError &&
+      !generateError
+    ) {
+      handleGenerateImage();
+    }
+  }, [
+    generatedImages.length,
+    selectedStoryId,
+    hasUploadedImage,
+    uploadedImageFile,
+    isGenerating,
+    isAuthenticated,
+    authError,
+    generateError,
+    handleGenerateImage,
+  ]);
 
   const handleImageSelect = (index: number) => {
     setSelectedImageIndex(index);
@@ -105,28 +142,17 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
   };
 
   // Generate image when component mounts if we have all required data and user is authenticated
-  React.useEffect(() => {
-    if (
-      generatedImages.length === 0 &&
-      selectedStoryId &&
-      stepsSharedData.uploadedImageFile &&
-      !isGenerating &&
-      isAuthenticated &&
-      !authError &&
-      !generateError
-    ) {
-      handleGenerateImage();
-    }
-  }, [
-    generatedImages.length,
-    selectedStoryId,
-    stepsSharedData.uploadedImageFile,
-    isGenerating,
-    isAuthenticated,
-    authError,
-    generateError,
-    handleGenerateImage,
-  ]);
+
+  const onBack = useCallback(() => {
+    dispatch(
+      flowsActions.setBookCreationFlowStep(BookCreationStep.STORY_SELECTION)
+    );
+  }, []);
+
+  const handleApprove = useCallback(() => {
+    navigate("/editor");
+    dispatch(flowsActions.resetBookCreation());
+  }, []);
 
   // Render auth error UI if needed
   if (authError) {
@@ -152,7 +178,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
           </button>
         )}
         <h2 className="text-2xl font-bold text-white">
-          {stepsSharedData.childProfile?.name}'s Book Preview
+          {childProfile?.name}'s Book Preview
         </h2>
       </div>
 
@@ -173,12 +199,12 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
 
       <div className="flex flex-col items-center">
         {/* Original photo reminder */}
-        {stepsSharedData.uploadedImageFile && stepsSharedData.childProfile && (
+        {hasUploadedImage && childProfile && (
           <div className="mb-6 flex items-center bg-slate-700/40 backdrop-blur-sm rounded-xl p-4 shadow-md border border-slate-600/30 w-full">
             <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-amber-300/70 mr-4">
               <img
-                src={stepsSharedData.uploadedImageSrc}
-                alt={`${stepsSharedData.childProfile.name}'s profile`}
+                src={uploadedImageSrc}
+                alt={`${childProfile.name}'s profile`}
                 className="h-full w-full object-cover"
                 onError={(e) =>
                   console.error("Error displaying customize image:", e)
@@ -186,9 +212,9 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
               />
             </div>
             <div>
-              <p className="text-white">Creating a personalized story with</p>
-              <p className="text-lg font-bold text-amber-300">
-                {stepsSharedData.childProfile.name}'s photo
+              <p className="text-white text-sm mb-1">Creating a story for:</p>
+              <p className="text-amber-300 font-semibold">
+                {childProfile.name}, {childProfile.age} years old
               </p>
             </div>
           </div>
@@ -226,7 +252,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
                 </h3>
                 <p className="text-center text-slate-300">
                   Our AI is generating personalized book covers with{" "}
-                  {stepsSharedData.childProfile?.name}'s image.
+                  {childProfile?.name}'s image.
                 </p>
                 <p className="text-center text-slate-400 text-sm mt-2">
                   This may take a few moments.
@@ -235,7 +261,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
             ) : generatedImages.length > 0 ? (
               <img
                 src={generatedImages[selectedImageIndex]}
-                alt={`${stepsSharedData.childProfile?.name}'s book cover`}
+                alt={`${childProfile?.name}'s book cover`}
                 className="w-full aspect-[4/5] object-cover"
               />
             ) : (
@@ -243,7 +269,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
                 <p className="text-center text-slate-300">
                   {generateError
                     ? "Failed to generate. Please try again."
-                    : `Click "Generate Image" to create a personalized book cover for ${stepsSharedData.childProfile?.name}.`}
+                    : `Click "Generate Image" to create a personalized book cover for ${childProfile?.name}.`}
                 </p>
               </div>
             )}
@@ -309,7 +335,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({
               </Button>
               <Button
                 variant="primary"
-                onClick={onApprove}
+                onClick={handleApprove}
                 disabled={isGenerating}
                 className="min-w-32 bg-gradient-to-r from-amber-500 to-amber-600"
               >

@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useRef, useEffect } from "react";
 import { Button } from "../../ui/Button";
 import ImageCropper from "./ImageCropper";
+import { useUploadedImageFile } from "../../../hooks/useUploadedImageFile";
 
 // Define the interface locally in the file
 interface PhotoUploadState {
@@ -18,49 +19,53 @@ import badExample1 from "../../../assets/images/examples/bad/1.png";
 import badExample2 from "../../../assets/images/examples/bad/2.png";
 import badExample3 from "../../../assets/images/examples/bad/3.png";
 import badExample4 from "../../../assets/images/examples/bad/4.png";
+import { useAppDispatch } from "../../../store";
+import { flowsActions } from "../../../store/flows/flows.actions";
+import { BookCreationStep } from "../StoryCreation/StoryCreationFlow";
+import { useSelector } from "react-redux";
+import { flowsSelectors } from "../../../store/flows/flows.selectors";
 
 interface PhotoUploadStepProps {
-  onBack: () => void;
-  onPhotoUploaded: (photoUrl: File, uploadedImageSrc: string) => void;
   showBackButton?: boolean;
   isInFlow?: boolean;
-  initialPhotoUrl?: File | null;
+  handleIsTransition: (isTransitioning: boolean) => void;
 }
 
 export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
-  onBack,
-  onPhotoUploaded,
   showBackButton = true,
-  initialPhotoUrl,
+  handleIsTransition,
 }) => {
+  const dispatch = useAppDispatch();
+  const childProfile = useSelector(flowsSelectors.childProfile);
+  const uploadedImageSrc = useSelector(flowsSelectors.uploadedImageSrc);
+  const uploadedImageFile = useUploadedImageFile();
+
   const [uploadState, setUploadState] = useState<PhotoUploadState>({
     isUploading: false,
-    photoUrl: initialPhotoUrl || undefined,
+    photoUrl: uploadedImageFile || undefined,
   });
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(
+    uploadedImageSrc || null
+  );
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Cropping states
   const [isCropping, setIsCropping] = useState(false);
   const [imageSrc, setImageSrc] = useState<string>("");
 
-  // Update uploadState if initialPhotoUrl changes
+  // Update uploadState if uploadedImageFile changes
   useEffect(() => {
-    if (initialPhotoUrl && !uploadState.photoUrl) {
+    if (uploadedImageFile && !uploadState.photoUrl) {
       setUploadState((prevState: PhotoUploadState) => ({
         ...prevState,
-        photoUrl: initialPhotoUrl,
+        photoUrl: uploadedImageFile,
       }));
 
-      try {
-        const objectUrl = URL.createObjectURL(initialPhotoUrl);
-        setPreviewUrl(objectUrl);
-        return () => URL.revokeObjectURL(objectUrl);
-      } catch (error) {
-        console.error("Error creating object URL from initialPhotoUrl:", error);
+      if (uploadedImageSrc) {
+        setPreviewUrl(uploadedImageSrc);
       }
     }
-  }, [initialPhotoUrl, uploadState.photoUrl]);
+  }, [uploadedImageFile, uploadState.photoUrl, uploadedImageSrc]);
 
   // Common function to process an image file
   const processImageFile = useCallback((file: File) => {
@@ -122,6 +127,39 @@ export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
     []
   );
 
+  const handleBackToProfile = () => {
+    handleIsTransition(true);
+    dispatch(
+      flowsActions.setBookCreationFlowStep(BookCreationStep.CHILD_PROFILE)
+    );
+    handleIsTransition(false);
+  };
+
+  const handlePhotoUploaded = (file: File, uploadedImageSrc: string) => {
+    handleIsTransition(true);
+
+    dispatch(
+      flowsActions.setBookCreationUploadedImage({
+        fileName: file.name,
+        type: file.type,
+        size: file.size,
+        lastModified: file.lastModified,
+        src: uploadedImageSrc,
+      })
+    );
+
+    if (childProfile) {
+      dispatch(
+        flowsActions.setBookCreationFlowStep(BookCreationStep.STORY_SELECTION)
+      );
+    } else {
+      dispatch(
+        flowsActions.setBookCreationFlowStep(BookCreationStep.CHILD_PROFILE)
+      );
+    }
+    handleIsTransition(false);
+  };
+
   // Handle crop completion
   const handleCropComplete = useCallback(
     (croppedImage: File) => {
@@ -140,9 +178,9 @@ export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
       setImageSrc("");
 
       // Call the callback
-      onPhotoUploaded(croppedImage, uploadedImageSrc);
+      handlePhotoUploaded(croppedImage, uploadedImageSrc);
     },
-    [onPhotoUploaded]
+    [handlePhotoUploaded]
   );
 
   // Cancel cropping
@@ -168,7 +206,7 @@ export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
       <div className="flex items-center justify-between py-4 px-6 border-b border-gray-700 w-full">
         {showBackButton && (
           <button
-            onClick={onBack}
+            onClick={handleBackToProfile}
             className="flex items-center text-gray-400 hover:text-white"
             aria-label="Go back"
           >

@@ -1,13 +1,12 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { FlowsState } from "./flows.types";
-import { ChildProfile } from "../../types/child/child.types";
+import { FlowsState, UploadedImage } from "./flows.types";
 import { BookCatalogue } from "../../models/bookCatalogue.model";
+import { BookCreationStep } from "../../components/features/StoryCreation/StoryCreationFlow";
+import { ChildProfile } from "../../types/child/child.types";
 
 const initialState: FlowsState = {
   bookCreation: {
     active: false,
-    // childProfile: null,
-    // generatedChildImage: null,
     selectedStoryInfo: null,
   },
 };
@@ -24,26 +23,36 @@ export const flowsSlice = createSlice({
       state.bookCreation.active = false;
     },
 
-    // setChildProfile: (state, action: PayloadAction<ChildProfile>) => {
-    //   state.bookCreation.childProfile = action.payload;
-    // },
+    setBookCreationFlowStep: (
+      state,
+      action: PayloadAction<BookCreationStep>
+    ) => {
+      state.bookCreation.currentStep = action.payload;
+    },
 
-    // setGeneratedChildImage: (
-    //   state,
-    //   action: PayloadAction<{
-    //     imageUrl: string;
-    //     childImageUrl: string;
-    //   }>
-    // ) => {
-    //   if (action.payload.childImageUrl) {
-    //     state.bookCreation.childImageUrl = action.payload.childImageUrl;
-    //   }
-    //   state.bookCreation.generatedChildImage = action.payload.imageUrl;
-    // },
+    setBookCreationChildProfile: (
+      state,
+      action: PayloadAction<ChildProfile>
+    ) => {
+      state.bookCreation.childProfile = action.payload;
+    },
+
+    setBookCreationUploadedImage: (
+      state,
+      action: PayloadAction<UploadedImage>
+    ) => {
+      state.bookCreation.uploadedImage = {
+        fileName: action.payload.fileName,
+        type: action.payload.type,
+        size: action.payload.size,
+        lastModified: action.payload.lastModified,
+        src: action.payload.src,
+      };
+    },
 
     setSelectedStory: (
       state,
-      action: PayloadAction<Partial<BookCatalogue>>
+      action: PayloadAction<Pick<BookCatalogue, "id">>
     ) => {
       state.bookCreation.selectedStoryInfo = action.payload;
     },
