@@ -3,6 +3,7 @@ import { HomeFAQ } from "../components/features/FAQ";
 import { Testimonials } from "../components/features/Testimonials";
 import { BookTopics } from "../components/features/BookTopics/BookTopics";
 import { PricingTiers } from "../components/features/PricingTiers";
+import { TrustBadges } from "../components/features/TrustBadges";
 import { useCallback } from "react";
 import { useDispatch } from "react-redux";
 import { HeroSection } from "../components/features/HeroSection/HeroSection";
@@ -19,10 +20,17 @@ export const HomePage = () => {
     <>
       <MetaTags />
       <HeroSection onCreateBook={handleCreateBook} />
+      <TrustBadges />
       <BookTopics />
       <Testimonials />
       <PricingTiers />
       <HomeFAQ />
+
+      {/* Gradient transition to footer */}
+      <div
+        className="w-full h-24 bg-gradient-to-b from-zinc-950 to-black"
+        aria-hidden="true"
+      ></div>
     </>
   );
 };

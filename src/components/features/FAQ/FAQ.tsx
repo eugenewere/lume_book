@@ -34,7 +34,9 @@ export const FAQ = ({
   };
 
   return (
-    <div className={cn("w-full bg-black text-white py-12 md:py-16", className)}>
+    <div
+      className={cn("w-full bg-zinc-950 text-white py-12 md:py-16", className)}
+    >
       <div className="container mx-auto px-4 md:px-6">
         {/* Header */}
         <div className="text-center mb-12">

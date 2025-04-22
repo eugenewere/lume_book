@@ -3,3 +3,7 @@ export { ArrowRight } from "./ArrowRight";
 export { ChevronLeft } from "./ChevronLeft";
 export { ChevronRight } from "./ChevronRight";
 export { GoogleIcon } from "./GoogleIcon";
+export { ShieldCheck } from "./ShieldCheck";
+export { LockClosed } from "./LockClosed";
+export { CreditCard } from "./CreditCard";
+export { Truck } from "./Truck";

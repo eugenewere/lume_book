@@ -47,7 +47,7 @@ const BookTopics: FC = () => {
   };
 
   return (
-    <section className="py-12 bg-black text-white">
+    <section className="py-12 bg-zinc-950 text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {filteredTopics.map((topic) => (
           <div key={topic._id} className="mb-12">
