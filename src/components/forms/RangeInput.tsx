@@ -7,6 +7,7 @@ export interface RangeInputProps extends InputHTMLAttributes<HTMLInputElement> {
   helperText?: string;
   showValue?: boolean;
   valueLabel?: string;
+  required?: boolean;
 }
 
 export const RangeInput = forwardRef<HTMLInputElement, RangeInputProps>(
@@ -22,6 +23,7 @@ export const RangeInput = forwardRef<HTMLInputElement, RangeInputProps>(
       showValue = true,
       valueLabel = "",
       value,
+      required,
       ...props
     },
     ref
@@ -37,6 +39,7 @@ export const RangeInput = forwardRef<HTMLInputElement, RangeInputProps>(
               className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               {label}
+              {required && <span className="text-red-500 ml-1">*</span>}
             </label>
           )}
           {showValue && (
@@ -53,6 +56,7 @@ export const RangeInput = forwardRef<HTMLInputElement, RangeInputProps>(
           min={min}
           max={max}
           value={value}
+          required={required}
           className={cn(
             "w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700",
             "accent-primary-500",

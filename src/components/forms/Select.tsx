@@ -12,11 +12,22 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   helperText?: string;
   options: SelectOption[];
   placeholder?: string;
+  required?: boolean;
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   (
-    { className, label, error, helperText, id, options, placeholder, ...props },
+    {
+      className,
+      label,
+      error,
+      helperText,
+      id,
+      options,
+      placeholder,
+      required,
+      ...props
+    },
     ref
   ) => {
     const selectId = id || label?.toLowerCase().replace(/\s+/g, "-");
@@ -29,11 +40,13 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
           >
             {label}
+            {required && <span className="text-red-500 ml-1">*</span>}
           </label>
         )}
         <select
           id={selectId}
           ref={ref}
+          required={required}
           className={cn(
             "flex h-10 w-full appearance-none rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-50",
             error && "border-red-500 focus:ring-red-500",

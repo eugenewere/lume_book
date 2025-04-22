@@ -149,7 +149,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
             size="sm"
             onClick={handlePhotoUploadClick}
           >
-            {hasUploadedImage ? "Change Photo" : "Upload Photo"}
+            {hasUploadedImage ? "Change Photo" : "Upload Photo (Required)"}
           </Button>
         </div>
 
@@ -160,6 +160,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
             render={({ field }) => (
               <Input
                 label="Child's Name"
+                required
                 error={errors.name?.message}
                 {...field}
               />
@@ -172,6 +173,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
             render={({ field: { value, onChange, ...field } }) => (
               <RangeInput
                 label="Age"
+                required
                 min={1}
                 max={12}
                 showValue={true}
@@ -190,6 +192,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
             render={({ field }) => (
               <Select
                 label="Hair Color"
+                required
                 error={errors.hairColor?.message}
                 options={hairColorOptions}
                 {...field}
@@ -203,6 +206,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
             render={({ field }) => (
               <Select
                 label="Eye Color"
+                required
                 error={errors.eyeColor?.message}
                 options={eyeColorOptions}
                 {...field}
@@ -216,6 +220,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
             render={({ field }) => (
               <Select
                 label="Gender"
+                required
                 error={errors.gender?.message}
                 options={genderOptions}
                 {...field}
@@ -226,15 +231,20 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
       </div>
 
       <div className="p-6 border-t border-gray-200 dark:border-gray-700">
-        <div className="flex justify-end space-x-4">
-          <Button
-            type="submit"
-            variant="primary"
-            isLoading={isSubmitting}
-            disabled={isSubmitting}
-          >
-            Create Profile
-          </Button>
+        <div className="flex justify-between items-center">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            <span className="text-red-500">*</span> Required fields
+          </p>
+          <div className="flex justify-end space-x-4">
+            <Button
+              type="submit"
+              variant="primary"
+              isLoading={isSubmitting}
+              disabled={isSubmitting}
+            >
+              Create Profile
+            </Button>
+          </div>
         </div>
       </div>
     </form>
