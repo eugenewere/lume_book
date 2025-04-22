@@ -22,7 +22,7 @@ export const BookCard: FC<BookCatalogue> = ({
     if (comingSoon) return; // Do nothing if book is coming soon
 
     dispatch(flowsActions.startBookCreation());
-    dispatch(flowsActions.setSelectedStory({ id, gender }));
+    dispatch(flowsActions.setSelectedStory({ id }));
   }, [comingSoon, id]);
 
   return (
