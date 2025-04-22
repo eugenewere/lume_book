@@ -1,23 +1,19 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { UIState, Toast } from "./ui.state";
 
-// Initial state
 const initialState: UIState = {
-  theme: "system", // Default to system preference
+  theme: "system",
   isNavMenuOpen: false,
   isSidebarOpen: false,
   toasts: [],
 };
 
-// UI slice
-const uiSlice = createSlice({
+export const uiSlice = createSlice({
   name: "ui",
   initialState,
   reducers: {
     setTheme: (state, action: PayloadAction<"light" | "dark" | "system">) => {
       state.theme = action.payload;
-      // Save to localStorage for persistence
-      localStorage.setItem("theme", action.payload);
     },
     toggleNavMenu: (state) => {
       state.isNavMenuOpen = !state.isNavMenuOpen;
@@ -49,17 +45,4 @@ const uiSlice = createSlice({
   },
 });
 
-// Export actions
-export const {
-  setTheme,
-  toggleNavMenu,
-  closeNavMenu,
-  toggleSidebar,
-  closeSidebar,
-  addToast,
-  removeToast,
-  clearToasts,
-} = uiSlice.actions;
-
-// Export reducer
 export default uiSlice.reducer;

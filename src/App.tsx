@@ -1,11 +1,11 @@
+import socketIOService from "./socketIO/socketIOService";
 import { useEffect } from "react";
 import { MainRouterProvider } from "./components/router/MainRouterProvider";
 import { reportWebVitals } from "./utils/webVitals";
 import { useRefreshToken } from "./hooks/useRefreshToken";
 import { useAppDispatch } from "./store";
 import { appConfigActions } from "./store/appConfig/appConfig.actions";
-import socketIOService from "./socketIO/socketIOService";
-import { SOCKET_IO_EVENTS } from "./constants/socket-io.constants";
+import { ToastContainer } from "./components/ui/ToastContainer";
 
 import "./i18n/i18n";
 import "@stripe/stripe-js";
@@ -32,7 +32,12 @@ function App() {
   }, [user]);
 
   useRefreshToken();
-  return <MainRouterProvider />;
+  return (
+    <>
+      <MainRouterProvider />
+      <ToastContainer />
+    </>
+  );
 }
 
 export default App;

@@ -4,7 +4,7 @@ import axios, {
   InternalAxiosRequestConfig,
   AxiosResponse,
 } from "axios";
-import { handleLoader } from "./handlers";
+import { handleError, handleLoader } from "./handlers";
 
 export function addInterceptors(instance: AxiosInstance) {
   instance.interceptors.request.use(onRequestFulfilled, onRequestRejected);
@@ -35,7 +35,6 @@ function onResponseRejected(error: AxiosError) {
   const config = error.config;
 
   if (!!axios.isCancel(error) === true) {
-    console.log("Request canceled", error);
     handleLoader(config?.loaderOptions, false);
     return Promise.reject(error);
   }
@@ -55,6 +54,6 @@ function onResponseRejected(error: AxiosError) {
   }
 
   handleLoader(config?.loaderOptions, false);
-  //   handleError(error);
+  handleError(error);
   return Promise.reject(error);
 }

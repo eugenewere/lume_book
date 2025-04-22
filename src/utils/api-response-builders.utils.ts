@@ -15,20 +15,24 @@ export function successfulApiResponse<T extends ApiServerResponse<T>>(
   return apiResponse;
 }
 
-export function failureApiResponse<T>(
-  error: ServerErrorMessage | null = null
+export function failureApiResponse<T extends ApiServerResponse<T>>(
+  error: T | null | undefined
 ): ApiResponse<T> {
   if (!error) {
     const apiResponse: ApiResponse<T> = {
       isSucceeded: false,
+      error: { message: "An unknown error occurred" },
     };
     return apiResponse;
   }
 
-  const apiError: IApiError = { code: error.status, message: error.message };
+  const apiError: IApiError = {
+    message: error.errorMessage || "An error occurred",
+  };
   const apiResponse: ApiResponse<T> = {
     isSucceeded: false,
     error: apiError,
+    data: error?.data,
   };
   return apiResponse;
 }
@@ -36,5 +40,5 @@ export function failureApiResponse<T>(
 export function isServerErrorMessageType(
   error: any
 ): error is ServerErrorMessage {
-  return !!(error as ServerErrorMessage).message;
+  return !!(error as ServerErrorMessage).errorMessage;
 }

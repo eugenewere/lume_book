@@ -1,6 +1,5 @@
 import { Order } from "../../models/order.model";
 import { ChildProfile } from "../../types/child/child.types";
-
 export interface EditorState {
   order: Order | null;
   isLoading: boolean;

@@ -1,9 +1,12 @@
+import { AxiosError } from "axios";
 import store from "../store";
 import {
   decrementLoaderCount,
   incrementLoaderCount,
 } from "../store/global/global.reducer";
 import { RequestLoaderOptions } from "../types/request-options.type";
+import { uiActions } from "../store/ui/ui.actions";
+import { APP_TOAST_DURATION } from "../constants/app";
 
 export const handleLoader = (
   loaderOptions?: RequestLoaderOptions,
@@ -16,4 +19,27 @@ export const handleLoader = (
   } else {
     store.dispatch(decrementLoaderCount());
   }
+};
+
+export const handleError = (error: AxiosError) => {
+  store.dispatch(
+    uiActions.addToast({
+      type: "error",
+      message: createErrorMessage(error),
+      duration: APP_TOAST_DURATION,
+    })
+  );
+};
+const createErrorMessage = (error: AxiosError) => {
+  const errorMessage =
+    error.response?.data &&
+    typeof error.response.data === "object" &&
+    "errorMessage" in error.response.data
+      ? (error.response.data.errorMessage as string)
+      : undefined;
+  if (errorMessage) {
+    return errorMessage;
+  }
+
+  return "An unknown error occurred";
 };

@@ -11,18 +11,17 @@ export enum ApiErrorSourceEnum {
 }
 
 export type ServerErrorMessage = {
-  status: string;
-  message: string;
+  errorMessage: string;
 };
 
 export type IApiError = {
-  code: string;
   message: string;
 };
 
 export type ApiServerResponse<T> = {
   data: T;
   status: ServerStatusEnum;
+  errorMessage?: string;
 };
 
 enum ServerStatusEnum {
