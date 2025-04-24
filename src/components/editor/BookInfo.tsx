@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { BookCover } from "./BookCover";
 import { BookPreview } from "./BookPreview";
-import { Eye } from "lucide-react";
+import { Eye, Save } from "lucide-react";
 import { GeneratedPage } from "../../models/order.model";
 import { PdfSender } from "./PdfSender";
 
@@ -16,6 +16,8 @@ interface BookInfoProps {
   onPurchase: () => void;
   contentPages: GeneratedPage[];
   sessionId?: string | null;
+  onSave?: () => void;
+  isSaving?: boolean;
 }
 
 export const BookInfo: React.FC<BookInfoProps> = ({
@@ -29,6 +31,8 @@ export const BookInfo: React.FC<BookInfoProps> = ({
   onPurchase,
   contentPages,
   sessionId,
+  onSave,
+  isSaving = false,
 }) => {
   const [showPreview, setShowPreview] = useState(false);
 
@@ -96,6 +100,22 @@ export const BookInfo: React.FC<BookInfoProps> = ({
 
           {/* Action buttons */}
           <div className="flex flex-wrap gap-3 mt-4">
+            {/* Save button (available when not in preview mode and onSave is provided) */}
+            {!isPreviewMode && onSave && (
+              <button
+                onClick={onSave}
+                disabled={isSaving}
+                className="flex items-center gap-2 bg-green-100 hover:bg-green-200 dark:bg-green-900/30 dark:hover:bg-green-800/50 text-green-700 dark:text-green-300 px-4 py-2 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {isSaving ? (
+                  <div className="h-4 w-4 border-2 border-green-700 dark:border-green-300 border-t-transparent rounded-full animate-spin mr-2"></div>
+                ) : (
+                  <Save size={18} />
+                )}
+                <span>{isSaving ? "Saving..." : "Save Changes"}</span>
+              </button>
+            )}
+
             {/* Preview button (available when not in preview mode) */}
             {!isPreviewMode && (
               <button

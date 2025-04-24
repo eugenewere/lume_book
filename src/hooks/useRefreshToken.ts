@@ -8,17 +8,14 @@ export const useRefreshToken = (refreshInterval = 5 * 60 * 1000) => {
   const dispatch = useAppDispatch();
   const isAuthenticated = useSelector(authSelectors.selectIsAuthenticated);
 
-  // Function to verify the current session
   const refreshToken = useCallback(() => {
     dispatch(authThunkActions.verifySessionThunk());
-  }, [dispatch]);
+  }, []);
 
-  // Verify session on component mount
   useEffect(() => {
     refreshToken();
   }, []);
 
-  // Set up periodic refresh if authenticated
   useEffect(() => {
     if (!isAuthenticated) return;
 
@@ -26,7 +23,6 @@ export const useRefreshToken = (refreshInterval = 5 * 60 * 1000) => {
       refreshToken();
     }, refreshInterval);
 
-    // Clear interval on unmount
     return () => clearInterval(intervalId);
-  }, [isAuthenticated, refreshInterval, refreshToken]);
+  }, [isAuthenticated, refreshInterval]);
 };

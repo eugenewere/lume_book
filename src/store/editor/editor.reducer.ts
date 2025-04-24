@@ -33,7 +33,10 @@ export const editorSlice = createSlice({
       };
     },
     clearOrder: (state) => {
-      state = initialState;
+      state.order = initialState.order;
+      state.isLoading = initialState.isLoading;
+      state.error = initialState.error;
+      state.childBookInfo = initialState.childBookInfo;
     },
   },
   extraReducers: editorThunkActionsBuilder,
