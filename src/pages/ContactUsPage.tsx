@@ -58,6 +58,7 @@ export const ContactUsPage = () => {
       return;
     }
 
+    formMethods.reset();
     setIsSubmitting(false);
     setIsSuccess(true);
   }, []);
