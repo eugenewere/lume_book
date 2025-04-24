@@ -1,10 +1,15 @@
-import React from "react";
+import React, { useCallback } from "react";
+import { useSelector } from "react-redux";
 import { GeneratedPage } from "../../models/order.model";
 import { Lock, Sparkles, AlertCircle } from "lucide-react";
+import { PaymentService } from "../../services/http/payment.service";
+import { CreateCheckoutSessionRequest } from "../../types/payment/CheckoutSession.type";
+import { PaymentCurrencyEnum } from "../../enums/paymentCurrency.enum";
+import { editorSelectors } from "../../store/editor/editor.selectors";
 
 interface StoryContentProps {
   isPreviewMode: boolean;
-  onUnlock: () => void;
+  onUnlock?: () => void;
   contentPages: GeneratedPage[];
   totalPageCount?: number;
 }
@@ -15,6 +20,28 @@ export const StoryContent: React.FC<StoryContentProps> = ({
   contentPages = [],
   totalPageCount = 0,
 }) => {
+  const order = useSelector(editorSelectors.selectOrder);
+
+  // Default unlock handler if not provided
+  const handleUnlock = useCallback(async () => {
+    if (!onUnlock && order?._id) {
+      const item: CreateCheckoutSessionRequest = {
+        amount: 1,
+        currency: PaymentCurrencyEnum.USD,
+        orderId: order._id,
+        bookTitle: order?.storyDetails?.title || "Adventure Book",
+      };
+
+      const response = await PaymentService.createCheckoutSession(item);
+
+      if (response.isSucceeded && response.data) {
+        window.location.href = response.data.url;
+      }
+    } else if (onUnlock) {
+      onUnlock();
+    }
+  }, [onUnlock, order]);
+
   // Show a placeholder for empty content
   if (!contentPages || contentPages.length === 0) {
     return (
@@ -49,7 +76,7 @@ export const StoryContent: React.FC<StoryContentProps> = ({
             </div>
           </div>
           <button
-            onClick={onUnlock}
+            onClick={handleUnlock}
             className="flex items-center bg-amber-200 hover:bg-amber-300 dark:bg-amber-700 dark:hover:bg-amber-600 px-3 py-1 rounded text-amber-800 dark:text-amber-100 text-sm font-medium transition-colors"
           >
             <Sparkles className="h-3 w-3 mr-1" />
@@ -156,7 +183,7 @@ export const StoryContent: React.FC<StoryContentProps> = ({
 
           <div className="text-center mt-8">
             <button
-              onClick={onUnlock}
+              onClick={handleUnlock}
               className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white px-8 py-3 rounded-lg shadow-md font-bold flex items-center mx-auto transition-all duration-300 transform hover:-translate-y-1"
             >
               <Sparkles className="h-5 w-5 mr-2" />

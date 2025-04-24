@@ -3,9 +3,13 @@ import { getBaseURl } from "../../utils/api.utils";
 import { buildGeneralApiInstanceConfig } from "../instances";
 import { AxiosRequestConfig } from "axios";
 import {
+  CompleteOrderRequest,
+  CompleteOrderResponse,
+} from "../../types/orders/completeOrder.type";
+import {
   UpdateOrderStoryPagesRequest,
   UpdateOrderStoryPagesResponse,
-} from "../../types/orders/UpdateOrderStoryPages.type";
+} from "../../types/orders/updateOrderStoryPages.type";
 
 const orderHttpInstance = createManagedAxiosInstance(
   buildGeneralApiInstanceConfig(getBaseURl())
@@ -25,6 +29,19 @@ const updateOrderStoryPages = async (request: UpdateOrderStoryPagesRequest) => {
   return response;
 };
 
+const completeOrder = async (request: CompleteOrderRequest) => {
+  const options: AxiosRequestConfig = {
+    url: `/orders/complete`,
+    method: "post",
+    data: request,
+  };
+
+  const response =
+    await orderHttpInstance.managedRequest<CompleteOrderResponse>(options);
+  return response;
+};
+
 export const orderApiService = {
+  completeOrder,
   updateOrderStoryPages,
 };

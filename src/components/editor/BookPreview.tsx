@@ -1,108 +1,167 @@
-import React, { useState } from "react";
-import { GeneratedPage } from "../../models/order.model";
+import React, { useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Printer, X } from "lucide-react";
+import { orderApiService } from "../../services/http/order.service";
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { editorSelectors } from "../../store/editor/editor.selectors";
+import { ROUTES } from "../../constants/app";
+import { GeneratedPage } from "../../models/order.model";
 
 interface BookPreviewProps {
-  contentPages: GeneratedPage[];
-  coverImageUrl: string;
-  bookTitle: string;
-  childName: string;
+  sessionId: string;
   onClose: () => void;
   onPrint?: () => void;
 }
 
 export const BookPreview: React.FC<BookPreviewProps> = ({
-  contentPages,
-  coverImageUrl,
-  bookTitle,
-  childName,
+  sessionId,
   onClose,
   onPrint,
 }) => {
+  const storyDetails = useSelector(editorSelectors.storyDetails);
+  const profileInfo = useSelector(editorSelectors.profileInfo);
+  const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState(0);
-  const totalPages = contentPages.length + 1; // +1 for cover page
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleNextPage = () => {
-    if (currentPage < totalPages - 1) {
+  const bookTitle = storyDetails?.title || "Adventure Book";
+  const childName = profileInfo?.name || "Child";
+
+  const handleCompleteOrder = useCallback(async () => {
+    if (!sessionId) return;
+
+    setIsSubmitting(true);
+
+    const storyPages =
+      storyDetails?.pages.map((page) => ({
+        pageNumber: page.pageNumber,
+        text: page.text,
+      })) || [];
+
+    const request = {
+      sessionId,
+      storyPages,
+    };
+
+    const response = await orderApiService.completeOrder(request);
+
+    setIsSubmitting(false);
+
+    if (!response.isSucceeded) return;
+
+    navigate(ROUTES.ORDER_COMPLETE);
+  }, [sessionId, storyDetails]);
+
+  const handleNextPage = useCallback(() => {
+    if (currentPage < storyDetails?.totalPageCount! - 1) {
       setCurrentPage(currentPage + 1);
     }
-  };
+  }, [currentPage, storyDetails?.totalPageCount]);
 
-  const handlePrevPage = () => {
+  const handlePrevPage = useCallback(() => {
     if (currentPage > 0) {
       setCurrentPage(currentPage - 1);
     }
-  };
+  }, [currentPage]);
 
-  // Function to render the cover page (page 0)
-  const renderCoverPage = () => (
-    <div className="relative h-full w-full bg-gradient-to-b from-blue-50 to-white dark:from-gray-800 dark:to-gray-900 rounded-lg shadow-inner overflow-hidden">
-      <div className="absolute inset-0 flex flex-col items-center justify-center p-8">
-        <div className="w-full max-w-[70%] aspect-[3/4] rounded-lg overflow-hidden shadow-xl mb-8">
-          <img
-            src={coverImageUrl}
-            alt={`${bookTitle} Cover`}
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <h1 className="text-3xl font-bold text-center text-blue-900 dark:text-blue-100 mb-4">
-          {bookTitle}
-        </h1>
-        <p className="text-xl text-center text-blue-700 dark:text-blue-300">
-          A magical adventure with {childName}
-        </p>
-      </div>
-    </div>
-  );
+  // Restored renderCoverPage function with the proper styling
+  const renderCoverPage = useCallback(() => {
+    return (
+      <div className="h-full w-full bg-white dark:bg-gray-800 rounded-lg shadow-inner overflow-hidden">
+        <div className="flex flex-col h-full">
+          {/* Page header */}
+          <div className="bg-blue-50 dark:bg-gray-700 p-2 flex items-center">
+            <span className="text-sm font-medium text-blue-700 dark:text-blue-300">
+              Cover
+            </span>
+          </div>
 
-  // Function to render content pages
-  const renderContentPage = (page: GeneratedPage) => (
-    <div className="h-full w-full bg-white dark:bg-gray-800 rounded-lg shadow-inner overflow-hidden">
-      <div className="flex flex-col h-full">
-        {/* Page header */}
-        <div className="bg-blue-50 dark:bg-gray-700 p-2 flex items-center">
-          <span className="text-sm font-medium text-blue-700 dark:text-blue-300">
-            Page {page.pageNumber}
-          </span>
-        </div>
-
-        {/* Page content */}
-        <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
-          {/* Page image */}
-          {page.imageUrl && (
+          {/* Cover content */}
+          <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
+            {/* Cover image */}
             <div className="w-full md:w-1/2 p-4">
               <div className="h-full rounded-lg overflow-hidden bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
-                <img
-                  src={page.imageUrl}
-                  alt={`Page ${page.pageNumber} illustration`}
-                  className="max-h-full max-w-full object-contain"
-                />
+                {storyDetails?.pages?.[0]?.imageUrl ? (
+                  <img
+                    src={storyDetails.pages[0].imageUrl}
+                    alt={`${bookTitle} Cover`}
+                    className="max-h-full max-w-full object-contain"
+                  />
+                ) : (
+                  <div className="w-full h-full min-h-[200px] flex items-center justify-center bg-gray-100 dark:bg-gray-800">
+                    <p className="text-gray-500 dark:text-gray-400">
+                      No cover image available
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
-          )}
 
-          {/* Page text */}
-          <div
-            className={`p-6 ${
-              page.imageUrl ? "md:w-1/2" : "w-full"
-            } overflow-y-auto`}
-          >
-            <div className="space-y-4">
-              {page.text &&
-                page.text.map((paragraph, idx) => (
-                  <p
-                    key={idx}
-                    className="text-gray-700 dark:text-gray-300 leading-relaxed"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
+            {/* Cover text */}
+            <div className="p-6 md:w-1/2 overflow-y-auto flex flex-col items-center justify-center">
+              <h1 className="text-3xl font-bold text-center text-blue-900 dark:text-blue-100 mb-4">
+                {bookTitle}
+              </h1>
+              <p className="text-xl text-center text-blue-700 dark:text-blue-300">
+                A magical adventure with {childName}
+              </p>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  );
+    );
+  }, [storyDetails, bookTitle, childName]);
+
+  // Function to render content pages
+  function renderContentPage(page: GeneratedPage) {
+    return (
+      <div className="h-full w-full bg-white dark:bg-gray-800 rounded-lg shadow-inner overflow-hidden">
+        <div className="flex flex-col h-full">
+          {/* Page header */}
+          <div className="bg-blue-50 dark:bg-gray-700 p-2 flex items-center">
+            <span className="text-sm font-medium text-blue-700 dark:text-blue-300">
+              Page {page.pageNumber}
+            </span>
+          </div>
+
+          {/* Page content */}
+          <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
+            {/* Page image */}
+            {page.imageUrl && (
+              <div className="w-full md:w-1/2 p-4">
+                <div className="h-full rounded-lg overflow-hidden bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+                  <img
+                    src={page.imageUrl}
+                    alt={`Page ${page.pageNumber} illustration`}
+                    className="max-h-full max-w-full object-contain"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Page text */}
+            <div
+              className={`p-6 ${
+                page.imageUrl ? "md:w-1/2" : "w-full"
+              } overflow-y-auto`}
+            >
+              <div className="space-y-4">
+                {page.text &&
+                  page.text.map((paragraph, idx) => (
+                    <p
+                      key={idx}
+                      className="text-gray-700 dark:text-gray-300 leading-relaxed"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 md:p-8">
@@ -133,11 +192,13 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
         {/* Book content */}
         <div className="flex-1 flex flex-col overflow-hidden p-4 md:p-8">
           {/* Book page */}
-          <div className="flex-1 bg-white dark:bg-gray-900 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
-            {currentPage === 0
-              ? renderCoverPage()
-              : renderContentPage(contentPages[currentPage - 1])}
-          </div>
+          {storyDetails?.pages[currentPage] && (
+            <div className="flex-1 bg-white dark:bg-gray-900 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+              {currentPage === 0
+                ? renderCoverPage()
+                : renderContentPage(storyDetails?.pages[currentPage])}
+            </div>
+          )}
 
           {/* Navigation controls */}
           <div className="flex items-center justify-between mt-4">
@@ -152,15 +213,29 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
 
               <button
                 onClick={handleNextPage}
-                disabled={currentPage === totalPages - 1}
+                disabled={currentPage === storyDetails?.totalPageCount! - 1}
                 className="p-2 rounded-full bg-white dark:bg-gray-900 shadow-md text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <ChevronRight size={20} />
               </button>
             </div>
 
-            <div className="text-sm text-gray-600 dark:text-gray-300 font-medium">
-              Page {currentPage + 1} of {totalPages}
+            {/* Action buttons */}
+            <div className="flex items-center gap-3">
+              <button
+                onClick={onClose}
+                className="px-4 py-2 text-sm font-medium rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 transition-colors"
+              >
+                Return to Edit
+              </button>
+
+              <button
+                onClick={handleCompleteOrder}
+                disabled={isSubmitting}
+                className="px-4 py-2 text-sm font-medium rounded-md border border-green-500 bg-green-500 text-white hover:bg-green-600 dark:bg-green-600 dark:hover:bg-green-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? "Processing..." : "Complete Order"}
+              </button>
             </div>
           </div>
         </div>

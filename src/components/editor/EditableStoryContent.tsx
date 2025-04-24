@@ -6,25 +6,24 @@ import React, {
   useEffect,
 } from "react";
 import { GeneratedPage } from "../../models/order.model";
-import { StoryEditRequest } from "../../types/schemas/story-edit.schema";
 import { storyEditSchema } from "../../types/schemas/story-edit.schema";
 import { PlusCircle, Trash2 } from "lucide-react";
 import { TextArea } from "../forms/TextArea";
+import { UpdateOrderStoryPagesRequest } from "../../types/orders/updateOrderStoryPages.type";
 
 export interface EditableStoryContentExposedMethodsRef {
-  submitForm: () => Promise<boolean>;
+  submitForm: () => UpdateOrderStoryPagesRequest | undefined;
 }
 
 interface EditableStoryContentProps {
   orderId: string;
   contentPages: GeneratedPage[];
-  onSave?: (data: StoryEditRequest) => Promise<void>;
 }
 
 export const EditableStoryContent = forwardRef<
   EditableStoryContentExposedMethodsRef,
   EditableStoryContentProps
->(({ orderId, contentPages, onSave }, ref) => {
+>(({ orderId, contentPages }, ref) => {
   const [editablePages, setEditablePages] = useState(
     [...contentPages]
       .sort((a, b) => a.pageNumber - b.pageNumber)
@@ -54,46 +53,35 @@ export const EditableStoryContent = forwardRef<
   useImperativeHandle(
     ref,
     () => ({
-      submitForm: async () => {
-        try {
-          const formData: StoryEditRequest = {
-            orderId,
-            storyPages: [...editablePages]
-              .sort((a, b) => a.pageNumber - b.pageNumber)
-              .map(({ pageNumber, text }) => ({
-                pageNumber,
-                text,
-              })),
-          };
+      submitForm: () => {
+        const formData: UpdateOrderStoryPagesRequest = {
+          orderId,
+          storyPages: [...editablePages]
+            .sort((a, b) => a.pageNumber - b.pageNumber)
+            .map(({ pageNumber, text }) => ({
+              pageNumber,
+              text,
+            })),
+        };
 
-          const result = storyEditSchema.safeParse(formData);
+        const result = storyEditSchema.safeParse(formData);
 
-          if (!result.success) {
-            const errorMessages = result.error.errors
-              .map((err) => `${err.path.join(".")} - ${err.message}`)
-              .join(", ");
+        if (!result.success) {
+          const errorMessages = result.error.errors
+            .map((err) => `${err.path.join(".")} - ${err.message}`)
+            .join(", ");
 
-            setValidationError(
-              `Please fix the following issues: ${errorMessages}`
-            );
-            return false;
-          }
-
-          setValidationError(null);
-          onSave && (await onSave(formData));
-          return true;
-        } catch (error) {
-          const errorMessage =
-            error instanceof Error
-              ? error.message
-              : "An unexpected error occurred";
-
-          setValidationError(`Failed to save changes: ${errorMessage}`);
-          return false;
+          setValidationError(
+            `Please fix the following issues: ${errorMessages}`
+          );
+          return;
         }
+
+        setValidationError(null);
+        return formData;
       },
     }),
-    [editablePages, orderId, onSave]
+    [editablePages, orderId]
   );
 
   // Add a paragraph to a specific page

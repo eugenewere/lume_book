@@ -16,6 +16,3 @@ export const storyEditSchema = z.object({
   orderId: z.string().min(1, "Order ID is required"),
   storyPages: z.array(storyPageTextSchema),
 });
-
-// Types derived from schemas
-export type StoryEditRequest = z.infer<typeof storyEditSchema>;

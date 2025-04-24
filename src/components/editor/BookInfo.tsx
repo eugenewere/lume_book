@@ -1,40 +1,68 @@
-import React, { useState } from "react";
+import React, { useCallback } from "react";
+import { useSelector } from "react-redux";
+import { useLocation } from "react-router-dom";
 import { BookCover } from "./BookCover";
-import { BookPreview } from "./BookPreview";
-import { Eye, Save } from "lucide-react";
 import { GeneratedPage } from "../../models/order.model";
-import { PdfSender } from "./PdfSender";
+import { CompleteOrderButton } from "./CompleteOrderButton";
+import { editorSelectors } from "../../store/editor/editor.selectors";
+import { PaymentService } from "../../services/http/payment.service";
+import { CreateCheckoutSessionRequest } from "../../types/payment/CheckoutSession.type";
+import { PaymentCurrencyEnum } from "../../enums/paymentCurrency.enum";
+import { SESSION_ID_KEY } from "../../constants/app";
+import { EditableStoryContentExposedMethodsRef } from "./EditableStoryContent";
 
 interface BookInfoProps {
-  displayImageUrl: string;
-  bookTitle: string;
-  childName: string;
-  childImageUrl?: string;
-  totalPages: number;
-  childAge?: number | string;
-  isPreviewMode: boolean;
-  onPurchase: () => void;
-  contentPages: GeneratedPage[];
-  sessionId?: string | null;
-  onSave?: () => void;
-  isSaving?: boolean;
+  storyEditorRef: React.RefObject<EditableStoryContentExposedMethodsRef | null>;
 }
 
-export const BookInfo: React.FC<BookInfoProps> = ({
-  displayImageUrl,
-  bookTitle,
-  childName,
-  childImageUrl,
-  totalPages,
-  childAge,
-  isPreviewMode,
-  onPurchase,
-  contentPages,
-  sessionId,
-  onSave,
-  isSaving = false,
-}) => {
-  const [showPreview, setShowPreview] = useState(false);
+export const BookInfo: React.FC<BookInfoProps> = ({ storyEditorRef }) => {
+  const location = useLocation();
+
+  // Get data from Redux instead of props
+  const order = useSelector(editorSelectors.selectOrder);
+  const childBookInfo = useSelector(editorSelectors.selectChildBookInfo);
+  const isPreviewMode = useSelector(editorSelectors.selectIsPreviewMode);
+
+  // Get session ID from URL query params
+  const queryParams = new URLSearchParams(location.search);
+  const sessionId = queryParams.get(SESSION_ID_KEY);
+
+  // Derive values from Redux state
+  const bookTitle = order?.storyDetails?.title || "Adventure Book";
+  const childName = order?.profileInfo?.name || "Child";
+  const displayImageUrl =
+    order?.storyDetails?.pages?.[0]?.imageUrl ||
+    childBookInfo.generatedCoverImage ||
+    "";
+  const childImageUrl =
+    order?.profileInfo?.originalChildImageUrl || childBookInfo.uploadedImageSrc;
+  const childAge = order?.profileInfo?.age;
+
+  // Get content pages
+  const storyPages = order?.storyDetails?.pages || [];
+  const contentPages = storyPages.filter(
+    (page: GeneratedPage) => page.pageNumber !== 0
+  );
+  const totalPages = contentPages.length;
+  const isPaid = !isPreviewMode;
+
+  // Handle purchase
+  const handlePurchase = useCallback(async () => {
+    if (!order?._id) return;
+
+    const item: CreateCheckoutSessionRequest = {
+      amount: 1,
+      currency: PaymentCurrencyEnum.USD,
+      orderId: order?._id,
+      bookTitle: order?.storyDetails.title,
+    };
+
+    const response = await PaymentService.createCheckoutSession(item);
+
+    if (!response.isSucceeded || !response.data) return;
+
+    window.location.href = response.data.url;
+  }, [order]);
 
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-8 transition-all">
@@ -100,35 +128,13 @@ export const BookInfo: React.FC<BookInfoProps> = ({
 
           {/* Action buttons */}
           <div className="flex flex-wrap gap-3 mt-4">
-            {/* Save button (available when not in preview mode and onSave is provided) */}
-            {!isPreviewMode && onSave && (
-              <button
-                onClick={onSave}
-                disabled={isSaving}
-                className="flex items-center gap-2 bg-green-100 hover:bg-green-200 dark:bg-green-900/30 dark:hover:bg-green-800/50 text-green-700 dark:text-green-300 px-4 py-2 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSaving ? (
-                  <div className="h-4 w-4 border-2 border-green-700 dark:border-green-300 border-t-transparent rounded-full animate-spin mr-2"></div>
-                ) : (
-                  <Save size={18} />
-                )}
-                <span>{isSaving ? "Saving..." : "Save Changes"}</span>
-              </button>
+            {/* Complete Order button (submits current story state and finalizes order) */}
+            {isPaid && sessionId && (
+              <CompleteOrderButton
+                sessionId={sessionId}
+                storyEditorRef={storyEditorRef}
+              />
             )}
-
-            {/* Preview button (available when not in preview mode) */}
-            {!isPreviewMode && (
-              <button
-                onClick={() => setShowPreview(true)}
-                className="flex items-center gap-2 bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/30 dark:hover:bg-blue-800/50 text-blue-700 dark:text-blue-300 px-4 py-2 rounded-md transition-colors"
-              >
-                <Eye size={18} />
-                <span>Preview Book</span>
-              </button>
-            )}
-
-            {/* PDF Sender button (available when not in preview mode and sessionId exists) */}
-            {!isPreviewMode && sessionId && <PdfSender sessionId={sessionId} />}
           </div>
 
           {/* Purchase banner (only for preview mode) */}
@@ -139,7 +145,7 @@ export const BookInfo: React.FC<BookInfoProps> = ({
                   Enjoying the story? Support us by purchasing the full version!
                 </span>
                 <button
-                  onClick={onPurchase}
+                  onClick={handlePurchase}
                   className="ml-auto bg-amber-500 hover:bg-amber-600 text-white px-3 py-1 text-sm rounded-md transition-colors"
                 >
                   Purchase
@@ -149,17 +155,6 @@ export const BookInfo: React.FC<BookInfoProps> = ({
           )}
         </div>
       </div>
-
-      {/* Book Preview Modal */}
-      {showPreview && (
-        <BookPreview
-          contentPages={contentPages}
-          coverImageUrl={displayImageUrl}
-          bookTitle={bookTitle}
-          childName={childName}
-          onClose={() => setShowPreview(false)}
-        />
-      )}
     </div>
   );
 };

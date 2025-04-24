@@ -4,7 +4,7 @@ import { orderApiService } from "../../../services/http/order.service";
 import {
   UpdateOrderStoryPagesRequest,
   UpdateOrderStoryPagesResponse,
-} from "../../../types/orders/UpdateOrderStoryPages.type";
+} from "../../../types/orders/updateOrderStoryPages.type";
 import { EditorState } from "../editor.types";
 import { ApiResponse } from "../../../types/api-base";
 
