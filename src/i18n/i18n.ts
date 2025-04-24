@@ -10,6 +10,7 @@ import privacyPolicyES from "./locales/es/privacy-policy.json";
 import privacyPolicyFR from "./locales/fr/privacy-policy.json";
 import termsOfServiceEN from "./locales/en/terms-of-service.json";
 import shippingPolicyEN from "./locales/en/shipping-policy.json";
+import contactUsEN from "./locales/en/contactUs.json";
 
 // Define available languages
 export const languages = {
@@ -26,6 +27,7 @@ i18n.use(initReactI18next).init({
       privacyPolicy: privacyPolicyEN,
       "shipping-policy": shippingPolicyEN,
       termsOfService: termsOfServiceEN,
+      contactUs: contactUsEN,
     },
     es: {
       translation: translationES,

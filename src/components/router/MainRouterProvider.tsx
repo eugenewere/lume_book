@@ -11,6 +11,7 @@ import { PrivacyPolicyPage } from "../../pages/PrivacyPolicyPage";
 import { TermsOfServicePage } from "../../pages/TermsOfServicePage";
 import { RoutesWrapper } from "./RouterWrapper/RouterWrapper";
 import { ShippingPolicyPage } from "../../pages/ShippingPolicyPage";
+import { ContactUsPage } from "../../pages/ContactUsPage";
 import { ROUTES } from "../../constants/app";
 
 // AppRoutes contains just the route definitions
@@ -54,6 +55,9 @@ const AppRoutes = () => {
           path={ROUTES.TERMS_OF_SERVICE}
           element={<TermsOfServicePage />}
         />
+
+        {/* Contact Us page */}
+        <Route path={ROUTES.CONTACT} element={<ContactUsPage />} />
 
         {/* Protected routes example */}
         <Route
