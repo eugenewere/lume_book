@@ -12,6 +12,7 @@ import { TermsOfServicePage } from "../../pages/TermsOfServicePage";
 import { RoutesWrapper } from "./RouterWrapper/RouterWrapper";
 import { ShippingPolicyPage } from "../../pages/ShippingPolicyPage";
 import { ContactUsPage } from "../../pages/ContactUsPage";
+import { AboutUsPage } from "../../pages/AboutUsPage";
 import { ROUTES } from "../../constants/app";
 
 // AppRoutes contains just the route definitions
@@ -40,6 +41,9 @@ const AppRoutes = () => {
         }
       >
         <Route index element={<HomePage />} />
+
+        {/* About Us page */}
+        <Route path={ROUTES.ABOUT} element={<AboutUsPage />} />
 
         {/* Order complete page */}
         <Route path={ROUTES.ORDER_COMPLETE} element={<OrderCompletePage />} />

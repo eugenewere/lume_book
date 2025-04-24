@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "title": "About Whimsy-AI | Creating Personalized Children's Books",
+    "description": "Learn about Whimsy-AI's mission to inspire childhood literacy through personalized AI-generated children's books. Meet our team and discover our story."
+  },
+  "hero": {
+    "title": "About Whimsy-AI",
+    "subtitle": "Personalized Stories for Every Child",
+    "description": "Whimsy-AI creates magical, personalized children's books using AI technology to feature your child as the main character. Our mission is to inspire a love of reading and boost literacy through engaging, custom stories."
+  },
+  "story": {
+    "title": "Our Story",
+    "description1": "Whimsy-AI began with a simple idea: what if every child could see themselves as the hero of their own stories? Our founders, a team of parents, educators, and technologists, realized AI could make this possible in a way never before achieved.",
+    "description2": "Since our launch, we've helped thousands of families create personalized books that capture children's imagination and encourage reading. Each book is uniquely crafted to reflect the child's appearance, interests, and personality.",
+    "imageAlt": "Example of a personalized children's book created with Whimsy-AI"
+  },
+  "process": {
+    "title": "How It Works",
+    "description": "Creating a personalized book with Whimsy-AI is simple, fast, and fun.",
+    "step1": {
+      "title": "Choose a Story",
+      "description": "Browse our collection of engaging story templates designed for different ages, interests, and reading levels."
+    },
+    "step2": {
+      "title": "Personalize",
+      "description": "Upload a photo of your child and provide details like name, age, and preferences to make the story truly unique."
+    },
+    "step3": {
+      "title": "Create & Share",
+      "description": "Our AI generates a custom book featuring your child. Download instantly or order a printed copy."
+    }
+  },
+  "mission": {
+    "title": "Our Mission & Values",
+    "description": "At Whimsy-AI, we're committed to creating magical reading experiences that inspire a lifelong love of books and learning.",
+    "value1": {
+      "title": "Childhood Literacy",
+      "description": "We believe that personalized stories can dramatically increase children's engagement with reading, helping to build essential literacy skills from an early age."
+    },
+    "value2": {
+      "title": "Creativity & Imagination",
+      "description": "Our stories are designed to spark imagination and creative thinking, encouraging children to explore new worlds and possibilities."
+    },
+    "value3": {
+      "title": "Inclusivity & Representation",
+      "description": "We're committed to creating stories where every child can see themselves represented, regardless of background, appearance, or abilities."
+    }
+  },
+  "team": {
+    "title": "Meet Our Team",
+    "description": "The passionate educators, storytellers, illustrators, and technologists behind Whimsy-AI.",
+    "member1": {
+      "name": "Sarah Johnson",
+      "role": "Founder & CEO",
+      "bio": "Former elementary school teacher with 15 years of experience in childhood education and a passion for combining technology with learning."
+    },
+    "member2": {
+      "name": "Michael Chen",
+      "role": "Chief Technology Officer",
+      "bio": "AI specialist with background in computer vision and natural language processing, focused on creating ethical AI for education."
+    },
+    "member3": {
+      "name": "Elena Rodriguez",
+      "role": "Creative Director",
+      "bio": "Award-winning children's book illustrator and author with over 20 published works, bringing magical visuals to every Whimsy-AI story."
+    }
+  },
+  "testimonials": {
+    "title": "What Parents Say",
+    "description": "Hear from families who've experienced the magic of personalized Whimsy-AI books.",
+    "testimonial1": {
+      "quote": "My daughter's face lit up when she saw herself in the story. She asks to read her Whimsy book every night!",
+      "author": "Maria T., parent of a 5-year-old"
+    },
+    "testimonial2": {
+      "quote": "As a parent of a reluctant reader, I've seen a complete transformation since getting our personalized book. Now he's excited about reading time.",
+      "author": "James K., parent of a 7-year-old"
+    },
+    "testimonial3": {
+      "quote": "The quality of both the story and illustrations exceeded my expectations. This makes for a truly special gift that will be cherished for years.",
+      "author": "Ana L., grandparent"
+    }
+  },
+  "cta": {
+    "title": "Ready to Create Your Child's Story?",
+    "description": "Join thousands of families creating magical, personalized reading experiences.",
+    "button": "Start Your Story"
+  }
+}
