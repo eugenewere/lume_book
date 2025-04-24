@@ -6,6 +6,7 @@ import { useSelector } from "react-redux";
 import { editorSelectors } from "../../store/editor/editor.selectors";
 import { ROUTES } from "../../constants/app";
 import { GeneratedPage } from "../../models/order.model";
+import { useToast } from "../../hooks/useToast";
 
 interface BookPreviewProps {
   sessionId: string;
@@ -18,6 +19,7 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
   onClose,
   onPrint,
 }) => {
+  const { info, success } = useToast();
   const storyDetails = useSelector(editorSelectors.storyDetails);
   const profileInfo = useSelector(editorSelectors.profileInfo);
   const navigate = useNavigate();
@@ -31,26 +33,19 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
     if (!sessionId) return;
 
     setIsSubmitting(true);
+    info("This operation may take a few moments to complete.");
 
-    const storyPages =
-      storyDetails?.pages.map((page) => ({
-        pageNumber: page.pageNumber,
-        text: page.text,
-      })) || [];
-
-    const request = {
+    const response = await orderApiService.completeOrder({
       sessionId,
-      storyPages,
-    };
-
-    const response = await orderApiService.completeOrder(request);
+    });
 
     setIsSubmitting(false);
 
     if (!response.isSucceeded) return;
 
+    success("Order completed successfully!");
     navigate(ROUTES.ORDER_COMPLETE);
-  }, [sessionId, storyDetails]);
+  }, [sessionId, success, info]);
 
   const handleNextPage = useCallback(() => {
     if (currentPage < storyDetails?.totalPageCount! - 1) {

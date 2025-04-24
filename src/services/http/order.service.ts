@@ -10,6 +10,7 @@ import {
   UpdateOrderStoryPagesRequest,
   UpdateOrderStoryPagesResponse,
 } from "../../types/orders/updateOrderStoryPages.type";
+import { REQUEST_TIMEOUT } from "../../constants/request-timeout.constants";
 
 const orderHttpInstance = createManagedAxiosInstance(
   buildGeneralApiInstanceConfig(getBaseURl())
@@ -31,9 +32,10 @@ const updateOrderStoryPages = async (request: UpdateOrderStoryPagesRequest) => {
 
 const completeOrder = async (request: CompleteOrderRequest) => {
   const options: AxiosRequestConfig = {
-    url: `/orders/complete`,
+    url: `/orders/completeOrder`,
     method: "post",
     data: request,
+    timeout: REQUEST_TIMEOUT,
   };
 
   const response =

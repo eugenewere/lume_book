@@ -19,6 +19,7 @@ import {
   EditableStoryContentExposedMethodsRef,
 } from "../components/editor/EditableStoryContent";
 import { EditorFooter } from "../components/editor/EditorFooter";
+import { StoryEditorGuide } from "../components/editor/StoryEditorGuide";
 import { editorActions } from "../store/editor/editor.actions";
 import { ROUTES, SESSION_ID_KEY } from "../constants/app";
 
@@ -116,6 +117,10 @@ export const EditorPage: React.FC = () => {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         <BookInfo storyEditorRef={storyEditorRef} />
+
+        <div className="my-8">
+          <StoryEditorGuide />
+        </div>
 
         {isPaid ? (
           <EditableStoryContent

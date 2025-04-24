@@ -66,7 +66,7 @@ export const BookInfo: React.FC<BookInfoProps> = ({ storyEditorRef }) => {
 
   return (
     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-8 transition-all">
-      <div className="flex flex-col md:flex-row gap-6 items-center">
+      <div className="flex flex-col md:flex-row gap-6 items-center justify-center">
         <div className="md:w-1/3 max-w-[250px] relative">
           <BookCover
             imageUrl={displayImageUrl}
@@ -112,47 +112,50 @@ export const BookInfo: React.FC<BookInfoProps> = ({ storyEditorRef }) => {
           )}
         </div>
 
-        <div className="md:w-2/3">
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-2">
-            {bookTitle}
-          </h1>
-          <p className="text-gray-600 dark:text-gray-300 mb-4">
-            A personalized adventure featuring {childName}
-          </p>
+        <div className="md:w-2/3 max-w-xl">
+          <div className="text-center md:text-left">
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-2">
+              {bookTitle}
+            </h1>
+            <p className="text-gray-600 dark:text-gray-300 mb-4">
+              A personalized adventure featuring {childName}
+            </p>
 
-          <div className="flex items-center text-gray-600 dark:text-gray-300 mb-4">
-            <span className="font-medium">{totalPages} pages</span>
-            <span className="mx-2">•</span>
-            <span>Age: {childAge || "Unknown"}</span>
-          </div>
+            <div className="flex items-center justify-center md:justify-start text-gray-600 dark:text-gray-300 mb-4">
+              <span className="font-medium">{totalPages} pages</span>
+              <span className="mx-2">•</span>
+              <span>Age: {childAge || "Unknown"}</span>
+            </div>
 
-          {/* Action buttons */}
-          <div className="flex flex-wrap gap-3 mt-4">
-            {/* Complete Order button (submits current story state and finalizes order) */}
-            {isPaid && sessionId && (
-              <CompleteOrderButton
-                sessionId={sessionId}
-                storyEditorRef={storyEditorRef}
-              />
+            {/* Action buttons */}
+            <div className="flex flex-wrap gap-3 mt-4 justify-center md:justify-start">
+              {/* Complete Order button (submits current story state and finalizes order) */}
+              {isPaid && sessionId && (
+                <CompleteOrderButton
+                  sessionId={sessionId}
+                  storyEditorRef={storyEditorRef}
+                />
+              )}
+            </div>
+
+            {/* Purchase banner (only for preview mode) */}
+            {isPreviewMode && (
+              <div className="mt-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-md p-3">
+                <div className="flex items-center flex-col md:flex-row">
+                  <span className="text-amber-600 dark:text-amber-400 font-medium text-sm text-center md:text-left mb-2 md:mb-0">
+                    Enjoying the story? Support us by purchasing the full
+                    version!
+                  </span>
+                  <button
+                    onClick={handlePurchase}
+                    className="md:ml-auto bg-amber-500 hover:bg-amber-600 text-white px-3 py-1 text-sm rounded-md transition-colors"
+                  >
+                    Purchase
+                  </button>
+                </div>
+              </div>
             )}
           </div>
-
-          {/* Purchase banner (only for preview mode) */}
-          {isPreviewMode && (
-            <div className="mt-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-md p-3">
-              <div className="flex items-center">
-                <span className="text-amber-600 dark:text-amber-400 font-medium text-sm">
-                  Enjoying the story? Support us by purchasing the full version!
-                </span>
-                <button
-                  onClick={handlePurchase}
-                  className="ml-auto bg-amber-500 hover:bg-amber-600 text-white px-3 py-1 text-sm rounded-md transition-colors"
-                >
-                  Purchase
-                </button>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </div>
