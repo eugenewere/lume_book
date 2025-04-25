@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { ChildProfileForm } from "../ChildProfile/ChildProfileForm";
 import { flowsActions } from "../../../store/flows/flows.actions";
-import { PhotoUploadStep } from "../ChildProfile/PhotoUploadStep";
+import { PhotoUploadStep } from "../ChildProfile/PhotoUploadStep/PhotoUploadStep";
 import { StorySelectionStep } from "./StorySelectionStep";
 import { CustomizeStoryStep } from "./CustomizeStoryStep";
 import { X } from "lucide-react";

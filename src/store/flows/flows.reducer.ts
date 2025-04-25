@@ -50,6 +50,11 @@ export const flowsSlice = createSlice({
       };
     },
 
+    clearBookCreationUploadedImage: (state) => {
+      state.bookCreation.uploadedImage =
+        initialState.bookCreation.uploadedImage;
+    },
+
     setSelectedStory: (
       state,
       action: PayloadAction<Pick<BookCatalogue, "id">>
