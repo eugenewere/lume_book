@@ -1,8 +1,8 @@
-import { ProfileInfo } from "../../models/childInfo.model";
+import { ChildProfile } from "../../types/child/child.types";
 
 export type GenerateStoryCoverRequest = {
   storyId: string;
-  profileInfo: ProfileInfo;
+  profileInfo: ChildProfile;
   image: File;
 };
 

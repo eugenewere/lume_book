@@ -1,8 +1,8 @@
-import { ProfileInfo } from "../../models/childInfo.model";
+import { ChildProfile } from "../../types/child/child.types";
 import { GeneratedStory } from "../../models/generatedStory.model";
 
 export type GenerateStoryRequest = {
-  childInfo: ProfileInfo;
+  childInfo: ChildProfile;
   bookId: string;
   image: File;
 };

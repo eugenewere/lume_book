@@ -4,7 +4,6 @@ import { BookCreationStep } from "./StoryCreationFlow";
 import { Button } from "../../ui/Button";
 import { ArrowLeft, RefreshCw, Check, AlertTriangle } from "lucide-react";
 import { storiesApiService } from "../../../services/http/stories.service";
-import { ProfileInfo } from "../../../models/childInfo.model";
 import { authSelectors } from "../../../store/auth/auth.selectors";
 import { AuthRequiredComponent } from "./AuthRequiredComponent";
 import { editorActions } from "../../../store/editor/editor.actions";
@@ -53,18 +52,11 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
     setAuthError(false);
     setGenerateError(null);
 
-    const profileInfo: ProfileInfo = {
-      name: childProfile.name,
-      age: childProfile.age,
-      gender: childProfile.gender || "neutral", // Provide a default value
-      eyeColor: childProfile.eyeColor || "brown", // Provide a default value
-    };
-
     try {
       const generateStoryCoverResponse =
         await storiesApiService.controlledGenerateStoryCover({
           storyId: selectedStoryId.toString(),
-          profileInfo,
+          profileInfo: { ...childProfile },
           image: uploadedImageFile,
         });
 

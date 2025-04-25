@@ -1,11 +1,11 @@
-import { ProfileInfo } from "../../models/childInfo.model";
+import { ChildProfile } from "../../types/child/child.types";
 import { Order } from "../../models/order.model";
 
 export type GeneratePartialStoryWithAvatarRequest = {
   storyId: string;
   profileInfo: {
     originalChildImageUrl: string;
-  } & ProfileInfo;
+  } & ChildProfile;
   coverImageUrl: string;
 };
 

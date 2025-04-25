@@ -28,6 +28,28 @@ const hairColorOptions: SelectOption[] = [
   { value: "other", label: "Other" },
 ];
 
+const hairStyleOptions: SelectOption[] = [
+  { value: "straight", label: "Straight" },
+  { value: "wavy", label: "Wavy" },
+  { value: "curly", label: "Curly" },
+  { value: "coily", label: "Coily" },
+  { value: "short", label: "Short" },
+  { value: "long", label: "Long" },
+  { value: "bald", label: "Bald" },
+  { value: "other", label: "Other" },
+];
+
+const skinToneOptions: SelectOption[] = [
+  { value: "fair", label: "Fair" },
+  { value: "light", label: "Light" },
+  { value: "medium", label: "Medium" },
+  { value: "olive", label: "Olive" },
+  { value: "tan", label: "Tan" },
+  { value: "brown", label: "Brown" },
+  { value: "dark", label: "Dark" },
+  { value: "deepDark", label: "Deep Dark" },
+];
+
 const eyeColorOptions: SelectOption[] = [
   { value: "brown", label: "Brown" },
   { value: "blue", label: "Blue" },
@@ -64,7 +86,9 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
       name: childProfile?.name || "",
       age: childProfile?.age || 5,
       hairColor: childProfile?.hairColor || "brown",
+      hairStyle: childProfile?.hairStyle || "straight",
       eyeColor: childProfile?.eyeColor || "brown",
+      skinTone: childProfile?.skinTone || "fair",
       gender: childProfile?.gender || "girl",
     },
   });
@@ -179,7 +203,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
                 showValue={true}
                 valueLabel=" years old"
                 error={errors.age?.message}
-                value={value}
+                value={value || 1}
                 onChange={(e) => onChange(parseInt(e.target.value) || 1)}
                 {...field}
               />
@@ -201,6 +225,20 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
           />
 
           <Controller
+            name="hairStyle"
+            control={control}
+            render={({ field }) => (
+              <Select
+                label="Hair Style"
+                required
+                error={errors.hairStyle?.message}
+                options={hairStyleOptions}
+                {...field}
+              />
+            )}
+          />
+
+          <Controller
             name="eyeColor"
             control={control}
             render={({ field }) => (
@@ -209,6 +247,20 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
                 required
                 error={errors.eyeColor?.message}
                 options={eyeColorOptions}
+                {...field}
+              />
+            )}
+          />
+
+          <Controller
+            name="skinTone"
+            control={control}
+            render={({ field }) => (
+              <Select
+                label="Skin Tone"
+                required
+                error={errors.skinTone?.message}
+                options={skinToneOptions}
                 {...field}
               />
             )}

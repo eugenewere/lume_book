@@ -1,4 +1,4 @@
-import { ProfileInfo } from "./childInfo.model";
+import { ChildProfile } from "../types/child/child.types";
 
 export type Order = {
   _id: string;
@@ -12,7 +12,7 @@ export type Order = {
   storyDetails: StoryDetails;
   profileInfo: {
     originalChildImageUrl: string;
-  } & ProfileInfo;
+  } & ChildProfile;
 };
 
 export type GeneratedPage = {
