@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { APP_NAME, ROUTES } from "../../constants/app";
-import Logo from "../../assets/images/logos/Whimsy_logo_squre_transparent.png";
+import { APP_NAME, ROUTES } from "../../../constants/app";
+import Logo from "../../../assets/images/logos/Whimsy_logo_squre_transparent.png";
+import { VersionInfo } from "./VersionInfo";
 
 const footerLinks = {
   legal: [
@@ -110,6 +111,7 @@ export const Footer = () => {
           <p className="text-center text-sm text-gray-400 pb-6">
             © {currentYear} {APP_NAME}. All rights reserved.
           </p>
+          <VersionInfo />
         </div>
       </div>
     </footer>

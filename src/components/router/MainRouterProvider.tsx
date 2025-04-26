@@ -1,7 +1,7 @@
 import { Route, Routes, Outlet } from "react-router-dom";
 import { Layout } from "../layout/Layout";
 import { EditorLayout } from "../layout/EditorLayout";
-import { ProtectedRoute } from "../layout/ProtectedRoute";
+import { ProtectedRoute } from "./ProtectedRoute";
 import { HomePage } from "../../pages/HomePage";
 import { NotFoundPage } from "../../pages/NotFoundPage";
 import { LoginPage } from "../../pages/LoginPage";
