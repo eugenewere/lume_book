@@ -1,7 +1,7 @@
 import { io, Socket } from "socket.io-client";
 import store from "../store";
 
-class SocketIOService {
+export class SocketIOService {
   private socket: Socket | null = null;
   private static instance: SocketIOService;
 
@@ -49,6 +49,14 @@ class SocketIOService {
     } catch (error) {
       console.error("Socket initialization error:", error);
     }
+  }
+
+  getSocketInstance() {
+    if (!this.socket) {
+      this.buildNewConnection();
+      return;
+    }
+    return this.socket;
   }
 
   identifyUser(userId: string) {

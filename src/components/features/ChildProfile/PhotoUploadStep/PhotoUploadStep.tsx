@@ -9,6 +9,7 @@ import ImageCropper from "../ImageCropper";
 import { Header } from "./Header";
 import { UploadZone } from "./UploadZone";
 import { PhotoExamples } from "./PhotoExamples";
+import { uploadApiService } from "../../../../services/http/upload.service";
 
 // Define the interface locally in the file
 interface PhotoUploadState {
@@ -128,18 +129,19 @@ export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
   }, [handleIsTransition]);
 
   const handlePhotoUploaded = useCallback(
-    (file: File, uploadedImageSrc: string) => {
+    async (file: File, uploadedImageSrc: string) => {
       handleIsTransition(true);
-
-      dispatch(
-        flowsActions.setBookCreationUploadedImage({
-          fileName: file.name,
-          type: file.type,
-          size: file.size,
-          lastModified: file.lastModified,
-          src: uploadedImageSrc,
-        })
-      );
+      const response = await uploadApiService.controlledUploadTempFile(file);
+      console.log(response);
+      // dispatch(
+      //   flowsActions.setBookCreationUploadedImage({
+      //     fileName: file.name,
+      //     type: file.type,
+      //     size: file.size,
+      //     lastModified: file.lastModified,
+      //     src: uploadedImageSrc,
+      //   })
+      // );
 
       if (childProfile) {
         dispatch(

@@ -3,6 +3,7 @@ import { FlowsState, UploadedImage } from "./flows.types";
 import { BookCatalogue } from "../../models/bookCatalogue.model";
 import { BookCreationStep } from "../../components/features/StoryCreation/StoryCreationFlow";
 import { ChildProfile } from "../../types/child/child.types";
+import { flowsThunkActionsBuilder } from "./flows-builders/flows.thunk-builder";
 
 const initialState: FlowsState = {
   bookCreation: {
@@ -37,19 +38,6 @@ export const flowsSlice = createSlice({
       state.bookCreation.childProfile = action.payload;
     },
 
-    setBookCreationUploadedImage: (
-      state,
-      action: PayloadAction<UploadedImage>
-    ) => {
-      state.bookCreation.uploadedImage = {
-        fileName: action.payload.fileName,
-        type: action.payload.type,
-        size: action.payload.size,
-        lastModified: action.payload.lastModified,
-        src: action.payload.src,
-      };
-    },
-
     clearBookCreationUploadedImage: (state) => {
       state.bookCreation.uploadedImage =
         initialState.bookCreation.uploadedImage;
@@ -66,6 +54,7 @@ export const flowsSlice = createSlice({
       state.bookCreation = initialState.bookCreation;
     },
   },
+  extraReducers: flowsThunkActionsBuilder,
 });
 
 export default flowsSlice.reducer;

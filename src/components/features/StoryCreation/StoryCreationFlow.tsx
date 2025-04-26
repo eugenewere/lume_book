@@ -4,7 +4,7 @@ import { ChildProfileForm } from "../ChildProfile/ChildProfileForm";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { PhotoUploadStep } from "../ChildProfile/PhotoUploadStep/PhotoUploadStep";
 import { StorySelectionStep } from "./StorySelectionStep";
-import { CustomizeStoryStep } from "./CustomizeStoryStep";
+import { CustomizeStoryStep } from "./CustomizeStoryStep/CustomizeStoryStep";
 import { X } from "lucide-react";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
 import { useScrollLock } from "../../../hooks/useScrollLock";

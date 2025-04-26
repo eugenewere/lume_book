@@ -14,13 +14,7 @@ export interface BookCreationFlowState {
   uploadedImage?: UploadedImage;
 }
 
-export type ImageMetaData = {
-  fileName?: string;
-  type?: string;
-  size?: number;
-  lastModified?: number;
-};
-
-export interface UploadedImage extends ImageMetaData {
-  src?: string;
+export interface UploadedImage {
+  url: string;
+  imageId: string;
 }
