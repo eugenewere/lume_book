@@ -1,19 +1,22 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { APP_NAME, NAV_LINKS, ROUTES } from "../../constants/app";
-import { Button } from "../ui/Button";
-import Logo from "../../assets/images/logos/Whimsy_logo_squre_transparent.png";
+import { APP_NAME, NAV_LINKS, ROUTES } from "../../../constants/app";
+import { Button } from "../../../components/ui/Button";
+import Logo from "../../../assets/images/logos/Whimsy_logo_squre_transparent.png";
 import { useSelector } from "react-redux";
-import { authSelectors } from "../../store/auth/auth.selectors";
-import { useAppDispatch } from "../../store";
-import { authThunkActions } from "../../store/auth/auth-builders/auth.thunk-builder";
-
+import { authSelectors } from "../../../store/auth/auth.selectors";
+import { useAppDispatch } from "../../../store";
+import { authThunkActions } from "../../../store/auth/auth-builders/auth.thunk-builder";
+import { useClickOutside } from "../../../hooks/useClickOutside";
+import { MobileMenu } from "./Menu/MobileMenu";
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const isAuthenticated = useSelector(authSelectors.selectIsAuthenticated);
   const dispatch = useAppDispatch();
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,13 +33,21 @@ export const Header = () => {
     };
   }, [scrolled]);
 
-  const toggleMenu = () => {
+  useClickOutside(
+    [mobileMenuRef, menuButtonRef],
+    () => {
+      if (isMenuOpen) setIsMenuOpen(false);
+    },
+    isMenuOpen
+  );
+
+  const toggleMenu = useCallback(() => {
     setIsMenuOpen(!isMenuOpen);
-  };
+  }, [isMenuOpen]);
 
   const handleLogout = useCallback(() => {
     dispatch(authThunkActions.logoutThunk());
-  }, [dispatch]);
+  }, []);
 
   return (
     <header
@@ -92,6 +103,7 @@ export const Header = () => {
           {/* Mobile menu button */}
           <div className="flex md:hidden">
             <button
+              ref={menuButtonRef}
               type="button"
               className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
               aria-controls="mobile-menu"
@@ -111,38 +123,14 @@ export const Header = () => {
         </div>
       </div>
 
-      {/* Mobile menu */}
       {isMenuOpen && (
-        <div
-          className="absolute inset-x-0 top-16 z-10 origin-top transform bg-white p-2 transition dark:bg-gray-900 md:hidden"
-          id="mobile-menu"
-        >
-          <div className="space-y-1 px-2 pb-3 pt-2">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className="block rounded-md px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-100 hover:text-primary-600 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-primary-400"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="mt-4 px-3">
-              {isAuthenticated ? (
-                <Button fullWidth variant="outline" onClick={handleLogout}>
-                  Sign Out
-                </Button>
-              ) : (
-                <Link to={ROUTES.LOGIN}>
-                  <Button fullWidth onClick={() => setIsMenuOpen(false)}>
-                    Sign In
-                  </Button>
-                </Link>
-              )}
-            </div>
-          </div>
-        </div>
+        <MobileMenu
+          isAuthenticated={isAuthenticated}
+          isOpen={isMenuOpen}
+          onClose={() => setIsMenuOpen(false)}
+          onLogout={handleLogout}
+          menuRef={mobileMenuRef as React.RefObject<HTMLDivElement>}
+        />
       )}
     </header>
   );

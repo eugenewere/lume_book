@@ -32,7 +32,7 @@ export const BookCard: FC<BookCatalogue> = ({
     >
       <div className="relative overflow-hidden rounded-lg shadow-lg mb-3">
         <img
-          src={image.default}
+          src={image?.default || undefined}
           alt={title}
           className="w-full h-40 md:h-48 lg:h-60 object-cover object-center transition-transform duration-300 group-hover:scale-105"
         />
