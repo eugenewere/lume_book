@@ -8,7 +8,9 @@ import {
 import { useAppDispatch } from "../../store";
 import { editorActions } from "../../store/editor/editor.actions";
 import { debounce } from "../../utils/common.utils";
+import { isPageProcessing } from "../../utils/story.utils";
 import { EditorCandidateImages } from "./EditorCandidateImages";
+import { StoryPreviewLoader } from "./StoryContent/StoryPreviewList/StoryPreviewLoader";
 
 interface EditableStoryContentProps {
   generatedPagesMap: GeneratedPageMap;
@@ -118,21 +120,27 @@ export const EditableStoryContent = ({
             <div className="flex flex-col md:flex-row">
               {/* Page image */}
               <div className="w-full md:w-1/2 relative">
-                <div className="aspect-square md:aspect-auto md:h-full">
-                  <img
-                    src={page.selectedBookImage}
-                    alt={`Page ${pageIndex} illustration`}
-                    className="w-full h-full object-contain md:object-cover"
-                  />
-                </div>
-                <EditorCandidateImages
-                  candidateImages={page.candidateImages}
-                  selectedImage={page.selectedBookImage}
-                  onSelectImage={(image) =>
-                    handleSelectCandidateImage(pageIndex, image)
-                  }
-                  className="absolute bottom-0 left-0 right-0 py-1 px-1.5 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm"
-                />
+                {isPageProcessing(page) ? (
+                  <StoryPreviewLoader />
+                ) : (
+                  <>
+                    <div className="aspect-square md:aspect-auto md:h-full">
+                      <img
+                        src={page.selectedBookImage}
+                        alt={`Page ${pageIndex} illustration`}
+                        className="w-full h-full object-contain md:object-cover"
+                      />
+                    </div>
+                    <EditorCandidateImages
+                      candidateImages={page.candidateImages}
+                      selectedImage={page.selectedBookImage}
+                      onSelectImage={(image) =>
+                        handleSelectCandidateImage(pageIndex, image)
+                      }
+                      className="absolute bottom-0 left-0 right-0 py-1 px-1.5 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm"
+                    />
+                  </>
+                )}
               </div>
 
               {/* Editable page text */}

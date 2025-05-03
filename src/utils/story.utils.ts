@@ -1,5 +1,6 @@
+import { PredictionStatus } from "../enums/prediction.enum";
 import { GeneratedPage } from "../models/order.model";
-import { GeneratedPageMap } from "../store/editor/editor.types";
+import { GeneratedPageMap, IntendedPage } from "../store/editor/editor.types";
 
 export const formatPagesFromGeneratedPagesMap = (
   generatedPagesMap: GeneratedPageMap
@@ -10,4 +11,13 @@ export const formatPagesFromGeneratedPagesMap = (
     imageUrl: page.selectedBookImage,
     candidateImages: page.candidateImages,
   }));
+};
+
+export const isPageProcessing = (page: IntendedPage) => {
+  return (
+    !page.status ||
+    page.status === PredictionStatus.PROCESSING ||
+    page.status === PredictionStatus.PENDING ||
+    page.status === PredictionStatus.STARTING
+  );
 };

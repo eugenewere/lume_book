@@ -1,7 +1,6 @@
 import { StoryPreviewLoader } from "./StoryPreviewLoader";
-import { PredictionStatus } from "../../../../enums/prediction.enum";
+import { isPageProcessing } from "../../../../utils/story.utils";
 import { IntendedPage } from "../../../../store/editor/editor.types";
-import { useCallback } from "react";
 
 type StoryPreviewListProps = {
   contentPages: IntendedPage[];
@@ -10,15 +9,6 @@ type StoryPreviewListProps = {
 const StoryPreviewList: React.FC<StoryPreviewListProps> = ({
   contentPages,
 }) => {
-  const isPageProcessing = useCallback((page: IntendedPage) => {
-    return (
-      !page.status ||
-      page.status === PredictionStatus.PROCESSING ||
-      page.status === PredictionStatus.PENDING ||
-      page.status === PredictionStatus.STARTING
-    );
-  }, []);
-
   return (
     <>
       {contentPages.slice(1).map((page, pageIndex) => {
