@@ -95,6 +95,13 @@ export const editorSlice = createSlice({
       page.text[action.payload.paragraphIndex] = action.payload.text;
       state.generatedPagesMap[action.payload.pageNumber] = page;
     },
+    updatePageSelectedBookImage: (
+      state,
+      action: PayloadAction<{ pageNumber: number; bookImage: string }>
+    ) => {
+      state.generatedPagesMap[action.payload.pageNumber].selectedBookImage =
+        action.payload.bookImage;
+    },
     clearState: (state) => {
       state = initialState;
     },

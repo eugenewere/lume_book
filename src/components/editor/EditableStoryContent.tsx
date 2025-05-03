@@ -8,6 +8,7 @@ import {
 import { useAppDispatch } from "../../store";
 import { editorActions } from "../../store/editor/editor.actions";
 import { debounce } from "../../utils/common.utils";
+import { EditorCandidateImages } from "./EditorCandidateImages";
 
 interface EditableStoryContentProps {
   generatedPagesMap: GeneratedPageMap;
@@ -75,6 +76,18 @@ export const EditableStoryContent = ({
     [debouncedUpdateText]
   );
 
+  const handleSelectCandidateImage = useCallback(
+    (pageIndex: number, bookImage: string) => {
+      dispatch(
+        editorActions.updatePageSelectedBookImage({
+          pageNumber: pageIndex,
+          bookImage,
+        })
+      );
+    },
+    []
+  );
+
   return (
     <div className="space-y-8">
       <div className="bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700 rounded-lg p-4 mb-6 flex items-center">
@@ -112,6 +125,14 @@ export const EditableStoryContent = ({
                     className="w-full h-full object-contain md:object-cover"
                   />
                 </div>
+                <EditorCandidateImages
+                  candidateImages={page.candidateImages}
+                  selectedImage={page.selectedBookImage}
+                  onSelectImage={(image) =>
+                    handleSelectCandidateImage(pageIndex, image)
+                  }
+                  className="absolute bottom-0 left-0 right-0 py-1 px-1.5 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm"
+                />
               </div>
 
               {/* Editable page text */}
