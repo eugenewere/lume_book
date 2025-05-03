@@ -8,13 +8,7 @@ export interface FlowsState {
 
 export interface BookCreationFlowState {
   active: boolean;
-  selectedStoryInfo: Pick<BookCatalogue, "id"> | null;
+  selectedStoryId: number | null;
   currentStep?: BookCreationStep;
   childProfile?: ChildProfile;
-  uploadedImage?: UploadedImage;
-}
-
-export interface UploadedImage {
-  url: string;
-  imageId: string;
 }

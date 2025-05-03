@@ -1,6 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { FlowsState, UploadedImage } from "./flows.types";
-import { BookCatalogue } from "../../models/bookCatalogue.model";
+import { FlowsState } from "./flows.types";
 import { BookCreationStep } from "../../components/features/StoryCreation/StoryCreationFlow";
 import { ChildProfile } from "../../types/child/child.types";
 import { flowsThunkActionsBuilder } from "./flows-builders/flows.thunk-builder";
@@ -8,7 +7,7 @@ import { flowsThunkActionsBuilder } from "./flows-builders/flows.thunk-builder";
 const initialState: FlowsState = {
   bookCreation: {
     active: false,
-    selectedStoryInfo: null,
+    selectedStoryId: null,
   },
 };
 
@@ -35,19 +34,21 @@ export const flowsSlice = createSlice({
       state,
       action: PayloadAction<ChildProfile>
     ) => {
-      state.bookCreation.childProfile = action.payload;
+      state.bookCreation.childProfile = {
+        ...state.bookCreation.childProfile,
+        ...action.payload,
+      };
     },
 
     clearBookCreationUploadedImage: (state) => {
-      state.bookCreation.uploadedImage =
-        initialState.bookCreation.uploadedImage;
+      state.bookCreation.childProfile = {
+        ...state.bookCreation.childProfile,
+        originalChildImageUrl: undefined,
+      };
     },
 
-    setSelectedStory: (
-      state,
-      action: PayloadAction<Pick<BookCatalogue, "id">>
-    ) => {
-      state.bookCreation.selectedStoryInfo = action.payload;
+    setSelectedStory: (state, action: PayloadAction<number>) => {
+      state.bookCreation.selectedStoryId = action.payload;
     },
 
     resetBookCreation: (state) => {

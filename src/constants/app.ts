@@ -15,6 +15,8 @@ export const ROUTES = {
   PRIVACY_POLICY: "/privacy-policy",
   LOGIN: "/login",
   EDITOR: "/editor",
+  EDITOR_PREVIEW: "/editor/preview",
+  EDITOR_EDIT: "/editor",
   ORDER_COMPLETE: "/order-complete",
   TERMS_OF_SERVICE: "/terms-of-service",
   FAQ: "/faq",

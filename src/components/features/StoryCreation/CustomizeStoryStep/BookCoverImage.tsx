@@ -7,7 +7,7 @@ interface BookCoverImageProps {
   generateError: string | null;
   childProfile: ChildProfile | undefined;
   generatedImages: string[];
-  selectedImageIndex: number;
+  selectedImageUrl?: string;
 }
 
 export const BookCoverImage: React.FC<BookCoverImageProps> = ({
@@ -15,7 +15,7 @@ export const BookCoverImage: React.FC<BookCoverImageProps> = ({
   generateError,
   childProfile,
   generatedImages,
-  selectedImageIndex,
+  selectedImageUrl,
 }) => {
   const renderContent = () => {
     if (isGenerating && !generateError) {
@@ -23,7 +23,7 @@ export const BookCoverImage: React.FC<BookCoverImageProps> = ({
     } else if (generatedImages.length > 0) {
       return (
         <img
-          src={generatedImages[selectedImageIndex]}
+          src={selectedImageUrl}
           alt={`${childProfile?.name}'s book cover`}
           className="w-full aspect-[4/5] object-cover"
         />

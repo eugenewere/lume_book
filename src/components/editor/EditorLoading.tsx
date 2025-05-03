@@ -4,30 +4,26 @@ import socketIOService from "../../socketIO/socketIOService";
 import { SOCKET_IO_EVENTS } from "../../constants/socket-io.constants";
 
 interface StoryProgress {
-  page: number;
-  totalPages: number;
   message: string;
 }
 
 export const EditorLoading: React.FC = () => {
   const [progress, setProgress] = useState<StoryProgress>({
-    page: 0,
-    totalPages: 1,
     message: "Preparing your story...",
   });
 
-  useEffect(() => {
-    const handleProgress = (data: StoryProgress) => {
-      setProgress(data);
-    };
+  // useEffect(() => {
+  //   const handleProgress = (data: StoryProgress) => {
+  //     setProgress(data);
+  //   };
 
-    socketIOService.on(SOCKET_IO_EVENTS.STORY_PROGRESS, handleProgress);
+  //   socketIOService.on(SOCKET_IO_EVENTS.STORY_PROGRESS, handleProgress);
 
-    return () => {
-      // Properly clean up the socket listener
-      socketIOService.off(SOCKET_IO_EVENTS.STORY_PROGRESS, handleProgress);
-    };
-  }, []);
+  //   return () => {
+  //     // Properly clean up the socket listener
+  //     socketIOService.off(SOCKET_IO_EVENTS.STORY_PROGRESS, handleProgress);
+  //   };
+  // }, []);
 
   return (
     <div className="bg-blue-50 dark:bg-gray-900 min-h-screen">
@@ -38,11 +34,9 @@ export const EditorLoading: React.FC = () => {
             Creating your story...
           </h2>
 
-          <StoryProgressTracker
-            currentPage={progress.page}
-            totalPages={progress.totalPages}
+          {/* <StoryProgressTracker
             message={progress.message}
-          />
+          /> */}
         </div>
       </div>
     </div>

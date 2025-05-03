@@ -10,7 +10,7 @@ import { ApiResponse } from "../../../types/api-base";
 
 export const updateOrderStoryPagesThunk = createAsyncThunk(
   "editor/updateOrderStoryPagesThunk",
-  async (request: UpdateOrderStoryPagesRequest, thunkApi) => {
+  async (request: UpdateOrderStoryPagesRequest) => {
     const response = await orderApiService.updateOrderStoryPages(request);
     return response;
   }

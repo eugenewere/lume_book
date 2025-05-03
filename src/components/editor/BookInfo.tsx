@@ -1,6 +1,5 @@
 import React, { useCallback } from "react";
 import { useSelector } from "react-redux";
-import { useLocation } from "react-router-dom";
 import { BookCover } from "./BookCover";
 import { GeneratedPage } from "../../models/order.model";
 import { CompleteOrderButton } from "./CompleteOrderButton";
@@ -8,34 +7,23 @@ import { editorSelectors } from "../../store/editor/editor.selectors";
 import { PaymentService } from "../../services/http/payment.service";
 import { CreateCheckoutSessionRequest } from "../../types/payment/CheckoutSession.type";
 import { PaymentCurrencyEnum } from "../../enums/paymentCurrency.enum";
-import { SESSION_ID_KEY } from "../../constants/app";
 import { EditableStoryContentExposedMethodsRef } from "./EditableStoryContent";
+import { ExternalLink } from "../ui/icons";
 
 interface BookInfoProps {
   storyEditorRef: React.RefObject<EditableStoryContentExposedMethodsRef | null>;
 }
 
 export const BookInfo: React.FC<BookInfoProps> = ({ storyEditorRef }) => {
-  const location = useLocation();
+  const order = useSelector(editorSelectors.order);
+  const isPreviewMode = useSelector(editorSelectors.isPreviewMode);
+  const generatedCoverImage = useSelector(editorSelectors.coverImage);
 
-  // Get data from Redux instead of props
-  const order = useSelector(editorSelectors.selectOrder);
-  const childBookInfo = useSelector(editorSelectors.selectChildBookInfo);
-  const isPreviewMode = useSelector(editorSelectors.selectIsPreviewMode);
-
-  // Get session ID from URL query params
-  const queryParams = new URLSearchParams(location.search);
-  const sessionId = queryParams.get(SESSION_ID_KEY);
-
-  // Derive values from Redux state
   const bookTitle = order?.storyDetails?.title || "Adventure Book";
   const childName = order?.profileInfo?.name || "Child";
   const displayImageUrl =
-    order?.storyDetails?.pages?.[0]?.imageUrl ||
-    childBookInfo.generatedCoverImage ||
-    "";
-  const childImageUrl =
-    order?.profileInfo?.originalChildImageUrl || childBookInfo.uploadedImageSrc;
+    order?.storyDetails?.pages?.[0]?.imageUrl || generatedCoverImage || "";
+  const childImageUrl = order?.profileInfo?.originalChildImageUrl;
   const childAge = order?.profileInfo?.age;
 
   // Get content pages
@@ -89,23 +77,7 @@ export const BookInfo: React.FC<BookInfoProps> = ({ storyEditorRef }) => {
                   onClick={() => window.open(childImageUrl, "_blank")}
                   title="View original photo"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    className="w-4 h-4"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M4.25 5.5a.75.75 0 00-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 00.75-.75v-4a.75.75 0 011.5 0v4A2.25 2.25 0 0112.75 17h-8.5A2.25 2.25 0 012 14.75v-8.5A2.25 2.25 0 014.25 4h5a.75.75 0 010 1.5h-5z"
-                      clipRule="evenodd"
-                    />
-                    <path
-                      fillRule="evenodd"
-                      d="M6.194 12.753a.75.75 0 001.06.053L16.5 4.44v2.81a.75.75 0 001.5 0v-4.5a.75.75 0 00-.75-.75h-4.5a.75.75 0 000 1.5h2.553l-9.056 8.194a.75.75 0 00-.053 1.06z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
+                  <ExternalLink className="w-4 h-4" />
                 </div>
               </div>
             </div>
@@ -127,14 +99,9 @@ export const BookInfo: React.FC<BookInfoProps> = ({ storyEditorRef }) => {
               <span>Age: {childAge || "Unknown"}</span>
             </div>
 
-            {/* Action buttons */}
             <div className="flex flex-wrap gap-3 mt-4 justify-center md:justify-start">
-              {/* Complete Order button (submits current story state and finalizes order) */}
-              {isPaid && sessionId && (
-                <CompleteOrderButton
-                  sessionId={sessionId}
-                  storyEditorRef={storyEditorRef}
-                />
+              {isPaid && (
+                <CompleteOrderButton storyEditorRef={storyEditorRef} />
               )}
             </div>
 

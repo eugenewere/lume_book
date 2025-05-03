@@ -6,12 +6,10 @@ import { storiesApiService } from "../../../../services/http/stories.service";
 import { authSelectors } from "../../../../store/auth/auth.selectors";
 import { AuthRequiredComponent } from "../AuthRequiredComponent";
 import { editorActions } from "../../../../store/editor/editor.actions";
-import { editorSelectors } from "../../../../store/editor/editor.selectors";
 import { useAppDispatch } from "../../../../store";
 import { flowsActions } from "../../../../store/flows/flows.actions";
 import { useNavigate } from "react-router-dom";
 import { flowsSelectors } from "../../../../store/flows/flows.selectors";
-import { useUploadedImageFile } from "../../../../hooks/useUploadedImageFile";
 import { useSocketImage } from "../../../../hooks/useSocketImage";
 import { PredictionStatus } from "../../../../enums/prediction.enum";
 import {
@@ -21,74 +19,91 @@ import {
   ImageSelector,
   ActionButtons,
 } from "./";
+import { ApiResponse } from "../../../../types/api-base";
+import { CreatePreOrderResponse } from "../../../../types/orders/createPreOrder.type";
+import { ROUTES } from "../../../../constants/app";
+
+const COVER_PAGE_INDEX = 0;
 
 interface CustomizeStoryStepProps {}
 
 export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { imageMap, status, error, reset, getImagesByIndex } = useSocketImage();
-  console.log("imageMap", imageMap);
 
   const childProfile = useSelector(flowsSelectors.childProfile);
-  const uploadedImageFile = useUploadedImageFile();
-  const uploadedImageSrc = useSelector(flowsSelectors.uploadedImageSrc);
-  const hasUploadedImage = useSelector(flowsSelectors.hasUploadedImage);
-  const selectedStoryId = useSelector(editorSelectors.selectSelectedStoryId);
+  const selectedStoryId = useSelector(flowsSelectors.selectedStoryId);
   const isAuthenticated = useSelector(authSelectors.selectIsAuthenticated);
-
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [isStarting, setIsStarting] = useState(false);
 
-  const isGenerating = status === PredictionStatus.PROCESSING;
-  const generatedImageUrls = useMemo(() => {
-    const imageUrls = getImagesByIndex(selectedImageIndex);
-    return imageUrls || [];
-  }, [getImagesByIndex, selectedImageIndex]);
-
-  const handleGenerateImage = useCallback(async () => {
-    console.log("selectedStoryId", selectedStoryId);
-    console.log("childProfile", childProfile);
-    console.log("hasUploadedImage", hasUploadedImage);
-    console.log("uploadedImageFile", uploadedImageFile);
-
-    if (
-      !selectedStoryId ||
-      !childProfile ||
-      !hasUploadedImage ||
-      !uploadedImageFile
-    ) {
-      return;
-    }
-
-    if (!isAuthenticated) {
-      return;
-    }
-
-    await storiesApiService.controlledGenerateStoryCover({
-      storyId: selectedStoryId.toString(),
-      profileInfo: { ...childProfile },
-      image: uploadedImageFile,
-    });
-  }, [
-    childProfile,
-    hasUploadedImage,
-    uploadedImageFile,
-    selectedStoryId,
-    isAuthenticated,
-  ]);
+  const {
+    generatedPagesMap,
+    error,
+    selectImageFromImageOptions,
+    getSelectedImageByPageNumber,
+    getCandidateImagesByPageNumber,
+  } = useSocketImage();
 
   useEffect(() => {
+    if (
+      generatedPagesMap[COVER_PAGE_INDEX]?.status === PredictionStatus.SUCCEEDED
+    )
+      return;
     handleGenerateImage();
   }, []);
 
-  const handleImageSelect = (index: number) => {
-    setSelectedImageIndex(index);
+  useEffect(() => {
+    const status = generatedPagesMap[COVER_PAGE_INDEX]?.status;
+    if (
+      status === PredictionStatus.SUCCEEDED ||
+      status === PredictionStatus.FAILED
+    ) {
+      setIsStarting(false);
+    }
+  }, [generatedPagesMap[COVER_PAGE_INDEX]?.status]);
+
+  const handleGenerateImage = useCallback(async () => {
+    if (!selectedStoryId || !childProfile) {
+      return;
+    }
+    if (!isAuthenticated) {
+      return;
+    }
+    setIsStarting(true);
+    const response = await storiesApiService.generateStoryCover({
+      storyId: selectedStoryId.toString(),
+      profileInfo: childProfile,
+    });
+    if (!response.isSucceeded || !response.data) {
+      setIsStarting(false);
+      return;
+    }
     dispatch(
-      editorActions.setChildBookInfo({
-        generatedCoverImage: generatedImageUrls[index],
-      })
+      flowsActions.setBookCreationChildProfile(response.data.profileInfo)
     );
-  };
+  }, [childProfile, selectedStoryId, isAuthenticated]);
+
+  const coverImageOptionUrls = useMemo(() => {
+    return getCandidateImagesByPageNumber(COVER_PAGE_INDEX) || [];
+  }, [getCandidateImagesByPageNumber]);
+
+  const selectedImageUrl = useMemo(() => {
+    return getSelectedImageByPageNumber(COVER_PAGE_INDEX);
+  }, [getSelectedImageByPageNumber]);
+
+  const isGenerating = useMemo(() => {
+    const page = generatedPagesMap[COVER_PAGE_INDEX];
+    return isStarting || page?.status === PredictionStatus.PROCESSING;
+  }, [isStarting, generatedPagesMap]);
+
+  const handleImageSelect = useCallback(
+    (index: number) => {
+      setSelectedImageIndex(index);
+      selectImageFromImageOptions(COVER_PAGE_INDEX, index);
+    },
+    [selectImageFromImageOptions]
+  );
 
   const onBack = useCallback(() => {
     dispatch(
@@ -96,10 +111,25 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
     );
   }, []);
 
-  const handleApprove = useCallback(() => {
-    navigate("/editor");
+  const handleApprove = useCallback(async () => {
+    if (!childProfile || !selectedStoryId) return;
+
+    const createPreOrderResponse = (
+      await dispatch(
+        editorActions.createPreOrderThunk({
+          childProfile,
+          storyId: selectedStoryId,
+          coverImageUrl: selectedImageUrl!,
+        })
+      )
+    ).payload as ApiResponse<CreatePreOrderResponse>;
+
+    if (!createPreOrderResponse.isSucceeded || !createPreOrderResponse.data)
+      return;
+
+    navigate(`${ROUTES.EDITOR_PREVIEW}/${createPreOrderResponse.data._id}`);
     dispatch(flowsActions.resetBookCreation());
-  }, []);
+  }, [childProfile, selectedStoryId, selectedImageUrl]);
 
   if (!isAuthenticated) {
     return (
@@ -131,11 +161,10 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
       {error && <ErrorMessage message={error} />}
 
       <div className="flex flex-col items-center">
-        {/* Child profile header */}
-        {hasUploadedImage && childProfile && (
+        {childProfile && (
           <ChildProfileHeader
             childProfile={childProfile}
-            uploadedImageSrc={uploadedImageSrc}
+            uploadedImageSrc={childProfile.originalChildImageUrl}
           />
         )}
 
@@ -145,14 +174,14 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
             isGenerating={isGenerating}
             generateError={error || ""}
             childProfile={childProfile}
-            generatedImages={generatedImageUrls}
-            selectedImageIndex={selectedImageIndex}
+            generatedImages={coverImageOptionUrls}
+            selectedImageUrl={selectedImageUrl}
           />
 
           {/* Image selection thumbnails */}
-          {generatedImageUrls.length > 1 && (
+          {coverImageOptionUrls.length > 1 && (
             <ImageSelector
-              generatedImages={generatedImageUrls}
+              generatedImages={coverImageOptionUrls}
               selectedImageIndex={selectedImageIndex}
               onSelect={handleImageSelect}
             />
@@ -165,7 +194,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
           onBack={onBack}
           onRegenerate={handleGenerateImage}
           onApprove={handleApprove}
-          hasGeneratedImages={generatedImageUrls.length > 0}
+          hasGeneratedImages={coverImageOptionUrls.length > 0}
         />
       </div>
     </div>

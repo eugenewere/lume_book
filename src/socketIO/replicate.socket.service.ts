@@ -1,22 +1,5 @@
-import { Socket } from "socket.io-client";
 import socketIOService from "./socketIOService";
 import { REPLICATE_SOCKET_EVENTS } from "../constants/socket-io.constants";
-
-interface ImageGenerationParams {
-  pageId?: string;
-  orderId: string;
-  prompt?: string;
-  childImageUrl?: string;
-  requestId?: string;
-}
-
-interface ImageGenerationResponse {
-  imageUrl: string;
-  pageId?: string;
-  requestId?: string;
-  status: "success" | "error";
-  message?: string;
-}
 
 class ReplicateSocketService {
   private socketService = socketIOService;
@@ -35,25 +18,33 @@ class ReplicateSocketService {
     );
   }
 
-  //   requestImageGeneration(params: ImageGenerationParams) {
-  //     this.socketService.emit("request_image_generation", params);
-  //   }
+  public generatePartialImage(callback: (data: any) => void) {
+    this.socketService.on(
+      REPLICATE_SOCKET_EVENTS.GENERATE_PARTIAL_STORY_IMAGE,
+      callback
+    );
+  }
 
-  //   onImageGenerated(callback: (data: ImageGenerationResponse) => void) {
-  //     this.socketService.on("image_generated", callback);
-  //   }
+  public removePartialImageListener(callback: (data: any) => void) {
+    this.socketService.off(
+      REPLICATE_SOCKET_EVENTS.GENERATE_PARTIAL_STORY_IMAGE,
+      callback
+    );
+  }
 
-  //   offImageGenerated(callback: (data: ImageGenerationResponse) => void) {
-  //     this.socketService.off("image_generated", callback);
-  //   }
+  public generateFullImage(callback: (data: any) => void) {
+    this.socketService.on(
+      REPLICATE_SOCKET_EVENTS.GENERATE_FULL_STORY_IMAGE,
+      callback
+    );
+  }
 
-  //   onImageGenerationError(callback: (data: ImageGenerationResponse) => void) {
-  //     this.socketService.on("image_generation_error", callback);
-  //   }
-
-  //   offImageGenerationError(callback: (data: ImageGenerationResponse) => void) {
-  //     this.socketService.off("image_generation_error", callback);
-  //   }
+  public removeFullImageListener(callback: (data: any) => void) {
+    this.socketService.off(
+      REPLICATE_SOCKET_EVENTS.GENERATE_FULL_STORY_IMAGE,
+      callback
+    );
+  }
 }
 
 export default new ReplicateSocketService();

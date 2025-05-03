@@ -16,6 +16,9 @@ export const uploadTemporaryImageThunkBuilder = (
 ) => {
   builder.addCase(uploadTemporaryImageThunk.fulfilled, (state, action) => {
     if (!action.payload.isSucceeded || !action.payload.data) return;
-    state.bookCreation.uploadedImage = action.payload.data;
+    state.bookCreation.childProfile = {
+      ...state.bookCreation.childProfile,
+      originalChildImageUrl: action.payload.data.url,
+    };
   });
 };

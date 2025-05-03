@@ -11,7 +11,6 @@ export const BookCover: React.FC<BookCoverProps> = ({
   title,
   childName,
 }) => {
-  console.log("imageUrl", imageUrl);
   return (
     <div className="relative group rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
       <div className="aspect-[3/4] w-full bg-slate-100 overflow-hidden">

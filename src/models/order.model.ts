@@ -10,9 +10,7 @@ export type Order = {
   updatedAt?: Date;
   priceTierType: string;
   storyDetails: StoryDetails;
-  profileInfo: {
-    originalChildImageUrl: string;
-  } & ChildProfile;
+  profileInfo: ChildProfile;
 };
 
 export type GeneratedPage = {
@@ -20,6 +18,7 @@ export type GeneratedPage = {
   pageNumber: number;
   text: string[];
   imagePrompt: string;
+  candidateImages: string[];
 };
 
 export type StoryDetails = {

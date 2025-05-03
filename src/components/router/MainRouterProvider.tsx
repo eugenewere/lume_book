@@ -5,7 +5,7 @@ import { ProtectedRoute } from "./ProtectedRoute";
 import { HomePage } from "../../pages/HomePage";
 import { NotFoundPage } from "../../pages/NotFoundPage";
 import { LoginPage } from "../../pages/LoginPage";
-import { EditorPage } from "../../pages/EditorPage";
+import { EditorPreviewPage } from "../../pages/EditorPreviewPage";
 import { OrderCompletePage } from "../../pages/OrderCompletePage";
 import { PrivacyPolicyPage } from "../../pages/PrivacyPolicyPage";
 import { TermsOfServicePage } from "../../pages/TermsOfServicePage";
@@ -14,23 +14,24 @@ import { ShippingPolicyPage } from "../../pages/ShippingPolicyPage";
 import { ContactUsPage } from "../../pages/ContactUsPage";
 import { AboutUsPage } from "../../pages/AboutUsPage";
 import { ROUTES } from "../../constants/app";
+import { EditorRouterWrapper } from "./RouterWrapper/EditorRouterWrapper";
+import { EditStoryPage } from "../../pages/EditStoryPage";
 
-// AppRoutes contains just the route definitions
 const AppRoutes = () => {
   return (
     <Routes>
-      {/* Auth routes - outside main layout */}
       <Route path={ROUTES.LOGIN} element={<LoginPage />} />
 
-      {/* Editor page - custom layout with footer but no header */}
-      <Route
-        path={ROUTES.EDITOR}
-        element={
-          <EditorLayout>
-            <EditorPage />
-          </EditorLayout>
-        }
-      />
+      <Route element={<EditorRouterWrapper />}>
+        <Route
+          path={`${ROUTES.EDITOR_PREVIEW}/:orderId`}
+          element={<EditorPreviewPage />}
+        />
+        <Route
+          path={`${ROUTES.EDITOR_EDIT}/:orderId`}
+          element={<EditStoryPage />}
+        />
+      </Route>
 
       <Route
         path={ROUTES.HOME}

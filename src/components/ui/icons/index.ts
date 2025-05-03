@@ -2,6 +2,7 @@ export { ArrowLeft } from "./ArrowLeft";
 export { ArrowRight } from "./ArrowRight";
 export { ChevronLeft } from "./ChevronLeft";
 export { ChevronRight } from "./ChevronRight";
+export { ExternalLink } from "./ExternalLink";
 export { GoogleIcon } from "./GoogleIcon";
 export { ShieldCheck } from "./ShieldCheck";
 export { LockClosed } from "./LockClosed";

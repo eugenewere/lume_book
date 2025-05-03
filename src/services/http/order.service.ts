@@ -11,10 +11,38 @@ import {
   UpdateOrderStoryPagesResponse,
 } from "../../types/orders/updateOrderStoryPages.type";
 import { REQUEST_TIMEOUT } from "../../constants/request-timeout.constants";
+import {
+  CreatePreOrderRequest,
+  CreatePreOrderResponse,
+} from "../../types/orders/createPreOrder.type";
+import { GetOrderByIdResponse } from "../../types/orders/getOrderById.type";
 
 const orderHttpInstance = createManagedAxiosInstance(
   buildGeneralApiInstanceConfig(getBaseURl())
 );
+
+const getOrderById = async (orderId: string) => {
+  const options: AxiosRequestConfig = {
+    url: `/orders/${orderId}`,
+    method: "get",
+  };
+  const response = await orderHttpInstance.managedRequest<GetOrderByIdResponse>(
+    options
+  );
+  return response;
+};
+
+const createPreOrder = async (request: CreatePreOrderRequest) => {
+  const options: AxiosRequestConfig = {
+    url: `/orders/createPreOrder`,
+    method: "post",
+    data: request,
+  };
+
+  const response =
+    await orderHttpInstance.managedRequest<CreatePreOrderResponse>(options);
+  return response;
+};
 
 const updateOrderStoryPages = async (request: UpdateOrderStoryPagesRequest) => {
   const options: AxiosRequestConfig = {
@@ -44,6 +72,8 @@ const completeOrder = async (request: CompleteOrderRequest) => {
 };
 
 export const orderApiService = {
-  completeOrder,
+  createPreOrder,
   updateOrderStoryPages,
+  completeOrder,
+  getOrderById,
 };

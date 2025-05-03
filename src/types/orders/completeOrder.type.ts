@@ -1,7 +1,7 @@
 import { Order } from "../../models/order.model";
 
 export type CompleteOrderRequest = {
-  sessionId: string;
+  orderId: string;
 };
 
 export type CompleteOrderResponse = {} & Order;

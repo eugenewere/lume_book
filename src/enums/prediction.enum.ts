@@ -4,4 +4,5 @@ export enum PredictionStatus {
   PROCESSING = "processing",
   FAILED = "failed",
   CANCELED = "canceled",
+  STARTING = "starting",
 }

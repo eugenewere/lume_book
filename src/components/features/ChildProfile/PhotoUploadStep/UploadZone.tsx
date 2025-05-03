@@ -2,7 +2,7 @@ import React, { useRef, ForwardedRef, forwardRef } from "react";
 import { Button } from "../../../ui/Button";
 
 interface UploadZoneProps {
-  previewUrl: string | null;
+  previewUrl?: string;
   isUploading: boolean;
   error?: string;
   onFileChange: (event: React.ChangeEvent<HTMLInputElement>) => void;

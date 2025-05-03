@@ -32,7 +32,6 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
 }) => {
   const dispatch = useAppDispatch();
   const childProfile = useSelector(flowsSelectors.childProfile);
-  const uploadedImageSrc = useSelector(flowsSelectors.uploadedImageSrc);
   const bookTopics: BookTopicT[] =
     useSelector(appConfigSelectors.bookTopics) || [];
 
@@ -90,8 +89,7 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
     );
     handleIsTransition(false);
 
-    dispatch(flowsActions.setSelectedStory({ id: +storyId }));
-    dispatch(editorActions.setChildBookInfo({ selectedStoryId: storyId }));
+    dispatch(flowsActions.setSelectedStory(+storyId));
   };
 
   const handleBack = useCallback(() => {
@@ -117,10 +115,10 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
       </div>
 
       <div className="mb-8 mt-6 bg-slate-700/40 backdrop-blur-sm rounded-xl p-6 flex items-center shadow-md border border-slate-600/30">
-        {uploadedImageSrc && (
+        {childProfile?.originalChildImageUrl && (
           <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-amber-300/70 mr-5 shadow-sm">
             <img
-              src={uploadedImageSrc}
+              src={childProfile.originalChildImageUrl}
               alt={`${childProfile?.name}'s profile`}
               className="h-full w-full object-cover"
             />

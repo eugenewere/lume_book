@@ -3,27 +3,34 @@ import { BookPreview } from "./BookPreview";
 import { EditableStoryContentExposedMethodsRef } from "./EditableStoryContent";
 import { editorActions } from "../../store/editor/editor.actions";
 import { useAppDispatch } from "../../store";
-import { UpdateOrderStoryPagesResponse } from "../../types/orders/updateOrderStoryPages.type";
+import {
+  UpdateOrderStoryPagesRequest,
+  UpdateOrderStoryPagesResponse,
+} from "../../types/orders/updateOrderStoryPages.type";
 import { ApiResponse } from "../../types/api-base";
+import { editorSelectors } from "../../store/editor/editor.selectors";
+import { useSelector } from "react-redux";
+import { formatPagesFromGeneratedPagesMap } from "../../utils/story.utils";
 
 interface CompleteOrderButtonProps {
-  sessionId: string | null;
   storyEditorRef: React.RefObject<EditableStoryContentExposedMethodsRef | null>;
 }
 
 export const CompleteOrderButton: React.FC<CompleteOrderButtonProps> = ({
-  sessionId,
   storyEditorRef,
 }) => {
   const dispatch = useAppDispatch();
   const [showPreview, setShowPreview] = useState(false);
+  const generatedPagesMap = useSelector(editorSelectors.generatedPagesMap);
+  const orderId = useSelector(editorSelectors.orderId);
 
   const handlePreviewClick = useCallback(async () => {
-    if (!storyEditorRef.current) return;
+    if (!orderId) return;
 
-    const formData = storyEditorRef.current.submitForm();
-
-    if (!formData) return;
+    const formData: UpdateOrderStoryPagesRequest = {
+      orderId: orderId,
+      storyPages: formatPagesFromGeneratedPagesMap(generatedPagesMap),
+    };
 
     const response = (
       await dispatch(editorActions.updateOrderStoryPagesThunk(formData))
@@ -32,7 +39,7 @@ export const CompleteOrderButton: React.FC<CompleteOrderButtonProps> = ({
     if (!response.isSucceeded || !response.data) return;
 
     setShowPreview(true);
-  }, []);
+  }, [generatedPagesMap]);
 
   const handleClosePreview = useCallback(() => {
     setShowPreview(false);
@@ -64,9 +71,7 @@ export const CompleteOrderButton: React.FC<CompleteOrderButtonProps> = ({
         </>
       </button>
 
-      {showPreview && sessionId && (
-        <BookPreview sessionId={sessionId} onClose={handleClosePreview} />
-      )}
+      {showPreview && <BookPreview onClose={handleClosePreview} />}
     </>
   );
 };

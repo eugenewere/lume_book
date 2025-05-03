@@ -68,12 +68,11 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
   handleIsTransition,
 }) => {
   const dispatch = useAppDispatch();
-  const uploadedImageSrc = useSelector(flowsSelectors.uploadedImageSrc);
-  const hasUploadedImage = useSelector(flowsSelectors.hasUploadedImage);
   const childProfile = useSelector(flowsSelectors.childProfile);
+  const originalChildImageUrl = childProfile?.originalChildImageUrl;
 
   const [imageObjectUrl, setImageObjectUrl] = useState<string | null>(
-    uploadedImageSrc || null
+    originalChildImageUrl || null
   );
 
   const {
@@ -95,7 +94,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
 
   const onFormSubmit = useCallback(
     (data: ChildProfileFormData) => {
-      if (!hasUploadedImage) {
+      if (!originalChildImageUrl) {
         dispatch(
           flowsActions.setBookCreationFlowStep(BookCreationStep.PHOTO_UPLOAD)
         );
@@ -109,7 +108,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
       );
       handleIsTransition(false);
     },
-    [handleIsTransition, hasUploadedImage]
+    [handleIsTransition, originalChildImageUrl]
   );
 
   const handlePhotoUploadClick = useCallback(() => {
@@ -163,7 +162,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
             )}
             <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-40 opacity-0 transition-opacity hover:opacity-100">
               <span className="text-sm font-medium text-white">
-                {hasUploadedImage ? "Change Photo" : "Add Photo"}
+                {originalChildImageUrl ? "Change Photo" : "Add Photo"}
               </span>
             </div>
           </div>
@@ -173,7 +172,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
             size="sm"
             onClick={handlePhotoUploadClick}
           >
-            {hasUploadedImage ? "Change Photo" : "Upload Photo (Required)"}
+            {originalChildImageUrl ? "Change Photo" : "Upload Photo (Required)"}
           </Button>
         </div>
 

@@ -42,30 +42,18 @@ const generateStory = async (generateStoryRequest: GenerateStoryRequest) => {
   return response;
 };
 
-const generateStoryCover = async (request: FormData) => {
+const generateStoryCover = async (request: GenerateStoryCoverRequest) => {
   const options: AxiosRequestConfig = {
     url: "/stories/generateCoverImage",
     method: "post",
     data: request,
-    timeout: 1000 * 60 * 5, // 5 minutes
+    timeout: REQUEST_TIMEOUT,
   };
 
   const response =
     await storiesHttpInstance.managedRequest<GenerateStoryCoverResponse>(
       options
     );
-  return response;
-};
-
-const controlledGenerateStoryCover = async (
-  request: GenerateStoryCoverRequest
-) => {
-  const formData = new FormData();
-  formData.append("image", request.image);
-  formData.append("profileInfo", JSON.stringify(request.profileInfo));
-  formData.append("storyId", request.storyId);
-
-  const response = await generateStoryCover(formData);
   return response;
 };
 
@@ -88,6 +76,6 @@ const generatePartialStoryWithAvatar = async (
 
 export const storiesApiService = {
   generateStory,
-  controlledGenerateStoryCover,
+  generateStoryCover,
   generatePartialStoryWithAvatar,
 };

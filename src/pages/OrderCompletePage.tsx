@@ -8,7 +8,7 @@ import { editorActions } from "../store/editor/editor.actions";
 
 export const OrderCompletePage: React.FC = () => {
   const dispatch = useAppDispatch();
-  const order = useSelector(editorSelectors.selectOrder);
+  const order = useSelector(editorSelectors.order);
   const navigate = useNavigate();
 
   const clearOrder = useCallback(() => {

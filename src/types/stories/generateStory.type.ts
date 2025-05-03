@@ -1,5 +1,5 @@
 import { ChildProfile } from "../../types/child/child.types";
-import { GeneratedStory } from "../../models/generatedStory.model";
+import { StoryDetails } from "../../models/order.model";
 
 export type GenerateStoryRequest = {
   childInfo: ChildProfile;
@@ -8,5 +8,5 @@ export type GenerateStoryRequest = {
 };
 
 export type GenerateStoryResponse = {
-  story: GeneratedStory;
+  story: StoryDetails;
 };

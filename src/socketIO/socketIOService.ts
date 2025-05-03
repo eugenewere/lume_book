@@ -16,7 +16,6 @@ export class SocketIOService {
           ? import.meta.env.VITE_APP_DEVELOPMENT_BASE_URL
           : import.meta.env.VITE_APP_PRODUCTION_BASE_URL;
       const serverUrl = apiUrl?.replace(/\/api.*$/, "");
-      console.log("Connecting to Socket.IO server at:", serverUrl);
 
       this.socket = io(serverUrl, {
         reconnectionAttempts: 5,
@@ -27,7 +26,6 @@ export class SocketIOService {
       });
 
       this.socket.on("connect", () => {
-        console.log("Connected to socket");
         const userId = store.getState().auth.user?.appUserId;
 
         if (userId) {
@@ -35,9 +33,7 @@ export class SocketIOService {
         }
       });
 
-      this.socket.on("identify", (data: any) => {
-        console.log("Identified user to socket server:", data);
-      });
+      this.socket.on("identify", (data: any) => {});
 
       this.socket.on("connect_error", (error) => {
         console.error("Socket connection error:", error);

@@ -7,21 +7,23 @@ import { editorSelectors } from "../../store/editor/editor.selectors";
 import { ROUTES } from "../../constants/app";
 import { GeneratedPage } from "../../models/order.model";
 import { useToast } from "../../hooks/useToast";
+import { useScrollLock } from "../../hooks/useScrollLock";
 
 interface BookPreviewProps {
-  sessionId: string;
   onClose: () => void;
   onPrint?: () => void;
 }
 
 export const BookPreview: React.FC<BookPreviewProps> = ({
-  sessionId,
   onClose,
   onPrint,
 }) => {
+  useScrollLock(true);
+
   const { info, success } = useToast();
   const storyDetails = useSelector(editorSelectors.storyDetails);
   const profileInfo = useSelector(editorSelectors.profileInfo);
+  const orderId = useSelector(editorSelectors.orderId);
   const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -30,13 +32,13 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
   const childName = profileInfo?.name || "Child";
 
   const handleCompleteOrder = useCallback(async () => {
-    if (!sessionId) return;
+    if (!orderId) return;
 
     setIsSubmitting(true);
     info("This operation may take a few moments to complete.");
 
     const response = await orderApiService.completeOrder({
-      sessionId,
+      orderId,
     });
 
     setIsSubmitting(false);
@@ -45,7 +47,7 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
 
     success("Order completed successfully!");
     navigate(ROUTES.ORDER_COMPLETE);
-  }, [sessionId, success, info]);
+  }, [orderId, success, info]);
 
   const handleNextPage = useCallback(() => {
     if (currentPage < storyDetails?.totalPageCount! - 1) {
@@ -58,6 +60,12 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
       setCurrentPage(currentPage - 1);
     }
   }, [currentPage]);
+
+  const handleOnClose = useCallback(() => {
+    if (isSubmitting) return;
+
+    onClose();
+  }, [isSubmitting, onClose]);
 
   // Restored renderCoverPage function with the proper styling
   const renderCoverPage = useCallback(() => {
@@ -159,8 +167,8 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 md:p-8">
-      <div className="bg-blue-100 dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 md:p-8 overflow-y-auto">
+      <div className="bg-blue-100 dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh] my-4">
         {/* Header controls */}
         <div className="bg-white dark:bg-gray-900 p-3 flex items-center justify-between border-b border-blue-200 dark:border-gray-700">
           <div className="flex items-center space-x-4">
@@ -176,7 +184,7 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
           </div>
 
           <button
-            onClick={onClose}
+            onClick={handleOnClose}
             className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400"
             aria-label="Close preview"
           >
@@ -185,10 +193,10 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
         </div>
 
         {/* Book content */}
-        <div className="flex-1 flex flex-col overflow-hidden p-4 md:p-8">
+        <div className="flex-1 flex flex-col p-4 md:p-8 overflow-y-auto">
           {/* Book page */}
           {storyDetails?.pages[currentPage] && (
-            <div className="flex-1 bg-white dark:bg-gray-900 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+            <div className="flex-1 bg-white dark:bg-gray-900 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
               {currentPage === 0
                 ? renderCoverPage()
                 : renderContentPage(storyDetails?.pages[currentPage])}

@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { authThunkActions } from "../store/auth/auth-builders/auth.thunk-builder";
 import { authSelectors } from "../store/auth/auth.selectors";
 
-export const useRefreshToken = (refreshInterval = 5 * 60 * 1000) => {
+export const useRefreshToken = (refreshInterval = 15 * 60 * 1000) => {
   const dispatch = useAppDispatch();
   const isAuthenticated = useSelector(authSelectors.selectIsAuthenticated);
 

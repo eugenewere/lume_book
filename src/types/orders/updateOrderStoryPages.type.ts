@@ -1,9 +1,9 @@
+import { GeneratedPage } from "../../models/order.model";
 import { Order } from "../../models/order.model";
-import { StoryPageTextEdit } from "../schemas/story-edit.schema";
 
 export type UpdateOrderStoryPagesRequest = {
   orderId: string;
-  storyPages: StoryPageTextEdit[];
+  storyPages: Omit<GeneratedPage, "imagePrompt">[];
 };
 
 export type UpdateOrderStoryPagesResponse = {} & Order;

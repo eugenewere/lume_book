@@ -5,4 +5,6 @@ export const SOCKET_IO_EVENTS = {
 
 export const REPLICATE_SOCKET_EVENTS = {
   GENERATE_COVER_IMAGE: "generateCoverImage",
+  GENERATE_PARTIAL_STORY_IMAGE: "generatePartialStoryImage",
+  GENERATE_FULL_STORY_IMAGE: "generateFullStoryImage",
 };

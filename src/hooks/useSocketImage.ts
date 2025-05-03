@@ -1,97 +1,141 @@
-import { useState, useEffect, useCallback } from "react";
 import replicateSocketService from "../socketIO/replicate.socket.service";
+import { useState, useEffect, useCallback } from "react";
 import { PredictionStatus } from "../enums/prediction.enum";
+import { useSelector } from "react-redux";
+import { editorSelectors } from "../store/editor/editor.selectors";
+import { useAppDispatch } from "../store";
+import { editorActions } from "../store/editor/editor.actions";
 
-type ImageType = "cover" | "page";
+type ImageType = "cover" | "partial" | "full";
 
-interface UseSocketImageOptions {
+interface UseSocketImageProps {
   type?: ImageType;
 }
 
 interface ImageData {
-  generatedImageUrls: string[];
-  status?: PredictionStatus;
-  pageNumber: number;
-  message?: string;
-}
-
-interface UseSocketImageResult {
-  imageMap: Record<number, string[]>;
+  message: string;
   status: PredictionStatus;
-  error: string | null;
-  reset: () => void;
-  getImagesByIndex: (index: number) => string[] | undefined;
+  candidateImages: string[];
+  pageNumber?: number;
+  text?: string[];
 }
 
 export const useSocketImage = ({
   type = "cover",
-}: UseSocketImageOptions = {}): UseSocketImageResult => {
-  const [imageMap, setImageMap] = useState<Record<number, string[]>>({});
-  const [status, setStatus] = useState<PredictionStatus>(
-    PredictionStatus.PENDING
-  );
+}: UseSocketImageProps = {}) => {
+  const dispatch = useAppDispatch();
+  const generatedPagesMap = useSelector(editorSelectors.generatedPagesMap);
   const [error, setError] = useState<string | null>(null);
-
-  const handleImageGenerated = useCallback(
-    (data: ImageData) => {
-      if (data.status === PredictionStatus.SUCCEEDED) {
-        setImageMap((prevMap) => {
-          const newMap = { ...prevMap };
-
-          newMap[data.pageNumber] = [...data.generatedImageUrls];
-          return newMap;
-        });
-
-        setStatus(data.status);
-        setError(null);
-      } else {
-        handleImageError(error);
-      }
-    },
-    [type]
-  );
-
-  const handleImageError = useCallback((error: any) => {
-    setStatus(PredictionStatus.FAILED);
-    setError(error?.message || "An unknown error occurred");
-  }, []);
 
   useEffect(() => {
     if (type === "cover") {
       replicateSocketService.generateCoverImage(handleImageGenerated);
-    } else if (type === "page") {
-      // Register page image events when implemented
+    } else if (type === "partial") {
+      replicateSocketService.generatePartialImage(handleImageGenerated);
+    } else if (type === "full") {
+      replicateSocketService.generateFullImage(handleImageGenerated);
     }
 
     return () => {
       if (type === "cover") {
         replicateSocketService.removeCoverImageListener(handleImageGenerated);
-      } else if (type === "page") {
-        // Unregister page image events when implemented
+      } else if (type === "partial") {
+        replicateSocketService.removePartialImageListener(handleImageGenerated);
+      } else if (type === "full") {
+        replicateSocketService.removeFullImageListener(handleImageGenerated);
       }
     };
-  }, [type, handleImageGenerated, handleImageError]);
+  }, []);
 
-  // Utility function to get images by index
-  const getImagesByIndex = useCallback(
-    (index: number) => {
-      return imageMap[index];
+  const onGeneratedImageOptions = useCallback((data: ImageData) => {
+    console.log("data", data);
+    if (data.pageNumber === undefined) return;
+    dispatch(
+      editorActions.updateGeneratedPage({
+        pageNumber: data.pageNumber!,
+        intendedPage: {
+          selectedBookImage: data.candidateImages[0],
+          candidateImages: data.candidateImages,
+          status: data.status,
+          text: data.text || [],
+        },
+      })
+    );
+  }, []);
+
+  const updatePageStatus = useCallback(
+    (pageNumber: number, status: PredictionStatus) => {
+      dispatch(
+        editorActions.updatePageStatus({
+          pageNumber,
+          status,
+        })
+      );
     },
-    [imageMap]
+    []
   );
 
-  // Reset function to clear state
+  const handleImageGenerated = useCallback(
+    (data: ImageData) => {
+      switch (data.status) {
+        case PredictionStatus.SUCCEEDED:
+          onGeneratedImageOptions(data);
+          break;
+        case PredictionStatus.PROCESSING:
+          onGeneratedImageOptions(data);
+          // updatePageStatus(data.pageNumber!, data.status);
+          // setError(null);
+          break;
+        case PredictionStatus.FAILED:
+          updatePageStatus(data.pageNumber!, data.status);
+          setError(data.message || "An unknown error occurred");
+          break;
+        case PredictionStatus.PENDING:
+          break;
+        default:
+          console.warn(`Unhandled prediction status: ${data.status}`);
+      }
+    },
+    [onGeneratedImageOptions]
+  );
+
+  const selectImageFromImageOptions = useCallback(
+    (pageNumber: number, selectedImageIndex: number) => {
+      dispatch(
+        editorActions.updateGeneratePagesSelectedImage({
+          pageNumber,
+          candidateImageIndex: selectedImageIndex,
+        })
+      );
+    },
+    []
+  );
+
+  const getSelectedImageByPageNumber = useCallback(
+    (pageNumber: number): string | undefined => {
+      return generatedPagesMap[pageNumber]?.selectedBookImage;
+    },
+    [generatedPagesMap]
+  );
+
+  const getCandidateImagesByPageNumber = useCallback(
+    (pageNumber: number): string[] | undefined => {
+      return generatedPagesMap[pageNumber]?.candidateImages;
+    },
+    [generatedPagesMap]
+  );
+
   const reset = useCallback(() => {
-    setImageMap({});
-    setStatus(PredictionStatus.PENDING);
+    dispatch(editorActions.clearState());
     setError(null);
   }, []);
 
   return {
-    imageMap,
-    status,
+    generatedPagesMap,
     error,
     reset,
-    getImagesByIndex,
+    getSelectedImageByPageNumber,
+    getCandidateImagesByPageNumber,
+    selectImageFromImageOptions,
   };
 };
