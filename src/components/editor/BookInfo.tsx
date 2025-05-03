@@ -7,14 +7,11 @@ import { editorSelectors } from "../../store/editor/editor.selectors";
 import { PaymentService } from "../../services/http/payment.service";
 import { CreateCheckoutSessionRequest } from "../../types/payment/CheckoutSession.type";
 import { PaymentCurrencyEnum } from "../../enums/paymentCurrency.enum";
-import { EditableStoryContentExposedMethodsRef } from "./EditableStoryContent";
 import { ExternalLink } from "../ui/icons";
 
-interface BookInfoProps {
-  storyEditorRef: React.RefObject<EditableStoryContentExposedMethodsRef | null>;
-}
+interface BookInfoProps {}
 
-export const BookInfo: React.FC<BookInfoProps> = ({ storyEditorRef }) => {
+export const BookInfo: React.FC<BookInfoProps> = () => {
   const order = useSelector(editorSelectors.order);
   const isPreviewMode = useSelector(editorSelectors.isPreviewMode);
   const generatedCoverImage = useSelector(editorSelectors.coverImage);
@@ -100,9 +97,7 @@ export const BookInfo: React.FC<BookInfoProps> = ({ storyEditorRef }) => {
             </div>
 
             <div className="flex flex-wrap gap-3 mt-4 justify-center md:justify-start">
-              {isPaid && (
-                <CompleteOrderButton storyEditorRef={storyEditorRef} />
-              )}
+              {isPaid && <CompleteOrderButton />}
             </div>
 
             {/* Purchase banner (only for preview mode) */}

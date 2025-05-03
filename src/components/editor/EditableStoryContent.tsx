@@ -1,7 +1,6 @@
-import { forwardRef, useMemo, useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { PlusCircle, Trash2 } from "lucide-react";
 import { TextArea } from "../forms/TextArea";
-import { UpdateOrderStoryPagesRequest } from "../../types/orders/updateOrderStoryPages.type";
 import {
   GeneratedPageMap,
   IntendedPage,
@@ -10,19 +9,13 @@ import { useAppDispatch } from "../../store";
 import { editorActions } from "../../store/editor/editor.actions";
 import { debounce } from "../../utils/common.utils";
 
-export interface EditableStoryContentExposedMethodsRef {
-  submitForm: () => UpdateOrderStoryPagesRequest | undefined;
-}
-
 interface EditableStoryContentProps {
-  orderId: string;
   generatedPagesMap: GeneratedPageMap;
 }
 
-export const EditableStoryContent = forwardRef<
-  EditableStoryContentExposedMethodsRef,
-  EditableStoryContentProps
->(({ orderId, generatedPagesMap }, ref) => {
+export const EditableStoryContent = ({
+  generatedPagesMap,
+}: EditableStoryContentProps) => {
   const dispatch = useAppDispatch();
 
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -182,4 +175,4 @@ export const EditableStoryContent = forwardRef<
       })}
     </div>
   );
-});
+};

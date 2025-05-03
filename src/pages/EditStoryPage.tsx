@@ -8,10 +8,7 @@ import { EditorError } from "../components/editor/EditorError";
 import { EditorNoOrder } from "../components/editor/EditorNoOrder";
 import { OrderInfoBar } from "../components/editor/OrderInfoBar";
 import { BookInfo } from "../components/editor/BookInfo";
-import {
-  EditableStoryContent,
-  EditableStoryContentExposedMethodsRef,
-} from "../components/editor/EditableStoryContent";
+import { EditableStoryContent } from "../components/editor/EditableStoryContent";
 import { EditorFooter } from "../components/editor/EditorFooter";
 import { StoryEditorGuide } from "../components/editor/StoryEditorGuide";
 import { editorActions } from "../store/editor/editor.actions";
@@ -19,7 +16,6 @@ import { useSocketImage } from "../hooks/useSocketImage";
 
 export const EditStoryPage: React.FC = () => {
   const dispatch = useAppDispatch();
-  const storyEditorRef = useRef<EditableStoryContentExposedMethodsRef>(null);
   const [hasVerified, setHasVerified] = useState(false);
 
   const order = useSelector(editorSelectors.order);
@@ -62,15 +58,11 @@ export const EditStoryPage: React.FC = () => {
       />
       <OrderInfoBar orderId={order._id} />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-        <BookInfo storyEditorRef={storyEditorRef} />
+        <BookInfo />
         <div className="my-8">
           <StoryEditorGuide />
         </div>
-        <EditableStoryContent
-          ref={storyEditorRef}
-          orderId={order._id}
-          generatedPagesMap={generatedPagesMap}
-        />
+        <EditableStoryContent generatedPagesMap={generatedPagesMap} />
       </div>
       <EditorFooter />
     </div>

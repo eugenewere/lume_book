@@ -1,6 +1,5 @@
 import React, { useCallback, useState } from "react";
 import { BookPreview } from "./BookPreview";
-import { EditableStoryContentExposedMethodsRef } from "./EditableStoryContent";
 import { editorActions } from "../../store/editor/editor.actions";
 import { useAppDispatch } from "../../store";
 import {
@@ -12,13 +11,9 @@ import { editorSelectors } from "../../store/editor/editor.selectors";
 import { useSelector } from "react-redux";
 import { formatPagesFromGeneratedPagesMap } from "../../utils/story.utils";
 
-interface CompleteOrderButtonProps {
-  storyEditorRef: React.RefObject<EditableStoryContentExposedMethodsRef | null>;
-}
+interface CompleteOrderButtonProps {}
 
-export const CompleteOrderButton: React.FC<CompleteOrderButtonProps> = ({
-  storyEditorRef,
-}) => {
+export const CompleteOrderButton: React.FC<CompleteOrderButtonProps> = () => {
   const dispatch = useAppDispatch();
   const [showPreview, setShowPreview] = useState(false);
   const generatedPagesMap = useSelector(editorSelectors.generatedPagesMap);
