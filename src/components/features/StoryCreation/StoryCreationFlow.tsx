@@ -92,7 +92,7 @@ export const StoryCreationFlow: React.FC = () => {
           }`}
         >
           {currentStep === BookCreationStep.CHILD_PROFILE && (
-            <ChildProfileForm handleIsTransition={handleIsTransition} />
+            <ChildProfileForm handleStepNavigation={handleStepNavigation} />
           )}
 
           {currentStep === BookCreationStep.PHOTO_UPLOAD && (

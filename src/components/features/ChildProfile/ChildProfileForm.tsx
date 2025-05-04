@@ -16,7 +16,7 @@ import { useSelector } from "react-redux";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
 
 interface ChildProfileFormProps {
-  handleIsTransition: (isTransitioning: boolean) => void;
+  handleStepNavigation: (step: BookCreationStep) => void;
 }
 
 const hairColorOptions: SelectOption[] = [
@@ -65,11 +65,12 @@ const genderOptions: SelectOption[] = [
 ];
 
 export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
-  handleIsTransition,
+  handleStepNavigation,
 }) => {
   const dispatch = useAppDispatch();
   const childProfile = useSelector(flowsSelectors.childProfile);
   const originalChildImageUrl = childProfile?.originalChildImageUrl;
+  const selectedStoryId = useSelector(flowsSelectors.selectedStoryId);
 
   const [imageObjectUrl, setImageObjectUrl] = useState<string | null>(
     originalChildImageUrl || null
@@ -101,14 +102,16 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
         return;
       }
 
+      if (selectedStoryId) {
+        dispatch(flowsActions.setBookCreationChildProfile(data));
+        handleStepNavigation(BookCreationStep.STORY_PREVIEW);
+        return;
+      }
+
       dispatch(flowsActions.setBookCreationChildProfile(data));
-      handleIsTransition(true);
-      dispatch(
-        flowsActions.setBookCreationFlowStep(BookCreationStep.STORY_SELECTION)
-      );
-      handleIsTransition(false);
+      handleStepNavigation(BookCreationStep.STORY_SELECTION);
     },
-    [handleIsTransition, originalChildImageUrl]
+    [handleStepNavigation, originalChildImageUrl, selectedStoryId]
   );
 
   const handlePhotoUploadClick = useCallback(() => {
