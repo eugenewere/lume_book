@@ -1,7 +1,10 @@
 import { z } from "zod";
 
 export const childProfileSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
+  name: z
+    .string()
+    .min(2, "Name must be at least 2 characters")
+    .transform((name) => name.charAt(0).toUpperCase() + name.slice(1)),
   age: z
     .number()
     .min(1, "Age must be at least 1")

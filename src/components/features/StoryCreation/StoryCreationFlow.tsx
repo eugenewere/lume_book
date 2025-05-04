@@ -8,10 +8,12 @@ import { CustomizeStoryStep } from "./CustomizeStoryStep/CustomizeStoryStep";
 import { X } from "lucide-react";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
 import { useScrollLock } from "../../../hooks/useScrollLock";
+import { StoryPreviewStep } from "./StoryPreviewStep/StoryPreviewStep";
 
 export enum BookCreationStep {
   CHILD_PROFILE = "CHILD_PROFILE",
   PHOTO_UPLOAD = "PHOTO_UPLOAD",
+  STORY_PREVIEW = "STORY_PREVIEW",
   STORY_SELECTION = "STORY_SELECTION",
   CUSTOMIZE_STORY = "CUSTOMIZE_STORY",
 }
@@ -19,6 +21,7 @@ export enum BookCreationStep {
 export const StoryCreationFlow: React.FC = () => {
   const dispatch = useDispatch();
   const currentStep = useSelector(flowsSelectors.bookCreationFlowStep);
+  const selectedStoryId = useSelector(flowsSelectors.selectedStoryId);
 
   const [isOpen, setIsOpen] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -41,6 +44,15 @@ export const StoryCreationFlow: React.FC = () => {
   const handleIsTransition = useCallback((isTransitioning: boolean) => {
     setIsTransitioning(isTransitioning);
   }, []);
+
+  const handleStepNavigation = useCallback(
+    (step: BookCreationStep) => {
+      handleIsTransition(true);
+      dispatch(flowsActions.setBookCreationFlowStep(step));
+      handleIsTransition(false);
+    },
+    [handleIsTransition]
+  );
 
   return (
     <div
@@ -92,7 +104,11 @@ export const StoryCreationFlow: React.FC = () => {
           )}
 
           {currentStep === BookCreationStep.STORY_SELECTION && (
-            <StorySelectionStep handleIsTransition={handleIsTransition} />
+            <StorySelectionStep handleStepNavigation={handleStepNavigation} />
+          )}
+
+          {currentStep === BookCreationStep.STORY_PREVIEW && (
+            <StoryPreviewStep handleStepNavigation={handleStepNavigation} />
           )}
 
           {currentStep === BookCreationStep.CUSTOMIZE_STORY && (

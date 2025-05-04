@@ -51,6 +51,11 @@ export const flowsSlice = createSlice({
       state.bookCreation.selectedStoryId = action.payload;
     },
 
+    clearSelectedStory: (state) => {
+      state.bookCreation.selectedStoryId =
+        initialState.bookCreation.selectedStoryId;
+    },
+
     resetBookCreation: (state) => {
       state.bookCreation = initialState.bookCreation;
     },

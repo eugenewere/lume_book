@@ -11,7 +11,6 @@ import { BookCatalogue } from "../../../models/bookCatalogue.model";
 import { BookCategoryEnum } from "../../../enums/server.enum";
 import { useAppDispatch } from "../../../store";
 import { flowsActions } from "../../../store/flows/flows.actions";
-import { editorActions } from "../../../store/editor/editor.actions";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
 
 export interface StoryOption {
@@ -24,11 +23,11 @@ export interface StoryOption {
 }
 
 interface StorySelectionStepProps {
-  handleIsTransition: (isTransitioning: boolean) => void;
+  handleStepNavigation: (step: BookCreationStep) => void;
 }
 
 export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
-  handleIsTransition,
+  handleStepNavigation,
 }) => {
   const dispatch = useAppDispatch();
   const childProfile = useSelector(flowsSelectors.childProfile);
@@ -82,23 +81,17 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
     }
   }, [selectedCategory, storyOptions]);
 
-  const handleStorySelected = (storyId: string) => {
-    handleIsTransition(true);
-    dispatch(
-      flowsActions.setBookCreationFlowStep(BookCreationStep.CUSTOMIZE_STORY)
-    );
-    handleIsTransition(false);
-
-    dispatch(flowsActions.setSelectedStory(+storyId));
-  };
+  const handleStorySelected = useCallback(
+    (storyId: string) => {
+      dispatch(flowsActions.setSelectedStory(+storyId));
+      handleStepNavigation(BookCreationStep.STORY_PREVIEW);
+    },
+    [handleStepNavigation]
+  );
 
   const handleBack = useCallback(() => {
-    handleIsTransition(true);
-    dispatch(
-      flowsActions.setBookCreationFlowStep(BookCreationStep.CHILD_PROFILE)
-    );
-    handleIsTransition(false);
-  }, [handleIsTransition]);
+    handleStepNavigation(BookCreationStep.CHILD_PROFILE);
+  }, [handleStepNavigation]);
 
   return (
     <div className="p-6 h-full w-full overflow-auto bg-gradient-to-b from-slate-800 to-slate-900">
