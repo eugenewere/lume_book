@@ -17,7 +17,6 @@ import { generatePartialStoryThunk } from "../store/editor/editor.thunks";
 export const EditorPreviewPage: React.FC = () => {
   const order = useSelector(editorSelectors.order);
   const error = useSelector(editorSelectors.error);
-  const isLoading = useSelector(editorSelectors.isLoading);
   const dispatch = useAppDispatch();
 
   const { generatedPagesMap } = useSocketImage({
@@ -39,9 +38,6 @@ export const EditorPreviewPage: React.FC = () => {
     );
   }, [order]);
 
-  if (isLoading) {
-    return <EditorLoading />;
-  }
   if (error) {
     return <EditorError errorMessage={error} />;
   }

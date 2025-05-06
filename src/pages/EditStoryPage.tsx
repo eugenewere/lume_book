@@ -20,7 +20,6 @@ export const EditStoryPage: React.FC = () => {
 
   const order = useSelector(editorSelectors.order);
   const error = useSelector(editorSelectors.error);
-  const isLoading = useSelector(editorSelectors.isLoading);
 
   const { generatedPagesMap } = useSocketImage({
     type: "full",
@@ -37,9 +36,6 @@ export const EditStoryPage: React.FC = () => {
     setHasVerified(true);
   }, [order, hasVerified]);
 
-  if (isLoading) {
-    return <EditorLoading />;
-  }
   if (error) {
     return <EditorError errorMessage={error} />;
   }

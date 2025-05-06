@@ -1,6 +1,5 @@
 import { Route, Routes, Outlet } from "react-router-dom";
 import { Layout } from "../layout/Layout";
-import { EditorLayout } from "../layout/EditorLayout";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { HomePage } from "../../pages/HomePage";
 import { NotFoundPage } from "../../pages/NotFoundPage";
@@ -41,7 +40,7 @@ const AppRoutes = () => {
           </Layout>
         }
       >
-        <Route index element={<HomePage />} />
+        <Route path={ROUTES.HOME} element={<HomePage />} />
 
         {/* About Us page */}
         <Route path={ROUTES.ABOUT} element={<AboutUsPage />} />

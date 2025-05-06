@@ -6,8 +6,6 @@ const profileInfo = (state: RootState) => state.editor.order?.profileInfo;
 
 const order = (state: RootState) => state.editor.order;
 
-const isLoading = (state: RootState) => state.editor.isLoading;
-
 const error = (state: RootState) => state.editor.error;
 
 const isPreviewMode = (state: RootState) =>
@@ -25,7 +23,6 @@ export const editorSelectors = {
   storyDetails,
   profileInfo,
   order,
-  isLoading,
   error,
   isPreviewMode,
   generatedPagesMap,

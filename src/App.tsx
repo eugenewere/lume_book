@@ -14,7 +14,7 @@ import { authSelectors } from "./store/auth/auth.selectors";
 
 function App() {
   const dispatch = useAppDispatch();
-  const user = useSelector(authSelectors.selectUser);
+  const userId = useSelector(authSelectors.userId);
 
   useEffect(() => {
     reportWebVitals();
@@ -25,11 +25,10 @@ function App() {
     };
   }, []);
 
-  // Identify user to socket server when app initializes
   useEffect(() => {
-    if (!user || !user.appUserId) return;
-    socketIOService.identifyUser(user.appUserId);
-  }, [user]);
+    if (!userId) return;
+    socketIOService.identifyUser(userId);
+  }, [userId]);
 
   useRefreshToken();
   return (

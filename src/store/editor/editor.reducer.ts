@@ -7,7 +7,6 @@ import { IntendedPage } from "./editor.types";
 
 const initialState: EditorState = {
   generatedPagesMap: {},
-  isLoading: false,
   error: null,
 };
 
@@ -107,9 +106,6 @@ export const editorSlice = createSlice({
     },
     setOrder: (state, action: PayloadAction<Order>) => {
       state.order = action.payload;
-    },
-    setLoading: (state, action: PayloadAction<boolean>) => {
-      state.isLoading = action.payload;
     },
     setError: (state, action: PayloadAction<string | null>) => {
       state.error = action.payload;

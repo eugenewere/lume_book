@@ -5,7 +5,6 @@ export interface EditorState {
   generatedPagesMap: GeneratedPageMap;
   order?: Order;
   childProfile?: ChildProfile;
-  isLoading: boolean;
   error: string | null;
 }
 
