@@ -8,6 +8,8 @@ import { GeneratedPage } from "../../models/order.model";
 const initialState: EditorState = {
   generatedPagesMap: {},
   error: null,
+  isGenerating: false,
+  isGenerationComplete: false,
 };
 
 export const editorSlice = createSlice({
@@ -21,8 +23,19 @@ export const editorSlice = createSlice({
         intendedPage: GeneratedPage;
       }>
     ) => {
-      state.generatedPagesMap[action.payload.pageNumber] =
-        action.payload.intendedPage;
+      const { pageNumber, intendedPage } = action.payload;
+      state.generatedPagesMap[pageNumber] = intendedPage;
+
+      // Set isGenerating to true when we start receiving pages
+      state.isGenerating = true;
+
+      // Set isGenerationComplete to true if this is the last page and generation succeeded
+      if (
+        intendedPage.isLastPage &&
+        intendedPage.status === PredictionStatus.SUCCEEDED
+      ) {
+        state.isGenerationComplete = true;
+      }
     },
     updateGeneratePagesSelectedImage: (
       state,
@@ -105,7 +118,7 @@ export const editorSlice = createSlice({
         action.payload.bookImage;
     },
     clearState: (state) => {
-      state = initialState;
+      return { ...initialState };
     },
     setOrder: (state, action: PayloadAction<Order>) => {
       state.order = action.payload;
@@ -114,7 +127,17 @@ export const editorSlice = createSlice({
       state.error = action.payload;
     },
     clearOrder: (state) => {
-      state = initialState;
+      return { ...initialState };
+    },
+    setGenerationStatus: (
+      state,
+      action: PayloadAction<{
+        isGenerating: boolean;
+        isGenerationComplete: boolean;
+      }>
+    ) => {
+      state.isGenerating = action.payload.isGenerating;
+      state.isGenerationComplete = action.payload.isGenerationComplete;
     },
   },
   extraReducers: editorThunkActionsBuilder,

@@ -6,6 +6,8 @@ export interface EditorState {
   order?: Order;
   childProfile?: ChildProfile;
   error: string | null;
+  isGenerating: boolean;
+  isGenerationComplete: boolean;
 }
 
 export type GeneratedPageMap = Record<number, GeneratedPage>;

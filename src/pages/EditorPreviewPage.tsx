@@ -13,13 +13,20 @@ import { StoryEditorGuide } from "../components/editor/StoryEditorGuide";
 import { useSocketImage } from "../hooks/useSocketImage";
 import { useAppDispatch } from "../store";
 import { generatePartialStoryThunk } from "../store/editor/editor.thunks";
+import { GenerationStatus } from "../components/editor/GenerationStatus";
 
 export const EditorPreviewPage: React.FC = () => {
   const order = useSelector(editorSelectors.order);
   const error = useSelector(editorSelectors.error);
+  const generatedPagesMap = useSelector(editorSelectors.generatedPagesMap);
+  const isGenerating = useSelector(editorSelectors.isGenerating);
+  const isGenerationComplete = useSelector(
+    editorSelectors.isGenerationComplete
+  );
   const dispatch = useAppDispatch();
 
-  const { generatedPagesMap } = useSocketImage({
+  // Initialize socket for preview image generation
+  useSocketImage({
     type: "partial",
   });
 
@@ -60,6 +67,13 @@ export const EditorPreviewPage: React.FC = () => {
         <div className="my-8">
           <StoryEditorGuide />
         </div>
+
+        <GenerationStatus
+          isGenerating={isGenerating}
+          isGenerationComplete={isGenerationComplete}
+          type="preview"
+        />
+
         <StoryContent generatedPagesMap={generatedPagesMap} />
       </div>
       <EditorFooter />

@@ -1,9 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useAppDispatch } from "../store";
 import { editorSelectors } from "../store/editor/editor.selectors";
 import { MetaTags } from "../components/seo/MetaTags";
-import { EditorLoading } from "../components/editor/EditorLoading";
 import { EditorError } from "../components/editor/EditorError";
 import { EditorNoOrder } from "../components/editor/EditorNoOrder";
 import { OrderInfoBar } from "../components/editor/OrderInfoBar";
@@ -13,6 +12,7 @@ import { EditorFooter } from "../components/editor/EditorFooter";
 import { StoryEditorGuide } from "../components/editor/StoryEditorGuide";
 import { editorActions } from "../store/editor/editor.actions";
 import { useSocketImage } from "../hooks/useSocketImage";
+import { GenerationStatus } from "../components/editor/GenerationStatus";
 
 export const EditStoryPage: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -20,8 +20,14 @@ export const EditStoryPage: React.FC = () => {
 
   const order = useSelector(editorSelectors.order);
   const error = useSelector(editorSelectors.error);
+  const generatedPagesMap = useSelector(editorSelectors.generatedPagesMap);
+  const isGenerating = useSelector(editorSelectors.isGenerating);
+  const isGenerationComplete = useSelector(
+    editorSelectors.isGenerationComplete
+  );
 
-  const { generatedPagesMap } = useSocketImage({
+  // Initialize socket for full image generation
+  useSocketImage({
     type: "full",
   });
 
@@ -58,6 +64,13 @@ export const EditStoryPage: React.FC = () => {
         <div className="my-8">
           <StoryEditorGuide />
         </div>
+
+        <GenerationStatus
+          isGenerating={isGenerating}
+          isGenerationComplete={isGenerationComplete}
+          type="full"
+        />
+
         <EditableStoryContent generatedPagesMap={generatedPagesMap} />
       </div>
       <EditorFooter />

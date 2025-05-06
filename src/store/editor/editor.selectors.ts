@@ -19,6 +19,11 @@ const coverImage = (state: RootState): string | undefined =>
 const orderId = (state: RootState): string | undefined =>
   state.editor.order?._id;
 
+const isGenerating = (state: RootState): boolean => state.editor.isGenerating;
+
+const isGenerationComplete = (state: RootState): boolean =>
+  state.editor.isGenerationComplete;
+
 export const editorSelectors = {
   storyDetails,
   profileInfo,
@@ -28,4 +33,6 @@ export const editorSelectors = {
   generatedPagesMap,
   coverImage,
   orderId,
+  isGenerating,
+  isGenerationComplete,
 };

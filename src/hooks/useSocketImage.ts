@@ -31,6 +31,14 @@ export const useSocketImage = ({
   const [socketMessage, setSocketMessage] = useState<string | null>(null);
 
   useEffect(() => {
+    // Reset generation status when component mounts
+    dispatch(
+      editorActions.setGenerationStatus({
+        isGenerating: false,
+        isGenerationComplete: false,
+      })
+    );
+
     if (type === "cover") {
       replicateSocketService.generateCoverImage(handleImageGenerated);
     } else if (type === "partial") {

@@ -21,6 +21,7 @@ export type GeneratedPage = {
   imagePrompt: string;
   candidateImages: string[];
   status: PredictionStatus;
+  isLastPage?: boolean;
 };
 
 export type StoryDetails = {
