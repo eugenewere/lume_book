@@ -8,3 +8,4 @@ export { ShieldCheck } from "./ShieldCheck";
 export { LockClosed } from "./LockClosed";
 export { CreditCard } from "./CreditCard";
 export { Truck } from "./Truck";
+export { CheckIcon } from "./CheckIcon";
