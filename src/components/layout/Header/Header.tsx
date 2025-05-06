@@ -8,15 +8,13 @@ import { useSelector } from "react-redux";
 import { authSelectors } from "../../../store/auth/auth.selectors";
 import { useAppDispatch } from "../../../store";
 import { authThunkActions } from "../../../store/auth/auth-builders/auth.thunk-builder";
-import { useClickOutside } from "../../../hooks/useClickOutside";
 import { MobileMenu } from "./Menu/MobileMenu";
+
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const isAuthenticated = useSelector(authSelectors.selectIsAuthenticated);
   const dispatch = useAppDispatch();
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,14 +30,6 @@ export const Header = () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, [scrolled]);
-
-  useClickOutside(
-    [mobileMenuRef, menuButtonRef],
-    () => {
-      if (isMenuOpen) setIsMenuOpen(false);
-    },
-    isMenuOpen
-  );
 
   const toggleMenu = useCallback(() => {
     setIsMenuOpen(!isMenuOpen);
@@ -103,7 +93,6 @@ export const Header = () => {
           {/* Mobile menu button */}
           <div className="flex md:hidden">
             <button
-              ref={menuButtonRef}
               type="button"
               className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
               aria-controls="mobile-menu"
@@ -123,15 +112,12 @@ export const Header = () => {
         </div>
       </div>
 
-      {isMenuOpen && (
-        <MobileMenu
-          isAuthenticated={isAuthenticated}
-          isOpen={isMenuOpen}
-          onClose={() => setIsMenuOpen(false)}
-          onLogout={handleLogout}
-          menuRef={mobileMenuRef as React.RefObject<HTMLDivElement>}
-        />
-      )}
+      <MobileMenu
+        isAuthenticated={isAuthenticated}
+        isOpen={isMenuOpen}
+        onClose={() => setIsMenuOpen(false)}
+        onLogout={handleLogout}
+      />
     </header>
   );
 };
