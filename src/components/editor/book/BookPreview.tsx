@@ -8,6 +8,7 @@ import { ROUTES } from "../../../constants/app";
 import { GeneratedPage } from "../../../models/order.model";
 import { useToast } from "../../../hooks/useToast";
 import { useScrollLock } from "../../../hooks/useScrollLock";
+import { formatLongText } from "../../../utils/common.utils";
 
 interface BookPreviewProps {
   onClose: () => void;
@@ -102,10 +103,10 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
 
             {/* Cover text */}
             <div className="p-6 md:w-1/2 overflow-y-auto flex flex-col items-center justify-center">
-              <h1 className="text-3xl font-bold text-center text-blue-900 dark:text-blue-100 mb-4">
+              <h1 className="text-3xl font-bold text-center text-blue-900 dark:text-blue-100 mb-4 break-words break-normal whitespace-pre-wrap">
                 {bookTitle}
               </h1>
-              <p className="text-xl text-center text-blue-700 dark:text-blue-300">
+              <p className="text-xl text-center text-blue-700 dark:text-blue-300 break-words break-normal whitespace-pre-wrap">
                 A magical adventure with {childName}
               </p>
             </div>
@@ -116,7 +117,7 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
   }, [storyDetails, bookTitle, childName]);
 
   // Function to render content pages
-  function renderContentPage(page: GeneratedPage) {
+  const renderContentPage = useCallback((page: GeneratedPage) => {
     return (
       <div className="h-full w-full bg-white dark:bg-gray-800 rounded-lg shadow-inner overflow-hidden">
         <div className="flex flex-col h-full">
@@ -148,12 +149,12 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
                 page.imageUrl ? "md:w-1/2" : "w-full"
               } overflow-y-auto`}
             >
-              <div className="space-y-4">
+              <div className="space-y-4 break-words break-normal">
                 {page.text &&
-                  page.text.map((paragraph, idx) => (
+                  formatLongText(page.text.join(" ")).map((paragraph, idx) => (
                     <p
                       key={idx}
-                      className="text-gray-700 dark:text-gray-300 leading-relaxed"
+                      className="text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-wrap"
                     >
                       {paragraph}
                     </p>
@@ -164,7 +165,7 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
         </div>
       </div>
     );
-  }
+  }, []);
 
   return (
     <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 md:p-8 overflow-y-auto">

@@ -101,7 +101,7 @@ export const BookInfo: React.FC<BookInfoProps> = () => {
             </div>
 
             {/* Purchase banner (only for preview mode) */}
-            {isPreviewMode && (
+            {!isPaid && (
               <div className="mt-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-md p-3">
                 <div className="flex items-center flex-col md:flex-row">
                   <span className="text-amber-600 dark:text-amber-400 font-medium text-sm text-center md:text-left mb-2 md:mb-0">
