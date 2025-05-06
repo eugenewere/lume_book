@@ -1,19 +1,21 @@
-import React, { useCallback, useEffect, useMemo } from "react";
+import React, { useCallback, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { editorSelectors } from "../store/editor/editor.selectors";
 import { MetaTags } from "../components/seo/MetaTags";
-import { EditorLoading } from "../components/editor/EditorLoading";
-import { EditorError } from "../components/editor/EditorError";
-import { EditorNoOrder } from "../components/editor/EditorNoOrder";
-import { OrderInfoBar } from "../components/editor/OrderInfoBar";
-import { BookInfo } from "../components/editor/BookInfo";
-import { StoryContent } from "../components/editor/StoryContent/StoryContent";
-import { EditorFooter } from "../components/editor/EditorFooter";
-import { StoryEditorGuide } from "../components/editor/StoryEditorGuide";
+import {
+  EditorLoading,
+  EditorError,
+  EditorNoOrder,
+  OrderInfoBar,
+  BookInfo,
+  StoryContent,
+  EditorFooter,
+  StoryEditorGuide,
+  GenerationStatus,
+} from "../components/editor";
 import { useSocketImage } from "../hooks/useSocketImage";
 import { useAppDispatch } from "../store";
 import { generatePartialStoryThunk } from "../store/editor/editor.thunks";
-import { GenerationStatus } from "../components/editor/GenerationStatus";
 
 export const EditorPreviewPage: React.FC = () => {
   const order = useSelector(editorSelectors.order);

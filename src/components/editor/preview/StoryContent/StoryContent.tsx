@@ -1,12 +1,12 @@
 import React, { useCallback } from "react";
 import { useSelector } from "react-redux";
 import { Lock, Sparkles, AlertCircle } from "lucide-react";
-import { PaymentService } from "../../../services/http/payment.service";
-import { CreateCheckoutSessionRequest } from "../../../types/payment/CheckoutSession.type";
-import { PaymentCurrencyEnum } from "../../../enums/paymentCurrency.enum";
-import { editorSelectors } from "../../../store/editor/editor.selectors";
+import { PaymentService } from "../../../../services/http/payment.service";
+import { CreateCheckoutSessionRequest } from "../../../../types/payment/CheckoutSession.type";
+import { PaymentCurrencyEnum } from "../../../../enums/paymentCurrency.enum";
+import { editorSelectors } from "../../../../store/editor/editor.selectors";
 import StoryPreviewList from "./StoryPreviewList/StoryPreviewList";
-import { GeneratedPageMap } from "../../../store/editor/editor.types";
+import { GeneratedPageMap } from "../../../../store/editor/editor.types";
 
 interface StoryContentProps {
   generatedPagesMap: GeneratedPageMap;

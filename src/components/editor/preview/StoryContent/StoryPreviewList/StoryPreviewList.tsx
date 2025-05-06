@@ -1,6 +1,6 @@
 import { StoryPreviewLoader } from "./StoryPreviewLoader";
-import { isPageProcessing } from "../../../../utils/story.utils";
-import { GeneratedPage } from "../../../../models/order.model";
+import { isPageProcessing } from "../../../../../utils/story.utils";
+import { GeneratedPage } from "../../../../../models/order.model";
 
 type StoryPreviewListProps = {
   contentPages: GeneratedPage[];

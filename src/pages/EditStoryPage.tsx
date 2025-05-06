@@ -3,16 +3,18 @@ import { useSelector } from "react-redux";
 import { useAppDispatch } from "../store";
 import { editorSelectors } from "../store/editor/editor.selectors";
 import { MetaTags } from "../components/seo/MetaTags";
-import { EditorError } from "../components/editor/EditorError";
-import { EditorNoOrder } from "../components/editor/EditorNoOrder";
-import { OrderInfoBar } from "../components/editor/OrderInfoBar";
-import { BookInfo } from "../components/editor/BookInfo";
-import { EditableStoryContent } from "../components/editor/EditableStoryContent";
-import { EditorFooter } from "../components/editor/EditorFooter";
-import { StoryEditorGuide } from "../components/editor/StoryEditorGuide";
+import {
+  EditorError,
+  EditorNoOrder,
+  OrderInfoBar,
+  BookInfo,
+  EditorFooter,
+  StoryEditorGuide,
+  GenerationStatus,
+} from "../components/editor";
+import { EditableStoryContent } from "../components/editor";
 import { editorActions } from "../store/editor/editor.actions";
 import { useSocketImage } from "../hooks/useSocketImage";
-import { GenerationStatus } from "../components/editor/GenerationStatus";
 
 export const EditStoryPage: React.FC = () => {
   const dispatch = useAppDispatch();

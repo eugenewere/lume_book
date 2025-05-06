@@ -1,14 +1,14 @@
 import { useCallback, useMemo, useState } from "react";
 import { PlusCircle, Trash2 } from "lucide-react";
-import { TextArea } from "../forms/TextArea";
-import { GeneratedPageMap } from "../../store/editor/editor.types";
-import { useAppDispatch } from "../../store";
-import { editorActions } from "../../store/editor/editor.actions";
-import { debounce } from "../../utils/common.utils";
-import { isPageProcessing } from "../../utils/story.utils";
+import { TextArea } from "../../forms/TextArea";
+import { GeneratedPageMap } from "../../../store/editor/editor.types";
+import { useAppDispatch } from "../../../store";
+import { editorActions } from "../../../store/editor/editor.actions";
+import { debounce } from "../../../utils/common.utils";
+import { isPageProcessing } from "../../../utils/story.utils";
 import { EditorCandidateImages } from "./EditorCandidateImages";
-import { StoryPreviewLoader } from "./StoryContent/StoryPreviewList/StoryPreviewLoader";
-import { GeneratedPage } from "../../models/order.model";
+import { StoryPreviewLoader } from "../preview/StoryContent/StoryPreviewList/StoryPreviewLoader";
+import { GeneratedPage } from "../../../models/order.model";
 
 interface EditableStoryContentProps {
   generatedPagesMap: GeneratedPageMap;

@@ -1,13 +1,13 @@
 import React, { useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Printer, X } from "lucide-react";
-import { orderApiService } from "../../services/http/order.service";
+import { orderApiService } from "../../../services/http/order.service";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { editorSelectors } from "../../store/editor/editor.selectors";
-import { ROUTES } from "../../constants/app";
-import { GeneratedPage } from "../../models/order.model";
-import { useToast } from "../../hooks/useToast";
-import { useScrollLock } from "../../hooks/useScrollLock";
+import { editorSelectors } from "../../../store/editor/editor.selectors";
+import { ROUTES } from "../../../constants/app";
+import { GeneratedPage } from "../../../models/order.model";
+import { useToast } from "../../../hooks/useToast";
+import { useScrollLock } from "../../../hooks/useScrollLock";
 
 interface BookPreviewProps {
   onClose: () => void;

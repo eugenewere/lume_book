@@ -1,16 +1,16 @@
 import React, { useCallback, useState } from "react";
-import { BookPreview } from "./BookPreview";
-import { editorActions } from "../../store/editor/editor.actions";
-import { useAppDispatch } from "../../store";
+import { BookPreview } from "../book/BookPreview";
+import { editorActions } from "../../../store/editor/editor.actions";
+import { useAppDispatch } from "../../../store";
 import {
   UpdateOrderStoryPagesRequest,
   UpdateOrderStoryPagesResponse,
-} from "../../types/orders/updateOrderStoryPages.type";
-import { ApiResponse } from "../../types/api-base";
-import { editorSelectors } from "../../store/editor/editor.selectors";
+} from "../../../types/orders/updateOrderStoryPages.type";
+import { ApiResponse } from "../../../types/api-base";
+import { editorSelectors } from "../../../store/editor/editor.selectors";
 import { useSelector } from "react-redux";
-import { formatPagesFromGeneratedPagesMap } from "../../utils/story.utils";
-import { CheckIcon } from "../ui/icons";
+import { formatPagesFromGeneratedPagesMap } from "../../../utils/story.utils";
+import { CheckIcon } from "../../ui/icons";
 
 interface CompleteOrderButtonProps {}
 

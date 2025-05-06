@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from "react";
-import { pdfApiService } from "../../services/http/pdf.service";
 import { useNavigate } from "react-router-dom";
+import { pdfApiService } from "../../../services/http/pdf.service";
 
 interface PdfSenderProps {
   sessionId: string | null;

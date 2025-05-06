@@ -1,13 +1,13 @@
 import React, { useCallback } from "react";
 import { useSelector } from "react-redux";
 import { BookCover } from "./BookCover";
-import { GeneratedPage } from "../../models/order.model";
-import { CompleteOrderButton } from "./CompleteOrderButton";
-import { editorSelectors } from "../../store/editor/editor.selectors";
-import { PaymentService } from "../../services/http/payment.service";
-import { CreateCheckoutSessionRequest } from "../../types/payment/CheckoutSession.type";
-import { PaymentCurrencyEnum } from "../../enums/paymentCurrency.enum";
-import { ExternalLink } from "../ui/icons";
+import { GeneratedPage } from "../../../models/order.model";
+import { editorSelectors } from "../../../store/editor/editor.selectors";
+import { PaymentService } from "../../../services/http/payment.service";
+import { CreateCheckoutSessionRequest } from "../../../types/payment/CheckoutSession.type";
+import { PaymentCurrencyEnum } from "../../../enums/paymentCurrency.enum";
+import { ExternalLink } from "../../ui/icons";
+import { CompleteOrderButton } from "../utils";
 
 interface BookInfoProps {}
 

@@ -1,6 +1,6 @@
 import React from "react";
 import { Lock, Sparkles } from "lucide-react";
-import { Button } from "../ui/Button";
+import { Button } from "../../ui/Button";
 
 interface LockedContentProps {
   onUnlock?: () => void;
