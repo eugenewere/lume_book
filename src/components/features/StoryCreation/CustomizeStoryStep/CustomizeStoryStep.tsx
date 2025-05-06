@@ -43,6 +43,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
     selectImageFromImageOptions,
     getSelectedImageByPageNumber,
     getCandidateImagesByPageNumber,
+    socketMessage,
   } = useSocketImage();
 
   useEffect(() => {
@@ -67,18 +68,22 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
     if (!selectedStoryId || !childProfile) {
       return;
     }
+
     if (!isAuthenticated) {
       return;
     }
-    setIsStarting(true);
+
     const response = await storiesApiService.generateStoryCover({
       storyId: selectedStoryId.toString(),
       profileInfo: childProfile,
     });
+
     if (!response.isSucceeded || !response.data) {
       setIsStarting(false);
       return;
     }
+
+    setIsStarting(true);
     dispatch(
       flowsActions.setBookCreationChildProfile(response.data.profileInfo)
     );
@@ -140,6 +145,8 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
     );
   }
 
+  console.log("isGenerating", isGenerating);
+
   return (
     <div className="p-6 h-full w-full overflow-auto bg-gradient-to-b from-slate-800 to-slate-900">
       <div className="flex items-center mb-6">
@@ -166,6 +173,13 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
             childProfile={childProfile}
             uploadedImageSrc={childProfile.originalChildImageUrl}
           />
+        )}
+
+        {socketMessage && (
+          <div className="mb-4 p-3 bg-white/10 border border-white/20 rounded-md text-white/80 text-sm font-medium flex items-center">
+            <div className="mr-2 h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></div>
+            {socketMessage}
+          </div>
         )}
 
         {/* Book cover image */}

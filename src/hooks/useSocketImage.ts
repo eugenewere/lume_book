@@ -12,12 +12,14 @@ interface UseSocketImageProps {
   type?: ImageType;
 }
 
-interface ImageData {
+interface ReceivedSocketData {
   message: string;
   status: PredictionStatus;
   candidateImages: string[];
-  pageNumber?: number;
-  text?: string[];
+  pageNumber: number;
+  text: string[];
+  imagePrompt: string;
+  isLastPage: boolean;
 }
 
 export const useSocketImage = ({
@@ -26,6 +28,7 @@ export const useSocketImage = ({
   const dispatch = useAppDispatch();
   const generatedPagesMap = useSelector(editorSelectors.generatedPagesMap);
   const [error, setError] = useState<string | null>(null);
+  const [socketMessage, setSocketMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (type === "cover") {
@@ -47,17 +50,15 @@ export const useSocketImage = ({
     };
   }, []);
 
-  const onGeneratedImageOptions = useCallback((data: ImageData) => {
-    console.log("data", data);
+  const onGeneratedImageOptions = useCallback((data: ReceivedSocketData) => {
     if (data.pageNumber === undefined) return;
+
     dispatch(
       editorActions.updateGeneratedPage({
         pageNumber: data.pageNumber!,
         intendedPage: {
-          selectedBookImage: data.candidateImages[0],
-          candidateImages: data.candidateImages,
-          status: data.status,
-          text: data.text || [],
+          ...data,
+          imageUrl: data.candidateImages[0],
         },
       })
     );
@@ -76,15 +77,15 @@ export const useSocketImage = ({
   );
 
   const handleImageGenerated = useCallback(
-    (data: ImageData) => {
+    (data: ReceivedSocketData) => {
       switch (data.status) {
         case PredictionStatus.SUCCEEDED:
           onGeneratedImageOptions(data);
+          setSocketMessage(data.message);
           break;
         case PredictionStatus.PROCESSING:
           onGeneratedImageOptions(data);
-          // updatePageStatus(data.pageNumber!, data.status);
-          // setError(null);
+          setSocketMessage(data.message);
           break;
         case PredictionStatus.FAILED:
           updatePageStatus(data.pageNumber!, data.status);
@@ -113,7 +114,7 @@ export const useSocketImage = ({
 
   const getSelectedImageByPageNumber = useCallback(
     (pageNumber: number): string | undefined => {
-      return generatedPagesMap[pageNumber]?.selectedBookImage;
+      return generatedPagesMap[pageNumber]?.imageUrl;
     },
     [generatedPagesMap]
   );
@@ -137,5 +138,6 @@ export const useSocketImage = ({
     getSelectedImageByPageNumber,
     getCandidateImagesByPageNumber,
     selectImageFromImageOptions,
+    socketMessage,
   };
 };

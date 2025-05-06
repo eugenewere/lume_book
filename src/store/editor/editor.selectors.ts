@@ -14,7 +14,7 @@ const isPreviewMode = (state: RootState) =>
 const generatedPagesMap = (state: RootState) => state.editor.generatedPagesMap;
 
 const coverImage = (state: RootState): string | undefined =>
-  state.editor.generatedPagesMap[0]?.selectedBookImage;
+  state.editor.generatedPagesMap[0]?.imageUrl;
 
 const orderId = (state: RootState): string | undefined =>
   state.editor.order?._id;

@@ -1,3 +1,4 @@
+import { PredictionStatus } from "../enums/prediction.enum";
 import { ChildProfile } from "../types/child/child.types";
 
 export type Order = {
@@ -19,6 +20,7 @@ export type GeneratedPage = {
   text: string[];
   imagePrompt: string;
   candidateImages: string[];
+  status: PredictionStatus;
 };
 
 export type StoryDetails = {

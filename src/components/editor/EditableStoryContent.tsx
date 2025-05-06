@@ -1,16 +1,14 @@
 import { useCallback, useMemo, useState } from "react";
 import { PlusCircle, Trash2 } from "lucide-react";
 import { TextArea } from "../forms/TextArea";
-import {
-  GeneratedPageMap,
-  IntendedPage,
-} from "../../store/editor/editor.types";
+import { GeneratedPageMap } from "../../store/editor/editor.types";
 import { useAppDispatch } from "../../store";
 import { editorActions } from "../../store/editor/editor.actions";
 import { debounce } from "../../utils/common.utils";
 import { isPageProcessing } from "../../utils/story.utils";
 import { EditorCandidateImages } from "./EditorCandidateImages";
 import { StoryPreviewLoader } from "./StoryContent/StoryPreviewList/StoryPreviewLoader";
+import { GeneratedPage } from "../../models/order.model";
 
 interface EditableStoryContentProps {
   generatedPagesMap: GeneratedPageMap;
@@ -45,7 +43,7 @@ export const EditableStoryContent = ({
     );
   }, []);
 
-  const editablePages = useMemo((): IntendedPage[] => {
+  const editablePages = useMemo((): GeneratedPage[] => {
     return Object.values(generatedPagesMap).slice(1);
   }, [generatedPagesMap]);
 
@@ -126,14 +124,14 @@ export const EditableStoryContent = ({
                   <>
                     <div className="aspect-square md:aspect-auto md:h-full">
                       <img
-                        src={page.selectedBookImage}
+                        src={page.imageUrl}
                         alt={`Page ${pageIndex} illustration`}
                         className="w-full h-full object-contain md:object-cover"
                       />
                     </div>
                     <EditorCandidateImages
                       candidateImages={page.candidateImages}
-                      selectedImage={page.selectedBookImage}
+                      selectedImage={page.imageUrl}
                       onSelectImage={(image) =>
                         handleSelectCandidateImage(pageIndex, image)
                       }

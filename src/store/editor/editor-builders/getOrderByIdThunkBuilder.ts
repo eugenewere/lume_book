@@ -1,11 +1,11 @@
 import { ActionReducerMapBuilder, PayloadAction } from "@reduxjs/toolkit";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { orderApiService } from "../../../services/http/order.service";
-import { EditorState, GeneratedPageMap, IntendedPage } from "../editor.types";
+import { EditorState, GeneratedPageMap } from "../editor.types";
 import { ApiResponse } from "../../../types/api-base";
 import { GetOrderByIdResponse } from "../../../types/orders/getOrderById.type";
 import { PredictionStatus } from "../../../enums/prediction.enum";
-
+import { GeneratedPage } from "../../../models/order.model";
 export const getOrderByIdThunk = createAsyncThunk(
   "editor/getOrderByIdThunk",
   async (orderId: string, thunkApi) => {
@@ -28,11 +28,9 @@ export const getOrderByIdThunkBuilder = (
       const generatedPagesMap: GeneratedPageMap = {};
 
       pages.forEach((page) => {
-        const intendedPage: IntendedPage = {
-          selectedBookImage: page.imageUrl,
-          candidateImages: page.candidateImages,
+        const intendedPage: GeneratedPage = {
+          ...page,
           status: PredictionStatus.SUCCEEDED,
-          text: page.text,
         };
 
         generatedPagesMap[page.pageNumber] = intendedPage;

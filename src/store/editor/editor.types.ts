@@ -1,5 +1,5 @@
 import { PredictionStatus } from "../../enums/prediction.enum";
-import { Order } from "../../models/order.model";
+import { GeneratedPage, Order } from "../../models/order.model";
 import { ChildProfile } from "../../types/child/child.types";
 export interface EditorState {
   generatedPagesMap: GeneratedPageMap;
@@ -8,11 +8,11 @@ export interface EditorState {
   error: string | null;
 }
 
-export type GeneratedPageMap = Record<number, IntendedPage>;
+export type GeneratedPageMap = Record<number, GeneratedPage>;
 
-export type IntendedPage = {
-  selectedBookImage: string;
-  candidateImages: string[];
-  status: PredictionStatus;
-  text: string[];
-};
+// export type IntendedPage = {
+//   selectedBookImage: string;
+//   candidateImages: string[];
+//   status: PredictionStatus;
+//   text: string[];
+// };

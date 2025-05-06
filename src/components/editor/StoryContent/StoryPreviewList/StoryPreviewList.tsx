@@ -1,9 +1,9 @@
 import { StoryPreviewLoader } from "./StoryPreviewLoader";
 import { isPageProcessing } from "../../../../utils/story.utils";
-import { IntendedPage } from "../../../../store/editor/editor.types";
+import { GeneratedPage } from "../../../../models/order.model";
 
 type StoryPreviewListProps = {
-  contentPages: IntendedPage[];
+  contentPages: GeneratedPage[];
 };
 
 const StoryPreviewList: React.FC<StoryPreviewListProps> = ({
@@ -26,7 +26,7 @@ const StoryPreviewList: React.FC<StoryPreviewListProps> = ({
                 <div className="w-full md:w-1/2 relative">
                   <div className="aspect-square md:aspect-auto md:h-full">
                     <img
-                      src={page.selectedBookImage}
+                      src={page.imageUrl}
                       alt={`Page ${pageIndex + 1} illustration`}
                       className="w-full h-full object-contain md:object-cover"
                     />

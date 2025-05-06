@@ -3,7 +3,7 @@ import { EditorState } from "./editor.types";
 import { editorThunkActionsBuilder } from "./editor-builders/editor.thunk-builder";
 import { Order } from "../../models/order.model";
 import { PredictionStatus } from "../../enums/prediction.enum";
-import { IntendedPage } from "./editor.types";
+import { GeneratedPage } from "../../models/order.model";
 
 const initialState: EditorState = {
   generatedPagesMap: {},
@@ -16,7 +16,10 @@ export const editorSlice = createSlice({
   reducers: {
     updateGeneratedPage: (
       state,
-      action: PayloadAction<{ pageNumber: number; intendedPage: IntendedPage }>
+      action: PayloadAction<{
+        pageNumber: number;
+        intendedPage: GeneratedPage;
+      }>
     ) => {
       state.generatedPagesMap[action.payload.pageNumber] =
         action.payload.intendedPage;
@@ -32,7 +35,7 @@ export const editorSlice = createSlice({
       const selectedImage =
         page.candidateImages[action.payload.candidateImageIndex];
 
-      state.generatedPagesMap[action.payload.pageNumber].selectedBookImage =
+      state.generatedPagesMap[action.payload.pageNumber].imageUrl =
         selectedImage;
     },
     updatePageStatus: (
@@ -98,7 +101,7 @@ export const editorSlice = createSlice({
       state,
       action: PayloadAction<{ pageNumber: number; bookImage: string }>
     ) => {
-      state.generatedPagesMap[action.payload.pageNumber].selectedBookImage =
+      state.generatedPagesMap[action.payload.pageNumber].imageUrl =
         action.payload.bookImage;
     },
     clearState: (state) => {
