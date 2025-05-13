@@ -8,6 +8,7 @@ import ImageCropper from "../ImageCropper";
 import { Header } from "./Header";
 import { UploadZone } from "./UploadZone";
 import { PhotoExamples } from "./PhotoExamples";
+import { flowsThunkActions } from "../../../../store/flows/flows-builders/flows.thunk-builder";
 
 interface PhotoUploadState {
   isUploading: boolean;
@@ -18,15 +19,16 @@ interface PhotoUploadState {
 interface PhotoUploadStepProps {
   showBackButton?: boolean;
   isInFlow?: boolean;
-  handleIsTransition: (isTransitioning: boolean) => void;
+  handleStepNavigation: (step: BookCreationStep) => void;
 }
 
 export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
   showBackButton = true,
-  handleIsTransition,
+  handleStepNavigation,
 }) => {
   const dispatch = useAppDispatch();
   const childProfile = useSelector(flowsSelectors.childProfile);
+  const selectedStoryId = useSelector(flowsSelectors.selectedStoryId);
 
   const [uploadState, setUploadState] = useState<PhotoUploadState>({
     isUploading: false,
@@ -103,30 +105,21 @@ export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
   );
 
   const handleBackToProfile = useCallback(() => {
-    handleIsTransition(true);
-    dispatch(
-      flowsActions.setBookCreationFlowStep(BookCreationStep.CHILD_PROFILE)
-    );
-    handleIsTransition(false);
-  }, [handleIsTransition]);
+    handleStepNavigation(BookCreationStep.CHILD_PROFILE);
+  }, [handleStepNavigation]);
 
   const handlePhotoUploaded = useCallback(
     async (file: File) => {
-      handleIsTransition(true);
-      await dispatch(flowsActions.uploadTemporaryImageThunk(file));
-
-      if (childProfile) {
-        dispatch(
-          flowsActions.setBookCreationFlowStep(BookCreationStep.STORY_SELECTION)
-        );
-      } else {
-        dispatch(
-          flowsActions.setBookCreationFlowStep(BookCreationStep.CHILD_PROFILE)
+      if (!childProfile?._id) {
+        await dispatch(
+          flowsThunkActions.createUserChildProfileThunk({
+            childProfile: childProfile!,
+            file,
+          })
         );
       }
-      handleIsTransition(false);
     },
-    [childProfile, handleIsTransition]
+    [childProfile, handleStepNavigation]
   );
 
   const handleCropComplete = useCallback(
@@ -155,6 +148,25 @@ export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
     }
     dispatch(flowsActions.clearBookCreationUploadedImage());
   }, []);
+
+  const handleProceed = useCallback(() => {
+    if (!uploadState.photoUrl) return;
+
+    if (selectedStoryId) {
+      handleStepNavigation(BookCreationStep.STORY_PREVIEW);
+    } else {
+      handleStepNavigation(BookCreationStep.STORY_SELECTION);
+    }
+  }, [selectedStoryId, uploadState.photoUrl, handleStepNavigation]);
+
+  const proceedButton = uploadState.photoUrl ? (
+    <button
+      onClick={handleProceed}
+      className="w-full px-4 py-3 bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-semibold rounded-lg shadow-md hover:from-purple-600 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 transition-all duration-300"
+    >
+      Continue
+    </button>
+  ) : null;
 
   if (isCropping) {
     return (
@@ -186,6 +198,7 @@ export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
             error={uploadState.error}
             onFileChange={handleFileChange}
             onClearImage={handleClearUploadedImage}
+            proceedButton={proceedButton}
             ref={fileInputRef}
           />
 

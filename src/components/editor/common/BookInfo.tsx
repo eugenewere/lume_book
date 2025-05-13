@@ -11,9 +11,12 @@ import { CompleteOrderButton } from "../utils";
 
 interface BookInfoProps {}
 
-export const BookInfo: React.FC<BookInfoProps> = () => {
+export const BookInfo: React.FC<BookInfoProps> = ({}) => {
   const order = useSelector(editorSelectors.order);
   const isPreviewMode = useSelector(editorSelectors.isPreviewMode);
+  const isGenerationComplete = useSelector(
+    editorSelectors.isGenerationComplete
+  );
   const generatedCoverImage = useSelector(editorSelectors.coverImage);
 
   const bookTitle = order?.storyDetails?.title || "Adventure Book";
@@ -110,7 +113,8 @@ export const BookInfo: React.FC<BookInfoProps> = () => {
                   </span>
                   <button
                     onClick={handlePurchase}
-                    className="md:ml-auto bg-amber-500 hover:bg-amber-600 text-white px-3 py-1 text-sm rounded-md transition-colors"
+                    disabled={!isGenerationComplete}
+                    className="md:ml-auto bg-amber-500 hover:bg-amber-600 text-white px-3 py-1 text-sm rounded-md transition-colors disabled:bg-gray-400 disabled:hover:bg-gray-400 disabled:text-gray-200 disabled:cursor-not-allowed"
                   >
                     Purchase
                   </button>

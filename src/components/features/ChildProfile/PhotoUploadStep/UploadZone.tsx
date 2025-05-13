@@ -7,10 +7,21 @@ interface UploadZoneProps {
   error?: string;
   onFileChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onClearImage: () => void;
+  proceedButton?: React.ReactNode;
 }
 
 export const UploadZone = forwardRef<HTMLInputElement, UploadZoneProps>(
-  ({ previewUrl, isUploading, error, onFileChange, onClearImage }, ref) => {
+  (
+    {
+      previewUrl,
+      isUploading,
+      error,
+      onFileChange,
+      onClearImage,
+      proceedButton,
+    },
+    ref
+  ) => {
     const innerRef = useRef<HTMLInputElement>(null);
     const fileInputRef = ref || innerRef;
 
@@ -52,9 +63,12 @@ export const UploadZone = forwardRef<HTMLInputElement, UploadZoneProps>(
                 </div>
                 <p className="text-green-500">Photo uploaded successfully!</p>
               </div>
-              <Button fullWidth variant="secondary" onClick={onClearImage}>
-                Upload a different photo
-              </Button>
+              <div className="flex flex-col gap-2 w-full">
+                <Button fullWidth variant="secondary" onClick={onClearImage}>
+                  Upload a different photo
+                </Button>
+                {proceedButton}
+              </div>
             </div>
           ) : (
             <div className="w-full max-w-xs">

@@ -4,7 +4,10 @@ import {
   decrementLoaderCount,
   incrementLoaderCount,
 } from "../store/global/global.reducer";
-import { RequestLoaderOptions } from "../types/request-options.type";
+import {
+  RequestErrorOptions,
+  RequestLoaderOptions,
+} from "../types/request-options.type";
 import { uiActions } from "../store/ui/ui.actions";
 import { APP_TOAST_DURATION } from "../constants/app";
 
@@ -21,7 +24,12 @@ export const handleLoader = (
   }
 };
 
-export const handleError = (error: AxiosError) => {
+export const handleError = (
+  error: AxiosError,
+  errorOptions?: RequestErrorOptions
+) => {
+  if (errorOptions?.ignoreDisplayingError) return;
+
   store.dispatch(
     uiActions.addToast({
       type: "error",

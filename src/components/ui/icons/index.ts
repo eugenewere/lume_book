@@ -9,3 +9,6 @@ export { LockClosed } from "./LockClosed";
 export { CreditCard } from "./CreditCard";
 export { Truck } from "./Truck";
 export { CheckIcon } from "./CheckIcon";
+export { CheckCircleIcon } from "./CheckCircleIcon";
+export { BookmarkIcon } from "./BookmarkIcon";
+export { ShieldCheckIcon } from "./ShieldCheckIcon";

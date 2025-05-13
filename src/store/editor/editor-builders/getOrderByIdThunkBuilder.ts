@@ -38,6 +38,7 @@ export const getOrderByIdThunkBuilder = (
 
       state.order = action.payload.data;
       state.generatedPagesMap = generatedPagesMap;
+      state.isGenerationComplete = true;
     }
   );
 };

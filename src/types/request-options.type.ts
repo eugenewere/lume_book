@@ -5,8 +5,13 @@ export type RequestOptions = CustomRequestConfig &
 
 export type CustomRequestConfig = {
   loaderOptions?: RequestLoaderOptions;
+  errorOptions?: RequestErrorOptions;
 };
 
 export type RequestLoaderOptions = {
   ignore?: boolean;
+};
+
+export type RequestErrorOptions = {
+  ignoreDisplayingError?: boolean;
 };

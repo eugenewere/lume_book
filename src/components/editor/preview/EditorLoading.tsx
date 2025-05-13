@@ -1,7 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { StoryProgressTracker } from "./StoryProgressTracker";
-import socketIOService from "../../socketIO/socketIOService";
-import { SOCKET_IO_EVENTS } from "../../constants/socket-io.constants";
 
 interface StoryProgress {
   message: string;

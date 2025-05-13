@@ -1,6 +1,7 @@
 import { Gender } from "../index.type";
 
 export interface ChildProfile {
+  _id?: string;
   name?: string;
   age?: number;
   hairColor?: string;
@@ -9,4 +10,6 @@ export interface ChildProfile {
   skinTone?: string;
   gender?: Gender;
   originalChildImageUrl?: string;
+  createdAt?: Date;
+  updatedAt?: Date;
 }

@@ -10,6 +10,9 @@ const initialState: EditorState = {
   error: null,
   isGenerating: false,
   isGenerationComplete: false,
+  bookPreviewModalInfo: {
+    isOpen: false,
+  },
 };
 
 export const editorSlice = createSlice({
@@ -138,6 +141,14 @@ export const editorSlice = createSlice({
     ) => {
       state.isGenerating = action.payload.isGenerating;
       state.isGenerationComplete = action.payload.isGenerationComplete;
+    },
+
+    // Book Preview Modal
+    openBookPreviewModal: (state) => {
+      state.bookPreviewModalInfo.isOpen = true;
+    },
+    closeBookPreviewModal: (state) => {
+      state.bookPreviewModalInfo.isOpen = false;
     },
   },
   extraReducers: editorThunkActionsBuilder,

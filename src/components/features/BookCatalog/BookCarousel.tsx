@@ -1,4 +1,4 @@
-import { FC, useState, useEffect } from "react";
+import { FC, useState, useEffect, useRef } from "react";
 import { cn } from "../../../utils/cn";
 import { BookCard } from "./BookCard";
 import { ChevronLeft, ChevronRight } from "../../ui/icons";
@@ -19,6 +19,7 @@ export const BookCarousel: FC<BookCarouselProps> = ({
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(4);
+  const autoSlideTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Calculate how many books to show based on responsive design
   useEffect(() => {
@@ -48,27 +49,47 @@ export const BookCarousel: FC<BookCarouselProps> = ({
 
   const maxIndex = Math.max(0, books.length - visibleCount);
 
-  const prev = () => {
-    setActiveIndex((current) => Math.max(0, current - 1));
-  };
-
-  const next = () => {
-    setActiveIndex((current) => Math.min(maxIndex, current + 1));
-  };
-
-  // Auto slide effect
-  useEffect(() => {
+  // Reset the auto slide timer
+  const resetAutoSlideTimer = () => {
     if (!autoSlide || books.length <= visibleCount) return;
 
-    const slideInterval = setInterval(() => {
+    // Clear any existing timer
+    if (autoSlideTimerRef.current) {
+      clearInterval(autoSlideTimerRef.current);
+      autoSlideTimerRef.current = null;
+    }
+
+    // Set up new timer
+    autoSlideTimerRef.current = setInterval(() => {
       setActiveIndex((current) => {
         const nextIndex = current + 1;
         return nextIndex > maxIndex ? 0 : nextIndex;
       });
     }, autoSlideInterval);
+  };
 
-    return () => clearInterval(slideInterval);
+  // Initialize auto slide and handle cleanup
+  useEffect(() => {
+    resetAutoSlideTimer();
+
+    // Cleanup function
+    return () => {
+      if (autoSlideTimerRef.current) {
+        clearInterval(autoSlideTimerRef.current);
+        autoSlideTimerRef.current = null;
+      }
+    };
   }, [autoSlide, autoSlideInterval, books.length, maxIndex, visibleCount]);
+
+  const prev = () => {
+    setActiveIndex((current) => Math.max(0, current - 1));
+    resetAutoSlideTimer(); // Reset the auto slide timer when user navigates manually
+  };
+
+  const next = () => {
+    setActiveIndex((current) => Math.min(maxIndex, current + 1));
+    resetAutoSlideTimer(); // Reset the auto slide timer when user navigates manually
+  };
 
   // No need for carousel if we have fewer books than visible count
   if (books.length <= visibleCount) {

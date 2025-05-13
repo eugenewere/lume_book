@@ -9,16 +9,14 @@ import { GeneratedPage } from "../../../models/order.model";
 import { useToast } from "../../../hooks/useToast";
 import { useScrollLock } from "../../../hooks/useScrollLock";
 import { formatLongText } from "../../../utils/common.utils";
+import { useAppDispatch } from "../../../store";
+import { editorActions } from "../../../store/editor/editor.actions";
 
 interface BookPreviewProps {
-  onClose: () => void;
   onPrint?: () => void;
 }
 
-export const BookPreview: React.FC<BookPreviewProps> = ({
-  onClose,
-  onPrint,
-}) => {
+export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
   useScrollLock(true);
 
   const { info, success } = useToast();
@@ -26,6 +24,7 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
   const profileInfo = useSelector(editorSelectors.profileInfo);
   const orderId = useSelector(editorSelectors.orderId);
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
   const [currentPage, setCurrentPage] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -65,8 +64,8 @@ export const BookPreview: React.FC<BookPreviewProps> = ({
   const handleOnClose = useCallback(() => {
     if (isSubmitting) return;
 
-    onClose();
-  }, [isSubmitting, onClose]);
+    dispatch(editorActions.closeBookPreviewModal());
+  }, [isSubmitting]);
 
   // Restored renderCoverPage function with the proper styling
   const renderCoverPage = useCallback(() => {

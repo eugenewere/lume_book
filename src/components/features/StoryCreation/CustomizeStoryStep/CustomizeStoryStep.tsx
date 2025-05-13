@@ -145,8 +145,6 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
     );
   }
 
-  console.log("isGenerating", isGenerating);
-
   return (
     <div className="p-6 h-full w-full overflow-auto bg-gradient-to-b from-slate-800 to-slate-900">
       <div className="flex items-center mb-6">

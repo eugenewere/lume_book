@@ -1,5 +1,5 @@
 import { forwardRef, ImgHTMLAttributes, useState, useEffect } from "react";
-import { cn } from "../../utils/cn";
+import { cn } from "../../../utils/cn";
 
 export interface ImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   fallback?: string;

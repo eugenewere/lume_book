@@ -72,7 +72,6 @@ export const StoryCardComponent: React.FC<StoryCardComponentProps> = ({
             <span className="mr-2 opacity-80">✨</span>
             {story.title}
           </h3>
-          <p className="text-slate-300 mb-5 text-sm">{story.description}</p>
 
           {/* Select story button */}
           <Button

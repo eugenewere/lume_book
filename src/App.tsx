@@ -11,6 +11,7 @@ import "./i18n/i18n";
 import "@stripe/stripe-js";
 import { useSelector } from "react-redux";
 import { authSelectors } from "./store/auth/auth.selectors";
+import { useRestoreChildProfile } from "./hooks/useRestoreChildProfile";
 
 function App() {
   const dispatch = useAppDispatch();
@@ -31,6 +32,7 @@ function App() {
   }, [userId]);
 
   useRefreshToken();
+  useRestoreChildProfile();
   return (
     <>
       <MainRouterProvider />

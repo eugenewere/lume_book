@@ -15,23 +15,26 @@ interface StoryContentProps {
 export const StoryContent: React.FC<StoryContentProps> = ({
   generatedPagesMap,
 }) => {
+  const isGenerationComplete = useSelector(
+    editorSelectors.isGenerationComplete
+  );
   const order = useSelector(editorSelectors.order);
 
   const handleUnlock = useCallback(async () => {
-    if (order?._id) {
-      const item: CreateCheckoutSessionRequest = {
-        amount: 1,
-        currency: PaymentCurrencyEnum.USD,
-        orderId: order._id,
-        bookTitle: order?.storyDetails?.title || "Adventure Book",
-      };
+    if (!order?._id) return;
 
-      const response = await PaymentService.createCheckoutSession(item);
+    const item: CreateCheckoutSessionRequest = {
+      amount: 1,
+      currency: PaymentCurrencyEnum.USD,
+      orderId: order._id,
+      bookTitle: order?.storyDetails?.title || "Adventure Book",
+    };
 
-      if (response.isSucceeded && response.data) {
-        window.location.href = response.data.url;
-      }
-    }
+    const response = await PaymentService.createCheckoutSession(item);
+
+    if (!response.isSucceeded || !response.data) return;
+
+    window.location.href = response.data.url;
   }, [order]);
 
   const generatedPages = Object.keys(generatedPagesMap).length;
@@ -58,7 +61,8 @@ export const StoryContent: React.FC<StoryContentProps> = ({
         </div>
         <button
           onClick={handleUnlock}
-          className="flex items-center bg-amber-200 hover:bg-amber-300 dark:bg-amber-700 dark:hover:bg-amber-600 px-3 py-1 rounded text-amber-800 dark:text-amber-100 text-sm font-medium transition-colors"
+          disabled={!isGenerationComplete}
+          className="flex items-center bg-amber-200 hover:bg-amber-300 dark:bg-amber-700 dark:hover:bg-amber-600 disabled:bg-gray-200 disabled:dark:bg-gray-700 px-3 py-1 rounded text-amber-800 dark:text-amber-100 disabled:text-gray-500 disabled:dark:text-gray-400 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:hover:bg-gray-200 disabled:dark:hover:bg-gray-700"
         >
           <Sparkles className="h-3 w-3 mr-1" />
           Unlock
@@ -121,7 +125,8 @@ export const StoryContent: React.FC<StoryContentProps> = ({
           <div className="text-center mt-8">
             <button
               onClick={handleUnlock}
-              className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white px-8 py-3 rounded-lg shadow-md font-bold flex items-center mx-auto transition-all duration-300 transform hover:-translate-y-1"
+              disabled={!isGenerationComplete}
+              className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white px-8 py-3 rounded-lg shadow-md font-bold flex items-center mx-auto transition-all duration-300 transform hover:-translate-y-1 disabled:from-gray-400 disabled:to-gray-500 disabled:hover:from-gray-400 disabled:hover:to-gray-500 disabled:text-gray-300 disabled:cursor-not-allowed disabled:hover:-translate-y-0 disabled:shadow-sm"
             >
               <Sparkles className="h-5 w-5 mr-2" />
               Unlock Full Story

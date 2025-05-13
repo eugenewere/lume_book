@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useAppDispatch } from "../store";
 import { editorSelectors } from "../store/editor/editor.selectors";
@@ -11,15 +11,26 @@ import {
   EditorFooter,
   StoryEditorGuide,
   GenerationStatus,
+  BookPreview,
 } from "../components/editor";
 import { EditableStoryContent } from "../components/editor";
 import { editorActions } from "../store/editor/editor.actions";
 import { useSocketImage } from "../hooks/useSocketImage";
+import {
+  UpdateOrderStoryPagesRequest,
+  UpdateOrderStoryPagesResponse,
+} from "../types/orders/updateOrderStoryPages.type";
+import { formatPagesFromGeneratedPagesMap } from "../utils/story.utils";
+import { ApiResponse } from "../types/api-base";
+import { ArrowRight } from "../components/ui/icons";
 
 export const EditStoryPage: React.FC = () => {
   const dispatch = useAppDispatch();
   const [hasVerified, setHasVerified] = useState(false);
 
+  const isBookPreviewModalOpen = useSelector(
+    editorSelectors.isBookPreviewModalOpen
+  );
   const order = useSelector(editorSelectors.order);
   const error = useSelector(editorSelectors.error);
   const generatedPagesMap = useSelector(editorSelectors.generatedPagesMap);
@@ -43,6 +54,27 @@ export const EditStoryPage: React.FC = () => {
     );
     setHasVerified(true);
   }, [order, hasVerified]);
+
+  const handlePreviewClick = useCallback(async () => {
+    if (!order?._id) return;
+
+    const formData: UpdateOrderStoryPagesRequest = {
+      orderId: order._id,
+      storyPages: formatPagesFromGeneratedPagesMap(generatedPagesMap),
+    };
+
+    const response = (
+      await dispatch(editorActions.updateOrderStoryPagesThunk(formData))
+    ).payload as ApiResponse<UpdateOrderStoryPagesResponse>;
+
+    if (!response.isSucceeded || !response.data) return;
+
+    dispatch(editorActions.openBookPreviewModal());
+  }, [generatedPagesMap, order?._id]);
+
+  const handleOpenBookPreview = useCallback(() => {
+    dispatch(editorActions.openBookPreviewModal());
+  }, []);
 
   if (error) {
     return <EditorError errorMessage={error} />;
@@ -74,6 +106,19 @@ export const EditStoryPage: React.FC = () => {
         />
 
         <EditableStoryContent generatedPagesMap={generatedPagesMap} />
+
+        <div className="flex justify-center mt-8 mb-6">
+          <button
+            onClick={handlePreviewClick}
+            className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 text-lg uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+            disabled={isGenerating}
+          >
+            <span>Let's finish your order</span>
+            <ArrowRight className="h-5 w-5" />
+          </button>
+        </div>
+
+        {isBookPreviewModalOpen && <BookPreview />}
       </div>
       <EditorFooter />
     </div>

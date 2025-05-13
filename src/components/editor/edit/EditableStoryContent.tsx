@@ -126,8 +126,8 @@ export const EditableStoryContent = ({
           <PlusCircle className="h-5 w-5 text-amber-600 dark:text-amber-300" />
         </div>
         <p className="text-amber-800 dark:text-amber-200 text-sm">
-          You can now edit your story. Make your changes and click 'Save
-          Changes' when you're done.
+          You can now edit your story. Make your changes and click 'Let's finish
+          your order' when you're done.
         </p>
       </div>
 

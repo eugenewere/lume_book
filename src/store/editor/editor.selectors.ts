@@ -24,6 +24,9 @@ const isGenerating = (state: RootState): boolean => state.editor.isGenerating;
 const isGenerationComplete = (state: RootState): boolean =>
   state.editor.isGenerationComplete;
 
+const isBookPreviewModalOpen = (state: RootState): boolean =>
+  state.editor.bookPreviewModalInfo.isOpen;
+
 export const editorSelectors = {
   storyDetails,
   profileInfo,
@@ -35,4 +38,5 @@ export const editorSelectors = {
   orderId,
   isGenerating,
   isGenerationComplete,
+  isBookPreviewModalOpen,
 };

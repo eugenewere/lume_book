@@ -54,6 +54,6 @@ function onResponseRejected(error: AxiosError) {
   }
 
   handleLoader(config?.loaderOptions, false);
-  handleError(error);
+  handleError(error, config?.errorOptions);
   return Promise.reject(error);
 }

@@ -40,6 +40,12 @@ export const flowsSlice = createSlice({
       };
     },
 
+    clearBookCreationChildProfile: (state) => {
+      state.bookCreation.childProfile = {
+        ...initialState.bookCreation.childProfile,
+      };
+    },
+
     clearBookCreationUploadedImage: (state) => {
       state.bookCreation.childProfile = {
         ...state.bookCreation.childProfile,

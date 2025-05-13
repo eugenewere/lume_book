@@ -8,13 +8,11 @@ export interface EditorState {
   error: string | null;
   isGenerating: boolean;
   isGenerationComplete: boolean;
+  bookPreviewModalInfo: BookPreviewModalInfo;
 }
 
-export type GeneratedPageMap = Record<number, GeneratedPage>;
+export type BookPreviewModalInfo = {
+  isOpen: boolean;
+};
 
-// export type IntendedPage = {
-//   selectedBookImage: string;
-//   candidateImages: string[];
-//   status: PredictionStatus;
-//   text: string[];
-// };
+export type GeneratedPageMap = Record<number, GeneratedPage>;
