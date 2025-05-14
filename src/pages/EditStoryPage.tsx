@@ -111,7 +111,7 @@ export const EditStoryPage: React.FC = () => {
           <button
             onClick={handlePreviewClick}
             className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 text-lg uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
-            disabled={isGenerating}
+            disabled={!isGenerationComplete}
           >
             <span>Let's finish your order</span>
             <ArrowRight className="h-5 w-5" />
