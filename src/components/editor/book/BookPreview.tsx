@@ -153,7 +153,7 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
                   formatLongText(page.text.join(" ")).map((paragraph, idx) => (
                     <p
                       key={idx}
-                      className="text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-wrap"
+                      className="text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-wrap text-center"
                     >
                       {paragraph}
                     </p>
