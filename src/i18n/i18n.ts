@@ -12,6 +12,7 @@ import termsOfServiceEN from "./locales/en/terms-of-service.json";
 import shippingPolicyEN from "./locales/en/shipping-policy.json";
 import contactUsEN from "./locales/en/contactUs.json";
 import aboutEN from "./locales/en/about.json";
+import faqEN from "./locales/en/faq.json";
 
 // Define available languages
 export const languages = {
@@ -30,6 +31,7 @@ i18n.use(initReactI18next).init({
       termsOfService: termsOfServiceEN,
       contactUs: contactUsEN,
       about: aboutEN,
+      faq: faqEN,
     },
     es: {
       translation: translationES,

@@ -15,6 +15,7 @@ import { AboutUsPage } from "../../pages/AboutUsPage";
 import { ROUTES } from "../../constants/app";
 import { EditorRouterWrapper } from "./RouterWrapper/EditorRouterWrapper";
 import { EditStoryPage } from "../../pages/EditStoryPage";
+import { FAQPage } from "../../pages/FAQPage";
 
 const AppRoutes = () => {
   return (
@@ -59,6 +60,9 @@ const AppRoutes = () => {
           path={ROUTES.TERMS_OF_SERVICE}
           element={<TermsOfServicePage />}
         />
+
+        {/* FAQ page */}
+        <Route path={ROUTES.FAQ} element={<FAQPage />} />
 
         {/* Contact Us page */}
         <Route path={ROUTES.CONTACT} element={<ContactUsPage />} />

@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "title": "Frequently Asked Questions | Whimsy AI",
+    "description": "Find answers to common questions about Whimsy AI, our children's book personalization process, subscriptions, and more."
+  },
+  "pageTitle": "Frequently Asked Questions",
+  "pageSubtitle": "Find answers to your questions about personalized children's books",
+  "faq": {
+    "title": "FAQ",
+    "subtitle": "Your questions answered here.",
+    "categories": {
+      "general": "General",
+      "whimsyAI+": "Whimsy AI+",
+      "purchasing": "Purchasing & Customization",
+      "shipping": "Shipping & Delivery"
+    },
+    "general": {
+      "title": "General",
+      "questions": [
+        {
+          "question": "What is Whimsy AI?",
+          "answer": "Whimsy AI is a magical place where your child becomes the star of their very own adventure! Just share a few fun details and one image, and we'll create a special, custom story starring them with their own pictures and name in every part of the tale. It is a new era of bedtime filled with smiles, learning, and pure wonder."
+        },
+        {
+          "question": "How does Whimsy AI support positive screen time?",
+          "answer": "Wave goodbye to dull screens! Our stories are like tasty treats for the imagination, turning passive watching into playful, giggly adventures that leave little hearts feeling super happy."
+        },
+        {
+          "question": "How does personalization work?",
+          "answer": "It is as simple as a little flutter! Tell us your little one's name, a few fun details, and provide one image, and their very own adventure begins - with them as the brave hero on a delightful quest."
+        },
+        {
+          "question": "What makes Whimsy AI different?",
+          "answer": "Our stories are extra special because they are made just for your little one! We mix bright, fun pictures with custom adventures that build confidence, spark joy, and create memories that warm the heart."
+        },
+        {
+          "question": "Are the stories educational?",
+          "answer": "Yes indeed! Our adventures are sprinkled with gentle lessons that help little minds grow smart and kind - all while having loads of fun."
+        }
+      ]
+    },
+    "whimsyAI+": {
+      "title": "Whimsy AI+ Subscription",
+      "questions": [
+        {
+          "question": "What is Whimsy AI+?",
+          "answer": "Whimsy AI+ is our special plan that brings a personalized storybook right to your door every month. Perfect for busy parents and caring grandparents, you can choose a sturdy hardcover or a soft, gentle softcover - and enjoy extra savings along the way!"
+        },
+        {
+          "question": "Why subscribe?",
+          "answer": "With Whimsy AI+, you are not only saving money but also getting a brand new, fun adventure each month - creating a little treasure box of happy bedtime stories for your loved ones."
+        },
+        {
+          "question": "What's included in a Whimsy AI+ Subscription?",
+          "answer": "Every month, a shiny new credit appears in your account, letting you pick a custom-made story in your favorite style. And if you love extra magic, you can add more stories at a special price!"
+        },
+        {
+          "question": "How do the monthly credits work?",
+          "answer": "Each month, a new credit magically appears in your account. If you do not use it right away, it rolls over so you can collect more delightful stories. (Just a note: if you cancel, any extra credits will disappear at the end of your current cycle.)"
+        },
+        {
+          "question": "What if I want more than one story a month?",
+          "answer": "More magic is always welcome! You can buy extra stories at a special price, so you can enjoy even more fun adventures for your little one."
+        },
+        {
+          "question": "Can I choose a different story each month?",
+          "answer": "Absolutely! Each month gives you a fresh chance to pick a new quest - whether it is a story about bravery, kindness, or just silly, whimsical fun."
+        },
+        {
+          "question": "Can I cancel my Whimsy AI+ Subscription?",
+          "answer": "Of course! You can cancel anytime through your account settings - no long-term promises. Just be sure to use your magical credits before saying farewell."
+        }
+      ]
+    },
+    "purchasing": {
+      "title": "Purchasing & Customization",
+      "questions": [
+        {
+          "question": "How long does it take to print a personalized storybook?",
+          "answer": "Our magical printers work their charm in just 2-3 business days, and then your custom story is ready to start its journey to your home!"
+        },
+        {
+          "question": "Are there hardcover and softcover options available?",
+          "answer": "Yes! Choose a strong hardcover for a treasure that lasts or a gentle softcover for fun adventures on the go."
+        },
+        {
+          "question": "Can I make changes to my order after placing it?",
+          "answer": "Since each story is made just for your little one, production begins right away - so changes are usually not possible once the magic starts. But if you need help, our friendly team is always here to assist!"
+        },
+        {
+          "question": "Do you offer language options other than English?",
+          "answer": "For now, our enchanting tales are told in English - but stay tuned! We are working on more languages so even more little friends can join the fun. Follow our social feeds for the latest updates!"
+        },
+        {
+          "question": "Are Whimsy AI books a good gift?",
+          "answer": "Absolutely! Nothing is as heartwarming as a story where your child or grandchild is the hero. These unique books make perfect gifts for birthdays, holidays, or any day you want to share a little extra magic."
+        },
+        {
+          "question": "Is a digital version of the storybook available?",
+          "answer": "Yes! You'll receive a digital copy of your custom story by email usually within 2 hours after your purchase, so you can start your new adventure right away - even at the same evening bedtime."
+        },
+        {
+          "question": "How can I get a free digital storybook?",
+          "answer": "If you order at least one physical book, you can join our invite-a-friend promotion to receive a free digital book! All you need to do is tag @Whimsy-AI, write at least 100 characters about your experience along with a screenshot of the book cover or a photo or video of your child reading the book, and include a link to our website. Once verified, you'll receive a personalized digital storybook absolutely free!"
+        }
+      ]
+    },
+    "shipping": {
+      "title": "Shipping & Delivery",
+      "questions": [
+        {
+          "question": "How long does shipping take?",
+          "answer": "We ship our magical tales to you within 2-3 business days, and they typically arrive at your doorstep within 5-10 business days, depending on your location."
+        },
+        {
+          "question": "Do you ship internationally?",
+          "answer": "Yes, we sprinkle our magic worldwide! Please note that international shipping may take a bit longer (7-21 business days) and might have extra customs fees depending on your country's rules."
+        },
+        {
+          "question": "How can I track my order?",
+          "answer": "Once your precious package begins its journey, we'll send you a magical tracking number via email so you can follow its adventure all the way to your door!"
+        },
+        {
+          "question": "What if my book arrives damaged?",
+          "answer": "Oh no! If your magical book arrives with any bumps or bruises, please take a photo and contact our caring customer service team within 7 days. We'll make it right with our satisfaction guarantee!"
+        }
+      ]
+    }
+  }
+}
