@@ -2,17 +2,17 @@ import { FC, useState, useEffect, useRef } from "react";
 import { cn } from "../../../utils/cn";
 import { BookCard } from "./BookCard";
 import { ChevronLeft, ChevronRight } from "../../ui/icons";
-import { BookCatalogue } from "../../../models/bookCatalogue.model";
+import { BookTopicT } from "../../../models/bookTopic.model";
 
 interface BookCarouselProps {
-  books: BookCatalogue[];
+  topic: BookTopicT;
   autoSlide?: boolean;
   autoSlideInterval?: number;
   className?: string;
 }
 
 export const BookCarousel: FC<BookCarouselProps> = ({
-  books,
+  topic,
   autoSlide = true,
   autoSlideInterval = 5000,
   className,
@@ -47,11 +47,11 @@ export const BookCarousel: FC<BookCarouselProps> = ({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const maxIndex = Math.max(0, books.length - visibleCount);
+  const maxIndex = Math.max(0, topic.books.length - visibleCount);
 
   // Reset the auto slide timer
   const resetAutoSlideTimer = () => {
-    if (!autoSlide || books.length <= visibleCount) return;
+    if (!autoSlide || topic.books.length <= visibleCount) return;
 
     // Clear any existing timer
     if (autoSlideTimerRef.current) {
@@ -79,7 +79,13 @@ export const BookCarousel: FC<BookCarouselProps> = ({
         autoSlideTimerRef.current = null;
       }
     };
-  }, [autoSlide, autoSlideInterval, books.length, maxIndex, visibleCount]);
+  }, [
+    autoSlide,
+    autoSlideInterval,
+    topic.books.length,
+    maxIndex,
+    visibleCount,
+  ]);
 
   const prev = () => {
     setActiveIndex((current) => Math.max(0, current - 1));
@@ -92,7 +98,7 @@ export const BookCarousel: FC<BookCarouselProps> = ({
   };
 
   // No need for carousel if we have fewer books than visible count
-  if (books.length <= visibleCount) {
+  if (topic.books.length <= visibleCount) {
     return (
       <div
         className={cn(
@@ -100,8 +106,12 @@ export const BookCarousel: FC<BookCarouselProps> = ({
           className
         )}
       >
-        {books.map((book) => (
-          <BookCard key={book.id} {...book} />
+        {topic.books.map((book) => (
+          <BookCard
+            key={book.id}
+            bookCatalogue={book}
+            category={topic.category}
+          />
         ))}
       </div>
     );
@@ -117,13 +127,13 @@ export const BookCarousel: FC<BookCarouselProps> = ({
             transform: `translateX(-${activeIndex * (100 / visibleCount)}%)`,
           }}
         >
-          {books.map((book) => (
+          {topic.books.map((book) => (
             <div
               key={book.id}
               className="flex-shrink-0 px-2"
               style={{ width: `${100 / visibleCount}%` }}
             >
-              <BookCard {...book} />
+              <BookCard bookCatalogue={book} category={topic.category} />
             </div>
           ))}
         </div>

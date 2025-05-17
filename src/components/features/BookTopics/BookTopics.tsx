@@ -11,18 +11,15 @@ import { BookCategoryEnum } from "../../../enums/server.enum";
 const BookTopics: FC = () => {
   const bookTopics = useSelector(appConfigSelectors.bookTopics) || [];
 
-  // Filter out topics with empty book arrays
   const filteredTopics = bookTopics.filter(
     (topic) => topic.books && topic.books.length > 0
   );
 
   if (filteredTopics.length === 0) {
-    return null; // Don't render anything if no topics with books are available
+    return null;
   }
 
-  // Helper function to convert BookCatalogue to BookType
   const convertToBookType = (book: BookCatalogue): BookCatalogue => {
-    // Map UI category enum values to model category enum values
     const mappedCategories: BookCategoryEnum[] = book.category.map(
       () => BookCategoryEnum.ADVENTURE
     );
@@ -67,7 +64,7 @@ const BookTopics: FC = () => {
             {/* Book Carousel */}
             <div className="relative w-full">
               <BookCarousel
-                books={topic.books.map(convertToBookType)}
+                topic={topic}
                 autoSlide={true}
                 autoSlideInterval={5000}
                 className="h-[180px] sm:h-[220px] md:h-[260px] lg:h-[320px]"

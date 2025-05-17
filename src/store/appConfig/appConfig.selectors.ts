@@ -3,7 +3,7 @@ import { BookCatalogue } from "../../models/bookCatalogue.model";
 import { BookTopicT } from "../../models/bookTopic.model";
 import { PricingTier } from "../../models/pricingTier.model";
 
-const bookCatalogue = (state: RootState): BookCatalogue[] | undefined =>
+const bookCatalogue = (state: RootState): BookCatalogue[] =>
   state.appConfig.bookCatalogue;
 const bookTopics = (state: RootState): BookTopicT[] | undefined =>
   state.appConfig.bookTopics;

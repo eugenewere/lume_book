@@ -4,7 +4,7 @@ import { BookCategoryEnum } from "../../enums/server.enum";
 import { PricingTier } from "../../models/pricingTier.model";
 
 export type AppConfigState = {
-  bookCatalogue?: BookCatalogue[];
+  bookCatalogue: BookCatalogue[];
   bookTopics?: BookTopicT[];
   categories: BookCategoryEnum[];
   pricingTiers: PricingTier[];
