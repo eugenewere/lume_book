@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { APP_NAME, ROUTES } from "../../../constants/app";
 import Logo from "../../../assets/images/logos/Whimsy_logo_squre_transparent.png";
 import { VersionInfo } from "./VersionInfo";
+import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
 
 const footerLinks = {
   legal: [
@@ -11,10 +12,14 @@ const footerLinks = {
     { label: "FAQ", href: ROUTES.FAQ },
   ],
   social: [
-    { label: "Facebook", href: "https://facebook.com" },
-    { label: "Instagram", href: "https://instagram.com" },
-    { label: "Twitter", href: "https://twitter.com" },
-    { label: "YouTube", href: "https://youtube.com" },
+    {
+      label: "Facebook",
+      href: "https://www.facebook.com/profile.php?id=61576015991916",
+      icon: Facebook,
+    },
+    { label: "Instagram", href: "https://instagram.com", icon: Instagram },
+    { label: "Twitter", href: "https://twitter.com", icon: Twitter },
+    { label: "YouTube", href: "https://youtube.com", icon: Youtube },
   ],
 };
 
@@ -100,7 +105,8 @@ export const Footer = () => {
               className="text-white hover:text-teal-400"
               aria-label={link.label}
             >
-              {/* Placeholder for social icons */}
+              {/* Render the Lucide icon component */}
+              {link.icon && <link.icon size={24} />}
               <span className="sr-only">{link.label}</span>
             </a>
           ))}
