@@ -5,7 +5,6 @@ import { GeneratedPage } from "../../../models/order.model";
 import { editorSelectors } from "../../../store/editor/editor.selectors";
 import { PaymentService } from "../../../services/http/payment.service";
 import { CreateCheckoutSessionRequest } from "../../../types/payment/CheckoutSession.type";
-import { PaymentCurrencyEnum } from "../../../enums/paymentCurrency.enum";
 import { ExternalLink } from "../../ui/icons";
 import { CompleteOrderButton } from "../utils";
 
@@ -34,13 +33,11 @@ export const BookInfo: React.FC<BookInfoProps> = ({}) => {
   const totalPages = contentPages.length;
   const isPaid = !isPreviewMode;
 
-  // Handle purchase
   const handlePurchase = useCallback(async () => {
     if (!order?._id) return;
 
     const item: CreateCheckoutSessionRequest = {
       amount: 1,
-      currency: PaymentCurrencyEnum.USD,
       orderId: order?._id,
       bookTitle: order?.storyDetails.title,
     };

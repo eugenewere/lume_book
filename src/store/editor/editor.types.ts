@@ -1,4 +1,3 @@
-import { PredictionStatus } from "../../enums/prediction.enum";
 import { GeneratedPage, Order } from "../../models/order.model";
 import { ChildProfile } from "../../types/child/child.types";
 export interface EditorState {

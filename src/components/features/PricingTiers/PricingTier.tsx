@@ -1,7 +1,8 @@
 import { FC, useCallback } from "react";
 import { cn } from "../../../utils/cn";
-import { PricingTier as PricingTierType } from "../../../models/pricingTier.model";
+import { PricingTier as PricingTierType } from "../../../models/countryPricing.model";
 import { PricingTierType as TierType } from "../../../types/index.type";
+import { PricingTag } from "../../ui/PricingTag";
 
 // Helper function to get features by tier type
 const getTierFeatures = (type: TierType) => {
@@ -26,9 +27,14 @@ const getTierFeatures = (type: TierType) => {
 interface PricingTierProps {
   tier: PricingTierType;
   onClick: (type: TierType) => void;
+  currency: string;
 }
 
-export const PricingTier: FC<PricingTierProps> = ({ tier, onClick }) => {
+export const PricingTier: FC<PricingTierProps> = ({
+  tier,
+  onClick,
+  currency,
+}) => {
   const features = getTierFeatures(tier.type as TierType);
   const isDisabled = tier.enabled === false;
   const isPrinted = tier.type === "printed";
@@ -72,9 +78,12 @@ export const PricingTier: FC<PricingTierProps> = ({ tier, onClick }) => {
         {tier.title}
       </h3>
       <div className="flex items-baseline mb-6 relative">
-        <span className="text-5xl md:text-6xl font-extrabold text-white tracking-tight">
-          ${tier.price}
-        </span>
+        <PricingTag
+          price={tier.price}
+          currency={currency}
+          size="lg"
+          className="text-white"
+        />
         <span className="ml-2 text-gray-400 text-sm">
           {isPrinted ? "per book" : "per download"}
         </span>

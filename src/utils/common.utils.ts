@@ -63,3 +63,12 @@ export function formatLongText(
 
   return paragraphs;
 }
+
+export function formatPrice(amount: number, currencyCode: string): string {
+  const formatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: currencyCode.toUpperCase(),
+  });
+
+  return formatter.format(amount);
+}

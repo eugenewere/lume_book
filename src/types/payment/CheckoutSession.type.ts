@@ -5,7 +5,6 @@ export type CheckoutSessionResponse = {
 
 export type CreateCheckoutSessionRequest = {
   amount: number;
-  currency: string;
   orderId: string;
   bookTitle: string;
 };

@@ -1,17 +1,17 @@
 import { RootState } from "../root.reducer";
 import { BookCatalogue } from "../../models/bookCatalogue.model";
 import { BookTopicT } from "../../models/bookTopic.model";
-import { PricingTier } from "../../models/pricingTier.model";
+import { CountryPricing } from "../../models/countryPricing.model";
 
 const bookCatalogue = (state: RootState): BookCatalogue[] =>
   state.appConfig.bookCatalogue;
 const bookTopics = (state: RootState): BookTopicT[] | undefined =>
   state.appConfig.bookTopics;
-const pricingTiers = (state: RootState): PricingTier[] =>
-  state.appConfig.pricingTiers;
+const countryPricing = (state: RootState): CountryPricing | undefined =>
+  state.appConfig.countryPricing;
 
 export const appConfigSelectors = {
   bookCatalogue,
   bookTopics,
-  pricingTiers,
+  countryPricing,
 };

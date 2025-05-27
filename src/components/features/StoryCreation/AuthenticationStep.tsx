@@ -18,7 +18,6 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
   const childProfile = useSelector(flowsSelectors.childProfile);
 
   const handleLoginClick = useCallback(() => {
-    console.log("childProfile", childProfile);
     if (childProfile) {
       tempProfileStorage.saveChildProfile(childProfile);
     }

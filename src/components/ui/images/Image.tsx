@@ -1,4 +1,4 @@
-import { forwardRef, ImgHTMLAttributes, useState, useEffect } from "react";
+import { forwardRef, ImgHTMLAttributes, useState } from "react";
 import { cn } from "../../../utils/cn";
 
 export interface ImageProps extends ImgHTMLAttributes<HTMLImageElement> {
@@ -11,16 +11,9 @@ export interface ImageProps extends ImgHTMLAttributes<HTMLImageElement> {
  */
 export const Image = forwardRef<HTMLImageElement, ImageProps>(
   ({ className, fallback, aspectRatio, alt = "", ...props }, ref) => {
-    const [loaded, setLoaded] = useState(false);
-    const [error, setError] = useState(false);
-
-    useEffect(() => {
-      // Reset states when src changes
-      if (props.src) {
-        setLoaded(false);
-        setError(false);
-      }
-    }, [props.src]);
+    const [status, setStatus] = useState<"loading" | "loaded" | "error">(
+      "loading"
+    );
 
     const aspectRatioClass = {
       "1:1": "aspect-square",
@@ -37,20 +30,17 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(
           className
         )}
       >
-        {!error ? (
+        {status !== "error" ? (
           <img
             ref={ref}
             className={cn(
-              "h-full w-full object-cover transition-opacity",
-              !loaded && "opacity-0"
+              "h-full w-full object-cover transition-opacity duration-200",
+              status === "loading" && "opacity-0"
             )}
             loading="lazy"
             decoding="async"
-            onLoad={() => setLoaded(true)}
-            onError={() => {
-              setError(true);
-              setLoaded(true);
-            }}
+            onLoad={() => setStatus("loaded")}
+            onError={() => setStatus("error")}
             alt={alt}
             {...props}
           />

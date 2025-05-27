@@ -3,6 +3,7 @@ import { getBaseURl } from "../../utils/api.utils";
 import { buildGeneralApiInstanceConfig } from "../instances";
 import { AxiosRequestConfig } from "axios";
 import { GetConfigResponse } from "../../types/config/getConfig.type";
+
 const configHttpInstance = createManagedAxiosInstance(
   buildGeneralApiInstanceConfig(getBaseURl())
 );

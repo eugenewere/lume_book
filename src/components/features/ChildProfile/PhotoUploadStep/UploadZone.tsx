@@ -55,9 +55,6 @@ export const UploadZone = forwardRef<HTMLInputElement, UploadZoneProps>(
                     src={previewUrl}
                     alt="Uploaded preview"
                     className="h-full w-full object-cover"
-                    onLoad={() =>
-                      console.log("Preview image loaded successfully")
-                    }
                     onError={(e) => console.error("Error loading preview:", e)}
                   />
                 </div>

@@ -30,7 +30,6 @@ export const ManualSignUpForm = ({
 
   const onSubmit = useCallback(
     async (data: LoginFormValues) => {
-      console.log(data);
       const loginResponse = await authApiService.login({
         email: data.email as string,
         phone: data.phone as string,

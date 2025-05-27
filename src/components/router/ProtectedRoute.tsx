@@ -15,7 +15,6 @@ export const ProtectedRoute = ({
   const isAuthenticated = useSelector(authSelectors.selectIsAuthenticated);
   const location = useLocation();
 
-  console.log("ProtectedRoute - isAuthenticated:", isAuthenticated);
   if (!isAuthenticated) {
     return (
       <Navigate to={redirectTo} state={{ from: location.pathname }} replace />

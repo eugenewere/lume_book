@@ -1,11 +1,11 @@
 import { BookCatalogue } from "../../models/bookCatalogue.model";
 import { BookTopicT } from "../../models/bookTopic.model";
-import { PricingTier } from "../../models/pricingTier.model";
+import { CountryPricing } from "../../models/countryPricing.model";
 
 export type GetConfigResponse = {
   config: {
     bookCatalogue: BookCatalogue[];
     bookTopics: BookTopicT[];
-    pricingTiers: PricingTier[];
+    countryPricing: CountryPricing;
   };
 };

@@ -18,6 +18,6 @@ export const initialAppConfigThunkBuilder = (
     if (!action.payload.isSucceeded || !action.payload.data) return;
     state.bookCatalogue = action.payload.data.config.bookCatalogue;
     state.bookTopics = action.payload.data.config.bookTopics;
-    state.pricingTiers = action.payload.data.config.pricingTiers;
+    state.countryPricing = action.payload.data.config.countryPricing;
   });
 };
