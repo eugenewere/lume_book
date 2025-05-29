@@ -92,12 +92,13 @@ export const Header = () => {
 
           {/* Mobile menu button */}
           <div className="flex md:hidden">
-            <button
-              type="button"
-              className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleMenu}
               aria-controls="mobile-menu"
               aria-expanded={isMenuOpen}
-              onClick={toggleMenu}
+              className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
             >
               <span className="sr-only">
                 {isMenuOpen ? "Close menu" : "Open menu"}
@@ -107,7 +108,7 @@ export const Header = () => {
               ) : (
                 <Menu className="h-6 w-6" aria-hidden="true" />
               )}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

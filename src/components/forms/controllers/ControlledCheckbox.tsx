@@ -5,7 +5,7 @@ import {
   ControllerProps,
   useFormContext,
 } from "react-hook-form";
-import { Checkbox, CheckboxProps } from "../Checkbox";
+import { Checkbox, CheckboxProps } from "../../ui";
 
 interface ControlledCheckboxProps<
   TFieldValues extends FieldValues = FieldValues,
@@ -42,7 +42,9 @@ export function ControlledCheckbox<
           {...checkboxProps}
           checked={field.value}
           error={error?.message}
-          onChange={(e) => field.onChange(e.target.checked)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            field.onChange(e.target.checked)
+          }
           onBlur={field.onBlur}
           ref={field.ref}
         />

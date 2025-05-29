@@ -1,6 +1,6 @@
 import React from "react";
 import { RefreshCw } from "lucide-react";
-import { Button } from "../../../../components/ui/Button";
+import { Button } from "../../../../components/ui";
 
 interface ActionButtonsProps {
   isGenerating: boolean;
@@ -21,6 +21,7 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({
     <div className="flex gap-4 justify-center mt-6">
       <Button
         variant="outline"
+        colorScheme="secondary"
         onClick={onBack}
         disabled={isGenerating}
         className="min-w-32"
@@ -30,17 +31,19 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({
       {hasGeneratedImages ? (
         <>
           <Button
-            variant="secondary"
+            variant="outline"
+            colorScheme="primary"
             onClick={onRegenerate}
             disabled={isGenerating}
             className="min-w-32"
             isLoading={isGenerating}
+            leftIcon={!isGenerating ? <RefreshCw size={16} /> : undefined}
           >
-            <RefreshCw size={16} className="mr-1" />
             {isGenerating ? "Generating..." : "Regenerate"}
           </Button>
           <Button
-            variant="primary"
+            variant="solid"
+            colorScheme="warning"
             onClick={onApprove}
             disabled={isGenerating}
             className="min-w-32 bg-gradient-to-r from-amber-500 to-amber-600"
@@ -50,7 +53,8 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({
         </>
       ) : (
         <Button
-          variant="primary"
+          variant="solid"
+          colorScheme="warning"
           onClick={onRegenerate}
           disabled={isGenerating}
           className="min-w-32 bg-gradient-to-r from-amber-500 to-amber-600"

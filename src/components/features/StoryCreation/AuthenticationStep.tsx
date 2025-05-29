@@ -1,6 +1,6 @@
 import React, { useCallback } from "react";
 import { useSelector } from "react-redux";
-import { Button } from "../../ui/Button";
+import { Button, Card, CardBody } from "../../ui";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
 import { BookCreationStep } from "./StoryCreationFlow";
@@ -57,99 +57,110 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
           </div>
         </div>
 
-        <div className="rounded-lg border border-gray-200 p-4 dark:border-gray-700">
-          <p className="mb-4 text-gray-600 dark:text-gray-300">
-            To create a personalized book, we need to:
-          </p>
+        <Card variant="outline">
+          <CardBody>
+            <p className="mb-4 text-gray-600 dark:text-gray-300">
+              To create a personalized book, we need to:
+            </p>
 
-          <ul className="mb-4 space-y-2 text-gray-600 dark:text-gray-300">
-            <li className="flex items-start">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="mr-2 h-5 w-5 flex-shrink-0 text-green-500"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              Securely store your child's information
-            </li>
-            <li className="flex items-start">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="mr-2 h-5 w-5 flex-shrink-0 text-green-500"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              Process your child's photo for personalized illustrations
-            </li>
-            <li className="flex items-start">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="mr-2 h-5 w-5 flex-shrink-0 text-green-500"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              Save your books and order history for future reference
-            </li>
-          </ul>
+            <ul className="mb-4 space-y-2 text-gray-600 dark:text-gray-300">
+              <li className="flex items-start">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="mr-2 h-5 w-5 flex-shrink-0 text-green-500"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                Securely store your child's information
+              </li>
+              <li className="flex items-start">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="mr-2 h-5 w-5 flex-shrink-0 text-green-500"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                Process your child's photo for personalized illustrations
+              </li>
+              <li className="flex items-start">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="mr-2 h-5 w-5 flex-shrink-0 text-green-500"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                Save your books and order history for future reference
+              </li>
+            </ul>
 
-          <p className="text-gray-600 dark:text-gray-300">
-            Your profile information has been temporarily saved and will be
-            restored after you log in.
-          </p>
-        </div>
+            <p className="text-gray-600 dark:text-gray-300">
+              Your profile information has been temporarily saved and will be
+              restored after you log in.
+            </p>
+          </CardBody>
+        </Card>
 
-        <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-900/30 dark:bg-blue-900/10">
-          <p className="mb-2 text-sm font-medium text-blue-800 dark:text-blue-300">
-            Why do I need to sign in?
-          </p>
-          <p className="text-sm text-blue-700 dark:text-blue-400">
-            We require authentication to ensure the security and privacy of your
-            child's information. This also allows you to access your
-            personalized books on any device.
-          </p>
-        </div>
+        <Card
+          variant="filled"
+          className="bg-blue-50 dark:bg-blue-900/10 border-blue-200 dark:border-blue-900/30"
+        >
+          <CardBody>
+            <p className="mb-2 text-sm font-medium text-blue-800 dark:text-blue-300">
+              Why do I need to sign in?
+            </p>
+            <p className="text-sm text-blue-700 dark:text-blue-400">
+              We require authentication to ensure the security and privacy of
+              your child's information. This also allows you to access your
+              personalized books on any device.
+            </p>
+          </CardBody>
+        </Card>
       </div>
 
       <div className="border-t border-gray-200 p-4 dark:border-gray-700">
         <div className="flex flex-col items-center space-y-4">
           <Button
             onClick={handleLoginClick}
-            className="w-full max-w-xs h-12 text-base font-medium"
+            variant="solid"
+            colorScheme="primary"
             size="lg"
+            className="w-full max-w-xs"
           >
             Sign In to Continue
           </Button>
 
-          <button
+          <Button
             onClick={handleBackClick}
-            className="text-sm text-blue-600 hover:text-blue-800 focus:outline-none dark:text-blue-400 dark:hover:text-blue-300"
+            variant="link"
+            colorScheme="primary"
+            size="sm"
           >
             ← Go back and edit profile
-          </button>
+          </Button>
         </div>
       </div>
     </div>

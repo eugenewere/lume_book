@@ -65,7 +65,7 @@ export const PricingTiers: FC = () => {
         </script>
       </Helmet>
 
-      <section className="py-16 bg-zinc-950 relative">
+      <section className="py-16 bg-gradient-to-b from-zinc-950 to-slate-900 relative">
         {/* Stars background effect */}
         <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(white,_rgba(255,255,255,0)_2px)] bg-[length:20px_20px]"></div>
 
@@ -73,7 +73,7 @@ export const PricingTiers: FC = () => {
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold">
               <span className="text-white">Choose Your </span>
-              <span className="text-primary-600">Perfect</span>
+              <span className="text-primary-200">Perfect</span>
               <span className="text-white"> Book Format</span>
             </h2>
             <p className="mt-4 text-gray-400 max-w-2xl mx-auto">

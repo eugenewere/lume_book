@@ -1,7 +1,7 @@
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "react-router-dom";
-import { Button } from "../../ui/Button";
+import { Button } from "../../ui";
 import { loginSchema, type LoginFormValues } from "../../../types/schemas";
 import { ControlledInput, ControlledCheckbox } from "../controllers";
 import { useCallback } from "react";
@@ -111,10 +111,12 @@ export const ManualSignUpForm = ({
 
         <Button
           type="submit"
-          variant="primary"
+          variant="solid"
+          colorScheme="primary"
+          size="lg"
           fullWidth
           isLoading={isLoading}
-          className="mb-3 py-2 sm:mb-4"
+          className="mb-3 sm:mb-4"
         >
           Continue
         </Button>

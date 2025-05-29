@@ -2,7 +2,15 @@ import { Link } from "react-router-dom";
 import { APP_NAME, ROUTES } from "../../../constants/app";
 import Logo from "../../../assets/images/logos/Whimsy_logo_squre_transparent.png";
 import { VersionInfo } from "./VersionInfo";
-import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
+import {
+  Facebook,
+  Instagram,
+  Twitter,
+  Youtube,
+  ArrowRight,
+} from "lucide-react";
+import { Button, Input } from "../../ui";
+import { useState } from "react";
 
 const footerLinks = {
   legal: [
@@ -25,6 +33,13 @@ const footerLinks = {
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [email, setEmail] = useState("");
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    // TODO: Implement newsletter subscription
+    console.log("Subscribe:", email);
+  };
 
   return (
     <footer className="relative bg-black text-white">
@@ -59,18 +74,32 @@ export const Footer = () => {
                 Subscribe to our mailing list for new book releases, special
                 offers, and more!
               </p>
-              <div className="mt-4">
-                <div className="flex items-center overflow-hidden rounded-md border border-gray-600">
-                  <input
+              <form onSubmit={handleSubscribe} className="mt-4">
+                <div className="flex items-center">
+                  <Input
                     type="email"
                     placeholder="Enter your email address"
-                    className="w-full bg-transparent px-4 py-3 text-white focus:outline-none"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    variant="outline"
+                    className="flex-1 rounded-r-none border-gray-600 bg-transparent text-white placeholder:text-gray-400 focus:border-primary-500 focus:ring-primary-500"
+                    rightAddon={
+                      <Button
+                        type="submit"
+                        variant="solid"
+                        colorScheme="primary"
+                        size="md"
+                        rightIcon={<ArrowRight size={16} />}
+                        className="rounded-l-none"
+                        aria-label="Subscribe to newsletter"
+                      >
+                        Subscribe
+                      </Button>
+                    }
                   />
-                  <button className="bg-primary-600 px-6 py-3 text-white transition-colors hover:bg-primary-700 focus:bg-primary-700">
-                    →
-                  </button>
                 </div>
-              </div>
+              </form>
             </div>
           </div>
 

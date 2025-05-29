@@ -8,10 +8,11 @@ import { StorySelectionStep } from "./StorySelectionStep";
 import { CustomizeStoryStep } from "./CustomizeStoryStep/CustomizeStoryStep";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
 import { StoryPreviewStep } from "./StoryPreviewStep/StoryPreviewStep";
-import { ModalBase } from "../../ui/modals/ModalBase";
+import { Modal } from "../../ui";
 import { ROUTES } from "../../../constants/app";
 import { AuthenticationStep } from "./AuthenticationStep";
-import { useScrollLock } from "../../../hooks/useScrollLock";
+import { X } from "lucide-react";
+import { Button } from "../../ui";
 
 export enum BookCreationStep {
   CHILD_PROFILE = "CHILD_PROFILE",
@@ -23,10 +24,28 @@ export enum BookCreationStep {
   CUSTOMIZE_STORY = "CUSTOMIZE_STORY",
 }
 
+const getStepTitle = (step: BookCreationStep): string => {
+  switch (step) {
+    case BookCreationStep.CHILD_PROFILE:
+      return "Create Child Profile";
+    case BookCreationStep.AUTH:
+      return "Authentication";
+    case BookCreationStep.PHOTO_UPLOAD:
+      return "Upload Photo";
+    case BookCreationStep.STORY_SELECTION:
+      return "Select Story";
+    case BookCreationStep.STORY_PREVIEW:
+      return "Preview Story";
+    case BookCreationStep.CUSTOMIZE_STORY:
+      return "Customize Story";
+    default:
+      return "Create Your Story";
+  }
+};
+
 export const StoryCreationFlow: React.FC = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  useScrollLock(true);
   const currentStep = useSelector(flowsSelectors.bookCreationFlowStep);
 
   const [isOpen, setIsOpen] = useState(true);
@@ -38,12 +57,12 @@ export const StoryCreationFlow: React.FC = () => {
         flowsActions.setBookCreationFlowStep(BookCreationStep.CHILD_PROFILE)
       );
     }
-  }, [currentStep]);
+  }, [currentStep, dispatch]);
 
-  const handleCloseTransition = () => {
+  const handleCloseTransition = useCallback(() => {
     setIsOpen(false);
     dispatch(flowsActions.closeBookCreation());
-  };
+  }, [dispatch]);
 
   const handleIsTransition = useCallback((isTransitioning: boolean) => {
     setIsTransitioning(isTransitioning);
@@ -53,49 +72,86 @@ export const StoryCreationFlow: React.FC = () => {
     (step: BookCreationStep) => {
       handleIsTransition(true);
       dispatch(flowsActions.setBookCreationFlowStep(step));
-      handleIsTransition(false);
+      // Small delay to allow for smooth transitions
+      setTimeout(() => {
+        handleIsTransition(false);
+      }, 100);
     },
-    [handleIsTransition]
+    [handleIsTransition, dispatch]
   );
 
   const handleLoginRedirect = useCallback(() => {
     handleCloseTransition();
     navigate(ROUTES.LOGIN);
-  }, []);
+  }, [handleCloseTransition, navigate]);
+
+  const renderStepContent = () => {
+    switch (currentStep) {
+      case BookCreationStep.CHILD_PROFILE:
+        return <ChildProfileForm handleStepNavigation={handleStepNavigation} />;
+      case BookCreationStep.AUTH:
+        return <AuthenticationStep onLoginRedirect={handleLoginRedirect} />;
+      case BookCreationStep.PHOTO_UPLOAD:
+        return (
+          <PhotoUploadStep
+            handleStepNavigation={handleStepNavigation}
+            showBackButton={true}
+            isInFlow={true}
+          />
+        );
+      case BookCreationStep.STORY_SELECTION:
+        return (
+          <StorySelectionStep handleStepNavigation={handleStepNavigation} />
+        );
+      case BookCreationStep.STORY_PREVIEW:
+        return <StoryPreviewStep handleStepNavigation={handleStepNavigation} />;
+      case BookCreationStep.CUSTOMIZE_STORY:
+        return <CustomizeStoryStep />;
+      default:
+        return null;
+    }
+  };
 
   return (
-    <ModalBase
+    <Modal
       isOpen={isOpen}
       onClose={handleCloseTransition}
-      isTransitioning={isTransitioning}
+      size="xl"
+      placement="center"
+      closeOnOverlayClick={false}
+      closeOnEsc={true}
+      showCloseButton={false}
+      className="max-w-4xl w-full mx-4 max-h-[90vh]"
     >
-      {currentStep === BookCreationStep.CHILD_PROFILE && (
-        <ChildProfileForm handleStepNavigation={handleStepNavigation} />
-      )}
+      {/* Modal content with proper layout */}
+      <div className="flex flex-col max-h-[90vh] bg-white dark:bg-gray-900 rounded-lg overflow-hidden">
+        {/* Header with close button */}
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex-shrink-0">
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 truncate">
+            {getStepTitle(currentStep || BookCreationStep.CHILD_PROFILE)}
+          </h2>
+          <Button
+            variant="ghost"
+            size="sm"
+            colorScheme="neutral"
+            isRound
+            onClick={handleCloseTransition}
+            aria-label="Close modal"
+            className="hover:bg-gray-100 dark:hover:bg-gray-800 flex-shrink-0 ml-4"
+          >
+            <X size={20} />
+          </Button>
+        </div>
 
-      {currentStep === BookCreationStep.AUTH && (
-        <AuthenticationStep onLoginRedirect={handleLoginRedirect} />
-      )}
-
-      {currentStep === BookCreationStep.PHOTO_UPLOAD && (
-        <PhotoUploadStep
-          handleStepNavigation={handleStepNavigation}
-          showBackButton={true}
-          isInFlow={true}
-        />
-      )}
-
-      {currentStep === BookCreationStep.STORY_SELECTION && (
-        <StorySelectionStep handleStepNavigation={handleStepNavigation} />
-      )}
-
-      {currentStep === BookCreationStep.STORY_PREVIEW && (
-        <StoryPreviewStep handleStepNavigation={handleStepNavigation} />
-      )}
-
-      {currentStep === BookCreationStep.CUSTOMIZE_STORY && (
-        <CustomizeStoryStep />
-      )}
-    </ModalBase>
+        {/* Scrollable content area */}
+        <div
+          className={`flex-1 overflow-y-auto overflow-x-hidden bg-white dark:bg-gray-900 transition-opacity duration-300 min-h-0 ${
+            isTransitioning ? "opacity-50" : "opacity-100"
+          }`}
+        >
+          <div className="p-6">{renderStepContent()}</div>
+        </div>
+      </div>
+    </Modal>
   );
 };

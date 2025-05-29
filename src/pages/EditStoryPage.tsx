@@ -23,6 +23,7 @@ import {
 import { formatPagesFromGeneratedPagesMap } from "../utils/story.utils";
 import { ApiResponse } from "../types/api-base";
 import { ArrowRight } from "../components/ui/icons";
+import { Button } from "../components/ui";
 
 export const EditStoryPage: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -108,14 +109,17 @@ export const EditStoryPage: React.FC = () => {
         <EditableStoryContent generatedPagesMap={generatedPagesMap} />
 
         <div className="flex justify-center mt-8 mb-6">
-          <button
+          <Button
             onClick={handlePreviewClick}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 text-lg uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+            variant="solid"
+            colorScheme="primary"
+            size="lg"
             disabled={!isGenerationComplete}
+            rightIcon={<ArrowRight className="h-5 w-5" />}
+            className="py-4 px-10 text-lg uppercase tracking-wider"
           >
-            <span>Let's finish your order</span>
-            <ArrowRight className="h-5 w-5" />
-          </button>
+            Let's finish your order
+          </Button>
         </div>
 
         {isBookPreviewModalOpen && <BookPreview />}

@@ -7,18 +7,25 @@ import { editorSelectors } from "../../../store/editor/editor.selectors";
 import { ROUTES } from "../../../constants/app";
 import { GeneratedPage } from "../../../models/order.model";
 import { useToast } from "../../../hooks/useToast";
-import { useScrollLock } from "../../../hooks/useScrollLock";
 import { formatLongText } from "../../../utils/common.utils";
 import { useAppDispatch } from "../../../store";
 import { editorActions } from "../../../store/editor/editor.actions";
+import {
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalBody,
+  Button,
+  Card,
+  CardBody,
+} from "../../ui";
 
 interface BookPreviewProps {
   onPrint?: () => void;
 }
 
 export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
-  useScrollLock(true);
-
   const { info, success } = useToast();
   const storyDetails = useSelector(editorSelectors.storyDetails);
   const profileInfo = useSelector(editorSelectors.profileInfo);
@@ -70,7 +77,7 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
   // Restored renderCoverPage function with the proper styling
   const renderCoverPage = useCallback(() => {
     return (
-      <div className="h-full w-full bg-white dark:bg-gray-800 rounded-lg shadow-inner overflow-hidden">
+      <Card variant="filled" className="h-full" padding="none">
         <div className="flex flex-col h-full">
           {/* Page header */}
           <div className="bg-blue-50 dark:bg-gray-700 p-2 flex items-center">
@@ -111,14 +118,14 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
             </div>
           </div>
         </div>
-      </div>
+      </Card>
     );
   }, [storyDetails, bookTitle, childName]);
 
   // Function to render content pages
   const renderContentPage = useCallback((page: GeneratedPage) => {
     return (
-      <div className="h-full w-full bg-white dark:bg-gray-800 rounded-lg shadow-inner overflow-hidden">
+      <Card variant="filled" className="h-full" padding="none">
         <div className="flex flex-col h-full">
           {/* Page header */}
           <div className="bg-blue-50 dark:bg-gray-700 p-2 flex items-center">
@@ -162,38 +169,46 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
             </div>
           </div>
         </div>
-      </div>
+      </Card>
     );
   }, []);
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 md:p-8 overflow-y-auto">
-      <div className="bg-blue-100 dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh] my-4">
+    <Modal isOpen={true} onClose={handleOnClose} size="full">
+      <ModalOverlay className="bg-black/70" />
+      <ModalContent className="bg-blue-100 dark:bg-gray-800 max-w-4xl max-h-[90vh] my-4">
         {/* Header controls */}
-        <div className="bg-white dark:bg-gray-900 p-3 flex items-center justify-between border-b border-blue-200 dark:border-gray-700">
-          <div className="flex items-center space-x-4">
-            {onPrint && (
-              <button
-                onClick={onPrint}
-                className="flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300"
-              >
-                <Printer size={16} />
-                <span>Print</span>
-              </button>
-            )}
-          </div>
+        <ModalHeader className="bg-white dark:bg-gray-900 p-3 border-b border-blue-200 dark:border-gray-700">
+          <div className="flex items-center justify-between w-full">
+            <div className="flex items-center space-x-4">
+              {onPrint && (
+                <Button
+                  onClick={onPrint}
+                  variant="ghost"
+                  colorScheme="primary"
+                  size="sm"
+                  leftIcon={<Printer size={16} />}
+                >
+                  Print
+                </Button>
+              )}
+            </div>
 
-          <button
-            onClick={handleOnClose}
-            className="p-1 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 dark:text-gray-400"
-            aria-label="Close preview"
-          >
-            <X size={20} />
-          </button>
-        </div>
+            <Button
+              onClick={handleOnClose}
+              variant="ghost"
+              colorScheme="secondary"
+              size="sm"
+              isRound
+              aria-label="Close preview"
+            >
+              <X size={20} />
+            </Button>
+          </div>
+        </ModalHeader>
 
         {/* Book content */}
-        <div className="flex-1 flex flex-col p-4 md:p-8 overflow-y-auto">
+        <ModalBody className="flex-1 flex flex-col p-4 md:p-8 overflow-y-auto">
           {/* Book page */}
           {storyDetails?.pages[currentPage] && (
             <div className="flex-1 bg-white dark:bg-gray-900 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
@@ -206,44 +221,53 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
           {/* Navigation controls */}
           <div className="flex items-center justify-between mt-4">
             <div className="flex items-center gap-2">
-              <button
+              <Button
                 onClick={handlePrevPage}
                 disabled={currentPage === 0}
-                className="p-2 rounded-full bg-white dark:bg-gray-900 shadow-md text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <ChevronLeft size={20} />
-              </button>
+                variant="solid"
+                colorScheme="secondary"
+                size="sm"
+                isRound
+                leftIcon={<ChevronLeft size={20} />}
+                aria-label="Previous page"
+              />
 
-              <button
+              <Button
                 onClick={handleNextPage}
                 disabled={currentPage === storyDetails?.totalPageCount! - 1}
-                className="p-2 rounded-full bg-white dark:bg-gray-900 shadow-md text-gray-600 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <ChevronRight size={20} />
-              </button>
+                variant="solid"
+                colorScheme="secondary"
+                size="sm"
+                isRound
+                leftIcon={<ChevronRight size={20} />}
+                aria-label="Next page"
+              />
             </div>
 
             {/* Action buttons */}
             <div className="flex items-center gap-3">
-              <button
+              <Button
                 onClick={handleOnClose}
-                className="px-4 py-2 text-sm font-medium rounded-md border border-gray-300 text-gray-700 bg-white hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 transition-colors"
+                variant="outline"
+                colorScheme="secondary"
                 disabled={isSubmitting}
               >
                 Return to Edit
-              </button>
+              </Button>
 
-              <button
+              <Button
                 onClick={handleCompleteOrder}
                 disabled={isSubmitting}
-                className="px-4 py-2 text-sm font-medium rounded-md border border-green-500 bg-green-500 text-white hover:bg-green-600 dark:bg-green-600 dark:hover:bg-green-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                variant="solid"
+                colorScheme="success"
+                isLoading={isSubmitting}
               >
                 {isSubmitting ? "Processing..." : "Complete Order"}
-              </button>
+              </Button>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
+        </ModalBody>
+      </ModalContent>
+    </Modal>
   );
 };

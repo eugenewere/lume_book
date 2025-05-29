@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { MetaTags } from "../components/seo/MetaTags";
-import { Button } from "../components/ui/Button";
+import { Button, Card, CardBody } from "../components/ui";
 import whimsyLogo from "../assets/images/logos/Whimsy_logo_squre_transparent_2.png";
 
 export const NotFoundPage = () => {
@@ -28,27 +28,31 @@ export const NotFoundPage = () => {
             />
           </div>
 
-          <div className="mb-8 rounded-lg bg-gray-800 p-6 text-left">
-            <p className="mb-4 text-lg text-white">
-              Our magical robots are having a little hiccup! Don't worry, it
-              happens to the best of us.
-            </p>
-            <p className="text-gray-300">
-              You can try going back home. If the problem continues, our
-              friendly support team would love to help!
-            </p>
-          </div>
+          <Card variant="filled" className="mb-8 bg-gray-800">
+            <CardBody className="p-6 text-left">
+              <p className="mb-4 text-lg text-white">
+                Our magical robots are having a little hiccup! Don't worry, it
+                happens to the best of us.
+              </p>
+              <p className="text-gray-300">
+                You can try going back home. If the problem continues, our
+                friendly support team would love to help!
+              </p>
+            </CardBody>
+          </Card>
 
-          <div className="mb-8 rounded-lg bg-gray-800 p-6 text-left">
-            <div className="mb-2">
-              <span className="mr-2 text-primary-400">WhatsApp:</span>
-              <span className="text-white">+1-415-523-8886</span>
-            </div>
-            <div>
-              <span className="mr-2 text-primary-400">Email:</span>
-              <span className="text-white">support@Whimsy-AI.com</span>
-            </div>
-          </div>
+          <Card variant="filled" className="mb-8 bg-gray-800">
+            <CardBody className="p-6 text-left">
+              <div className="mb-2">
+                <span className="mr-2 text-primary-400">WhatsApp:</span>
+                <span className="text-white">+1-415-523-8886</span>
+              </div>
+              <div>
+                <span className="mr-2 text-primary-400">Email:</span>
+                <span className="text-white">support@Whimsy-AI.com</span>
+              </div>
+            </CardBody>
+          </Card>
 
           <Link to="/">
             <Button size="lg" className="w-full sm:w-auto">

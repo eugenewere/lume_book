@@ -1,7 +1,7 @@
 import React, { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
-import { Button } from "../../ui/Button";
+import { ArrowLeft, Lock } from "lucide-react";
+import { Button, Card, CardBody } from "../../ui";
 import { ROUTES } from "../../../constants/app";
 import { useAppDispatch } from "../../../store";
 import { flowsActions } from "../../../store/flows/flows.actions";
@@ -23,55 +23,61 @@ export const AuthRequiredComponent: React.FC<AuthRequiredComponentProps> = ({
   const handleSignIn = useCallback(() => {
     dispatch(flowsActions.resetBookCreation());
     navigate(ROUTES.LOGIN);
-  }, []);
+  }, [navigate, dispatch]);
 
   return (
     <div className="p-6 h-full w-full overflow-auto bg-gradient-to-b from-slate-800 to-slate-900">
       <div className="flex items-center mb-6">
         {onBack && (
-          <button
+          <Button
             onClick={onBack}
-            className="mr-3 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+            variant="ghost"
+            size="sm"
+            colorScheme="neutral"
+            isRound
+            leftIcon={<ArrowLeft />}
+            className="bg-white/10 hover:bg-white/20 text-white"
             aria-label="Go back"
           >
-            <ArrowLeft size={20} className="text-white" />
-          </button>
+            Back
+          </Button>
         )}
-        <h2 className="text-2xl font-bold text-white">{title}</h2>
+        <h2 className="text-2xl font-bold text-white ml-3">{title}</h2>
       </div>
 
-      <div className="flex flex-col items-center justify-center bg-slate-700/20 rounded-xl p-8 text-center">
-        <div className="w-16 h-16 rounded-full bg-red-500/20 mb-4 flex items-center justify-center">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-8 w-8 text-red-500"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 15v2m0 0v2m0-2h2m-2 0H9m3-3V4"
-            />
-          </svg>
-        </div>
-        <h3 className="text-xl font-bold text-white mb-3">Please Sign In</h3>
-        <p className="text-slate-300 mb-6">{message}</p>
-        <div className="flex gap-4">
-          <Button variant="outline" onClick={onBack} className="min-w-24">
-            Go Back
-          </Button>
-          <Button
-            variant="primary"
-            onClick={handleSignIn}
-            className="min-w-24 bg-gradient-to-r from-amber-500 to-amber-600"
-          >
-            Sign In
-          </Button>
-        </div>
-      </div>
+      <Card
+        variant="filled"
+        className="bg-slate-700/20 border-slate-600/30"
+        padding="xl"
+      >
+        <CardBody className="flex flex-col items-center justify-center text-center">
+          <div className="w-16 h-16 rounded-full bg-red-500/20 mb-4 flex items-center justify-center">
+            <Lock className="h-8 w-8 text-red-500" />
+          </div>
+          <h3 className="text-xl font-bold text-white mb-3">Please Sign In</h3>
+          <p className="text-slate-300 mb-6 max-w-md">{message}</p>
+          <div className="flex gap-4">
+            <Button
+              variant="outline"
+              onClick={onBack}
+              size="md"
+              colorScheme="neutral"
+              className="min-w-[120px] border-white/20 text-white hover:bg-white/10"
+            >
+              Go Back
+            </Button>
+            <Button
+              variant="solid"
+              onClick={handleSignIn}
+              size="md"
+              colorScheme="warning"
+              className="min-w-[120px] bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700"
+            >
+              Sign In
+            </Button>
+          </div>
+        </CardBody>
+      </Card>
     </div>
   );
 };

@@ -1,6 +1,12 @@
 import React from "react";
-import { ModalBase } from "../../../ui/modals/ModalBase";
-import { Button } from "../../../ui/Button";
+import {
+  Modal,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
+  Button,
+  Card,
+} from "../../../ui";
 import { ChildProfile } from "../../../../types/child/child.types";
 
 interface DeleteProfileModalProps {
@@ -19,22 +25,22 @@ export const DeleteProfileModal: React.FC<DeleteProfileModalProps> = ({
   if (!profile) return null;
 
   return (
-    <ModalBase
+    <Modal
       isOpen={isOpen}
       onClose={onClose}
-      maxWidth="max-w-md"
-      height="auto"
+      size="sm"
+      closeOnOverlayClick={true}
+      closeOnEsc={true}
     >
-      <div className="p-6">
-        <h2 className="text-xl font-semibold text-white mb-4">
-          Delete Profile
-        </h2>
+      <ModalHeader onClose={onClose}>Delete Profile</ModalHeader>
 
-        <div className="mb-6">
-          <p className="text-gray-300 mb-2">
-            Are you sure you want to delete this profile?
-          </p>
-          <div className="flex items-center p-3 bg-gray-800 rounded-lg">
+      <ModalBody>
+        <p className="text-gray-600 dark:text-gray-300 mb-4">
+          Are you sure you want to delete this profile?
+        </p>
+
+        <Card variant="filled" className="mb-4">
+          <div className="flex items-center p-3">
             <div className="h-12 w-12 overflow-hidden rounded-full bg-indigo-100 dark:bg-indigo-800 border-2 border-indigo-200 dark:border-indigo-700 mr-3">
               {profile.originalChildImageUrl ? (
                 <img
@@ -51,30 +57,30 @@ export const DeleteProfileModal: React.FC<DeleteProfileModalProps> = ({
               )}
             </div>
             <div>
-              <p className="font-medium text-white">{profile.name}</p>
-              <p className="text-sm text-gray-400">{profile.age} years old</p>
+              <p className="font-medium text-gray-900 dark:text-white">
+                {profile.name}
+              </p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                {profile.age} years old
+              </p>
             </div>
           </div>
-          <p className="text-red-400 text-sm mt-3">
-            This action cannot be undone. All data associated with this profile
-            will be permanently removed.
-          </p>
-        </div>
+        </Card>
 
-        <div className="flex justify-end space-x-3">
-          <Button type="button" variant="ghost" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button
-            type="button"
-            variant="primary"
-            onClick={onConfirm}
-            className="bg-red-600 hover:bg-red-700 focus-visible:ring-red-500"
-          >
-            Delete Profile
-          </Button>
-        </div>
-      </div>
-    </ModalBase>
+        <p className="text-red-600 dark:text-red-400 text-sm">
+          This action cannot be undone. All data associated with this profile
+          will be permanently removed.
+        </p>
+      </ModalBody>
+
+      <ModalFooter>
+        <Button variant="ghost" onClick={onClose} colorScheme="neutral">
+          Cancel
+        </Button>
+        <Button variant="solid" onClick={onConfirm} colorScheme="danger">
+          Delete Profile
+        </Button>
+      </ModalFooter>
+    </Modal>
   );
 };

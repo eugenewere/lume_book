@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { TestimonialProps } from "./types";
 import { TestimonialCard } from "./TestimonialCard";
 import { cn } from "../../../utils/cn";
+import { Button } from "../../ui";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export const Testimonials = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -108,12 +110,12 @@ export const Testimonials = () => {
   };
 
   return (
-    <section className="py-16 bg-zinc-950 relative">
+    <section className="py-16 bg-gradient-to-b from-slate-900 to-zinc-950 relative">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold">
             <span className="text-white">Made with </span>
-            <span className="text-primary-600">Love</span>
+            <span className="text-primary-200">Love</span>
             <span className="text-white">, Loved by Many</span>
           </h2>
         </div>
@@ -161,30 +163,21 @@ export const Testimonials = () => {
 
         {/* Navigation dots */}
         <div className="mt-10 flex justify-center items-center">
-          <button
+          <Button
             onClick={goToPrev}
             disabled={isTransitioning}
+            variant="outline"
+            size="sm"
             className={cn(
-              "w-10 h-10 flex items-center justify-center rounded-full border border-gray-700 text-gray-400 mx-2 hover:bg-gray-800 transition-colors",
+              "w-10 h-10 flex items-center justify-center rounded-full border-gray-700 text-gray-400 mx-2",
               isTransitioning && "opacity-50 cursor-not-allowed"
             )}
             aria-label="Previous testimonial"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                fillRule="evenodd"
-                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
+            <ChevronLeft className="h-5 w-5" />
+          </Button>
 
           <div
             className="flex items-center space-x-2"
@@ -198,7 +191,7 @@ export const Testimonials = () => {
                 disabled={isTransitioning}
                 className={cn(
                   "w-2 h-2 rounded-full transition-all",
-                  activeIndex === i ? "bg-primary-600 w-4" : "bg-gray-700",
+                  activeIndex === i ? "bg-primary-200 w-4" : "bg-gray-700",
                   isTransitioning && "cursor-not-allowed"
                 )}
                 aria-label={`Go to testimonial ${i + 1}`}
@@ -206,30 +199,21 @@ export const Testimonials = () => {
             ))}
           </div>
 
-          <button
+          <Button
             onClick={goToNext}
             disabled={isTransitioning}
+            variant="outline"
+            size="sm"
             className={cn(
-              "w-10 h-10 flex items-center justify-center rounded-full border border-gray-700 text-gray-400 mx-2 hover:bg-gray-800 transition-colors",
+              "w-10 h-10 flex items-center justify-center rounded-full border-gray-700 text-gray-400 mx-2",
               isTransitioning && "opacity-50 cursor-not-allowed"
             )}
             aria-label="Next testimonial"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                fillRule="evenodd"
-                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
+            <ChevronRight className="h-5 w-5" />
+          </Button>
         </div>
       </div>
     </section>

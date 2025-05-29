@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { GoogleIcon, ArrowLeft } from "../components/ui/icons";
+import { Card, CardBody, Button } from "../components/ui";
 import { getBaseURl } from "../utils/api.utils";
 import { useSelector } from "react-redux";
 import { globalSelectors } from "../store/global/global.selectors";
@@ -49,10 +50,10 @@ export const LoginPage = () => {
       dispatch(authActions.login(user));
       window.location.href = ROUTES.HOME;
     },
-    []
+    [dispatch]
   );
 
-  const handleVerificationError = useCallback((error: unknown) => {
+  const handleVerificationError = useCallback((_error: unknown) => {
     setError("Invalid verification code. Please try again.");
   }, []);
 
@@ -68,7 +69,7 @@ export const LoginPage = () => {
       if (!response.isSucceeded || !response.data) {
         setError("Failed to resend verification code. Please try again.");
       }
-    } catch (error) {
+    } catch (_error) {
       setError("Failed to resend verification code. Please try again.");
     }
   }, [userEmail, userPhone]);
@@ -106,72 +107,82 @@ export const LoginPage = () => {
         </header>
 
         <main className="w-full max-w-md">
-          <div className="rounded-lg bg-white p-4 shadow-lg sm:p-6 md:p-8">
-            <h1 className="mb-4 text-center text-xl font-bold text-gray-900 sm:mb-6 sm:text-2xl">
-              Continue to Whimsy-AI
-            </h1>
+          <Card variant="elevated" shadow="lg" padding="none">
+            <CardBody padding="lg">
+              <h1 className="mb-4 text-center text-xl font-bold text-gray-900 sm:mb-6 sm:text-2xl">
+                Continue to Whimsy-AI
+              </h1>
 
-            {error && (
-              <div
-                className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-600"
-                role="alert"
-              >
-                {error}
-              </div>
-            )}
-
-            {!showOTPVerification ? (
-              <>
-                <div className="mb-6">
-                  <button
-                    type="button"
-                    className="flex w-full items-center justify-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 sm:px-4"
-                    onClick={handleSocialLogin}
-                    disabled={isLoading}
-                    aria-label="Sign in with Google"
-                  >
-                    <GoogleIcon className="mr-2 h-5 w-5" aria-hidden="true" />
-                    Google
-                  </button>
+              {error && (
+                <div
+                  className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-600"
+                  role="alert"
+                >
+                  {error}
                 </div>
+              )}
 
-                <div className="relative mb-5">
-                  <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-gray-300"></div>
-                  </div>
-                  <div className="relative flex justify-center text-sm">
-                    <span className="bg-white px-2 text-gray-500">or</span>
-                  </div>
-                </div>
-
-                <ManualSignUpForm
-                  isLoading={isLoading}
-                  onLoginSuccess={handleLoginSuccess}
-                />
-              </>
-            ) : (
-              <>
-                {userId && (
-                  <div className="mt-2">
-                    <button
-                      onClick={handleBackToLogin}
-                      className="mb-4 text-sm text-blue-600 hover:text-blue-800"
-                    >
-                      ← Back to login
-                    </button>
-
-                    <OTPVerificationForm
-                      userId={userId}
+              {!showOTPVerification ? (
+                <>
+                  <div className="mb-6">
+                    <Button
+                      variant="outline"
+                      colorScheme="neutral"
+                      fullWidth
+                      leftIcon={<GoogleIcon className="h-5 w-5" />}
+                      onClick={handleSocialLogin}
                       isLoading={isLoading}
-                      onVerificationSuccess={handleVerificationSuccess}
-                      onVerificationError={handleVerificationError}
-                      onResendOTP={handleResendOTP}
-                    />
+                      aria-label="Sign in with Google"
+                      className="justify-center gap-3"
+                    >
+                      Continue with Google
+                    </Button>
                   </div>
-                )}
-              </>
-            )}
-          </div>
+
+                  <div className="relative mb-6">
+                    <div className="absolute inset-0 flex items-center">
+                      <div className="w-full border-t border-gray-200"></div>
+                    </div>
+                    <div className="relative flex justify-center text-sm">
+                      <span className="bg-white px-6 py-1 text-gray-400 font-medium tracking-wide">
+                        or
+                      </span>
+                    </div>
+                  </div>
+
+                  <ManualSignUpForm
+                    isLoading={isLoading}
+                    onLoginSuccess={handleLoginSuccess}
+                  />
+                </>
+              ) : (
+                <>
+                  {userId && (
+                    <div className="mt-2">
+                      <Button
+                        variant="link"
+                        colorScheme="primary"
+                        size="sm"
+                        leftIcon={<ArrowLeft className="h-4 w-4" />}
+                        onClick={handleBackToLogin}
+                        className="mb-4 p-0"
+                      >
+                        Back to login
+                      </Button>
+
+                      <OTPVerificationForm
+                        userId={userId}
+                        isLoading={isLoading}
+                        onVerificationSuccess={handleVerificationSuccess}
+                        onVerificationError={handleVerificationError}
+                        onResendOTP={handleResendOTP}
+                      />
+                    </div>
+                  )}
+                </>
+              )}
+            </CardBody>
+          </Card>
         </main>
       </div>
     </>

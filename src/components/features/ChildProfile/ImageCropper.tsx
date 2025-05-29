@@ -1,6 +1,7 @@
 import React, { useState, useCallback } from "react";
 import Cropper from "react-easy-crop";
-import { Button } from "../../ui/Button";
+import { Button } from "../../ui";
+import { ChevronLeft } from "lucide-react";
 
 // Define Area type for crop area
 interface Area {
@@ -125,27 +126,16 @@ const ImageCropper: React.FC<ImageCropperProps> = ({
   return (
     <div className="flex flex-col w-full h-full bg-[#1e2635] text-white overflow-hidden">
       <div className="flex items-center justify-between py-4 px-6 border-b border-gray-700 w-full">
-        <button
+        <Button
           onClick={onCancel}
-          className="flex items-center text-gray-400 hover:text-white"
+          variant="ghost"
+          colorScheme="secondary"
+          size="sm"
+          leftIcon={<ChevronLeft size={20} />}
           aria-label="Cancel crop"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-5 w-5 mr-2"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
           Cancel
-        </button>
+        </Button>
         <h1 className="text-xl font-medium text-white">Crop Photo</h1>
         <div className="w-16"></div>
       </div>
@@ -183,11 +173,17 @@ const ImageCropper: React.FC<ImageCropperProps> = ({
           </div>
 
           <div className="flex gap-4">
-            <Button variant="secondary" fullWidth onClick={onCancel}>
+            <Button
+              variant="outline"
+              colorScheme="secondary"
+              fullWidth
+              onClick={onCancel}
+            >
               Cancel
             </Button>
             <Button
-              variant="primary"
+              variant="solid"
+              colorScheme="primary"
               fullWidth
               onClick={handleCropConfirm}
               isLoading={isLoading}

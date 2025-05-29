@@ -5,7 +5,7 @@ import {
   ControllerProps,
   useFormContext,
 } from "react-hook-form";
-import { Select, SelectProps } from "../Select";
+import { Select, SelectProps } from "../../ui";
 
 interface ControlledSelectProps<
   TFieldValues extends FieldValues = FieldValues,

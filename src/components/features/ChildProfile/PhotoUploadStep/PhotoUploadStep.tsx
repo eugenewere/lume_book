@@ -9,6 +9,7 @@ import { Header } from "./Header";
 import { UploadZone } from "./UploadZone";
 import { PhotoExamples } from "./PhotoExamples";
 import { flowsThunkActions } from "../../../../store/flows/flows-builders/flows.thunk-builder";
+import { Button } from "../../../ui";
 
 interface PhotoUploadState {
   isUploading: boolean;
@@ -160,12 +161,16 @@ export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
   }, [selectedStoryId, uploadState.photoUrl, handleStepNavigation]);
 
   const proceedButton = uploadState.photoUrl ? (
-    <button
+    <Button
       onClick={handleProceed}
-      className="w-full px-4 py-3 bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-semibold rounded-lg shadow-md hover:from-purple-600 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 transition-all duration-300"
+      variant="solid"
+      colorScheme="primary"
+      size="lg"
+      fullWidth
+      className="bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700"
     >
       Continue
-    </button>
+    </Button>
   ) : null;
 
   if (isCropping) {

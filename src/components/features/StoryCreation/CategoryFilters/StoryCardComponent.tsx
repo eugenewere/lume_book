@@ -1,5 +1,5 @@
 import React from "react";
-import { Button } from "../../../ui/Button";
+import { Button, Card, CardBody, Badge } from "../../../ui";
 import { StoryOption } from "../StorySelectionStep";
 import { BookTopicT } from "../../../../models/bookTopic.model";
 
@@ -37,11 +37,12 @@ export const StoryCardComponent: React.FC<StoryCardComponentProps> = ({
   };
 
   return (
-    <div
+    <Card
+      variant="filled"
+      isHoverable
       className={`
-        bg-slate-700/30 backdrop-blur-sm rounded-xl overflow-hidden 
-        transform transition-all duration-500 hover:scale-[1.02] 
-        border border-slate-600/40 hover:border-amber-300/50
+        bg-slate-700/30 backdrop-blur-sm border-slate-600/40 hover:border-amber-300/50
+        transform transition-all duration-500 hover:scale-[1.02]
         ${
           animateCards ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
         }
@@ -50,6 +51,7 @@ export const StoryCardComponent: React.FC<StoryCardComponentProps> = ({
         animationDelay: `${index * 100}ms`,
         transitionDelay: `${index * 50}ms`,
       }}
+      padding="none"
     >
       <div className="relative">
         {/* Story image with decorative elements */}
@@ -61,13 +63,15 @@ export const StoryCardComponent: React.FC<StoryCardComponentProps> = ({
             className="w-full h-full object-cover"
           />
           {/* Category badge */}
-          <div className="absolute top-2 right-2 bg-amber-300/90 text-slate-800 text-xs font-medium px-3 py-1 rounded-full z-20">
-            {getTopicTitle()}
+          <div className="absolute top-2 right-2 z-20">
+            <Badge variant="solid" colorScheme="warning" size="sm">
+              {getTopicTitle()}
+            </Badge>
           </div>
         </div>
 
         {/* Story content */}
-        <div className="p-5">
+        <CardBody>
           <h3 className="text-xl font-bold text-white mb-2 flex items-center">
             <span className="mr-2 opacity-80">✨</span>
             {story.title}
@@ -76,14 +80,16 @@ export const StoryCardComponent: React.FC<StoryCardComponentProps> = ({
           {/* Select story button */}
           <Button
             onClick={() => onStorySelected(story.id)}
-            variant="primary"
+            variant="solid"
+            colorScheme="warning"
             fullWidth
-            className="rounded-full py-3 bg-gradient-to-r from-amber-400/90 to-amber-500/90 hover:from-amber-300/90 hover:to-amber-400/90 text-slate-800 font-bold transition-all duration-300 transform hover:-translate-y-1 hover:shadow-md"
+            isRound
+            className="bg-gradient-to-r from-amber-400/90 to-amber-500/90 hover:from-amber-300/90 hover:to-amber-400/90 text-slate-800 font-bold transform hover:-translate-y-1 hover:shadow-md"
           >
             Choose This Adventure!
           </Button>
-        </div>
+        </CardBody>
       </div>
-    </div>
+    </Card>
   );
 };

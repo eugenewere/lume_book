@@ -1,4 +1,5 @@
 import React from "react";
+import { Card } from "../../ui";
 
 interface BookCoverProps {
   imageUrl: string;
@@ -12,7 +13,12 @@ export const BookCover: React.FC<BookCoverProps> = ({
   childName,
 }) => {
   return (
-    <div className="relative group rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+    <Card
+      variant="elevated"
+      isHoverable
+      padding="none"
+      className="relative group overflow-hidden"
+    >
       <div className="aspect-[3/4] w-full bg-slate-100 overflow-hidden">
         <img
           src={imageUrl || ""}
@@ -30,6 +36,6 @@ export const BookCover: React.FC<BookCoverProps> = ({
           A magical adventure with {childName}
         </p>
       </div>
-    </div>
+    </Card>
   );
 };

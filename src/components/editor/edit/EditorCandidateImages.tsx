@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { Check } from "lucide-react";
+import { Button } from "../../ui";
 
 interface EditorCandidateImagesProps {
   candidateImages: string[];
@@ -32,17 +33,18 @@ export const EditorCandidateImages = ({
         {candidateImages.map((image, index) => {
           const isSelected = image === selectedImage;
           return (
-            <button
+            <Button
               key={`${image}-${index}`}
               onClick={() => onSelectImage(image)}
+              variant="ghost"
+              size="xs"
               className={`
-                relative aspect-square rounded-sm overflow-hidden border 
+                relative aspect-square p-0 h-auto overflow-hidden
                 ${
                   isSelected
-                    ? "border-primary-500 ring-1 ring-primary-300 dark:ring-primary-700"
-                    : "border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600"
+                    ? "ring-2 ring-primary-500"
+                    : "hover:ring-1 hover:ring-primary-300"
                 }
-                transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-primary-300 dark:focus:ring-primary-700
               `}
               aria-label={`Select image option ${index + 1}${
                 isSelected ? " (currently selected)" : ""
@@ -60,7 +62,7 @@ export const EditorCandidateImages = ({
                   </div>
                 </div>
               )}
-            </button>
+            </Button>
           );
         })}
       </div>

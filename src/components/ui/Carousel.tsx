@@ -1,5 +1,7 @@
 import { useState, useEffect, ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { Button } from "./atoms/Button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export interface CarouselProps {
   children: ReactNode[];
@@ -51,44 +53,24 @@ export const Carousel = ({
       </div>
       {showArrows && (
         <div className="absolute inset-0 flex items-center justify-between p-4">
-          <button
+          <Button
             onClick={prev}
-            className="rounded-full bg-white/80 p-2 text-gray-800 shadow hover:bg-white"
+            variant="solid"
+            size="sm"
+            className="rounded-full bg-white/80 text-gray-800 shadow hover:bg-white p-2"
+            aria-label="Previous slide"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M15 19l-7-7 7-7"
-              />
-            </svg>
-          </button>
-          <button
+            <ChevronLeft className="h-6 w-6" />
+          </Button>
+          <Button
             onClick={next}
-            className="rounded-full bg-white/80 p-2 text-gray-800 shadow hover:bg-white"
+            variant="solid"
+            size="sm"
+            className="rounded-full bg-white/80 text-gray-800 shadow hover:bg-white p-2"
+            aria-label="Next slide"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </button>
+            <ChevronRight className="h-6 w-6" />
+          </Button>
         </div>
       )}
       <div className="absolute bottom-4 left-0 right-0">

@@ -1,6 +1,7 @@
 import { FC } from "react";
 import { Helmet } from "react-helmet-async";
 import { LockClosed, ShieldCheck, CreditCard, Truck } from "../../ui/icons";
+import { Card, CardBody } from "../../ui";
 
 export const TrustBadges: FC = () => {
   // Trust badges data
@@ -52,22 +53,26 @@ export const TrustBadges: FC = () => {
         </script>
       </Helmet>
 
-      <section className="py-8 bg-gradient-to-b from-black to-zinc-950">
+      <section className="py-8 bg-gradient-to-b from-black via-zinc-950 to-slate-900">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-6xl mx-auto">
             {badges.map((badge, index) => (
-              <div
+              <Card
                 key={index}
-                className="flex flex-col items-center text-center p-4 rounded-lg bg-black/30 backdrop-blur-sm border border-gray-800/30 hover:border-gray-700/50 transition-all duration-300"
+                variant="filled"
+                isHoverable
+                className="bg-black/40 backdrop-blur-sm border-gray-800/30 hover:border-primary-500/30 transition-colors"
               >
-                <badge.icon className="w-8 h-8 text-primary-500 mb-3" />
-                <h3 className="text-white font-bold text-sm sm:text-base mb-1">
-                  {badge.title}
-                </h3>
-                <p className="text-gray-400 text-xs sm:text-sm">
-                  {badge.description}
-                </p>
-              </div>
+                <CardBody className="flex flex-col items-center text-center p-4">
+                  <badge.icon className="w-8 h-8 text-primary-200 mb-3" />
+                  <h3 className="text-white font-bold text-sm sm:text-base mb-1">
+                    {badge.title}
+                  </h3>
+                  <p className="text-gray-400 text-xs sm:text-sm">
+                    {badge.description}
+                  </p>
+                </CardBody>
+              </Card>
             ))}
           </div>
         </div>

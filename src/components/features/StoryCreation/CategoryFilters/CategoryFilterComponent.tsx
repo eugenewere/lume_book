@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Button } from "../../../ui/Button";
+import { Button } from "../../../ui";
 import { StoryOption } from "../StorySelectionStep";
 import { BookTopicT } from "../../../../models/bookTopic.model";
 
@@ -68,10 +68,13 @@ export const CategoryFilterComponent: React.FC<
       <div className="flex flex-wrap gap-3">
         <Button
           onClick={() => handleCategorySelect("all")}
-          variant={selectedCategory === "all" ? "primary" : "secondary"}
-          className={`rounded-full text-sm py-2 px-5 transition-all duration-200 ${
+          variant={selectedCategory === "all" ? "solid" : "outline"}
+          colorScheme={selectedCategory === "all" ? "primary" : "secondary"}
+          size="sm"
+          isRound
+          className={
             selectedCategory === "all" ? "ring-2 ring-amber-300/70" : ""
-          }`}
+          }
         >
           All Categories
         </Button>
@@ -80,14 +83,17 @@ export const CategoryFilterComponent: React.FC<
           <Button
             key={topic._id}
             onClick={() => handleCategorySelect(topic.category)}
-            variant={
+            variant={selectedCategory === topic.category ? "solid" : "outline"}
+            colorScheme={
               selectedCategory === topic.category ? "primary" : "secondary"
             }
-            className={`rounded-full text-sm py-2 px-5 transition-all duration-200 ${
+            size="sm"
+            isRound
+            className={
               selectedCategory === topic.category
                 ? "ring-2 ring-amber-300/70"
                 : ""
-            }`}
+            }
           >
             {topic.title}
           </Button>

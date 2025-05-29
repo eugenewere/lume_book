@@ -44,7 +44,7 @@ const BookTopics: FC = () => {
   };
 
   return (
-    <section className="py-12 bg-zinc-950 text-white">
+    <section className="py-12 bg-gradient-to-b from-zinc-950 to-slate-900 text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {filteredTopics.map((topic) => (
           <div key={topic._id} className="mb-12">
@@ -54,7 +54,7 @@ const BookTopics: FC = () => {
               </h2>
               <Link
                 to={`/books?category=${topic.category}`}
-                className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400 font-medium flex items-center"
+                className="text-primary-200 hover:text-primary-300 dark:hover:text-primary-100 font-medium flex items-center transition-colors"
               >
                 Explore All
                 <ArrowRight className="w-5 h-5 ml-1" />

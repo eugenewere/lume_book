@@ -1,5 +1,6 @@
 import React from "react";
 import { Check } from "lucide-react";
+import { Button } from "../../../../components/ui";
 
 interface ImageSelectorProps {
   generatedImages: string[];
@@ -15,10 +16,11 @@ export const ImageSelector: React.FC<ImageSelectorProps> = ({
   return (
     <div className="flex justify-center gap-3 mt-4">
       {generatedImages.map((image, index) => (
-        <button
+        <Button
           key={index}
           onClick={() => onSelect(index)}
-          className={`relative rounded-md overflow-hidden h-16 w-12 border-2 transition-all ${
+          variant="ghost"
+          className={`relative rounded-md overflow-hidden h-16 w-12 border-2 transition-all p-0 ${
             selectedImageIndex === index
               ? "border-amber-400 scale-110"
               : "border-slate-600 opacity-70"
@@ -34,7 +36,7 @@ export const ImageSelector: React.FC<ImageSelectorProps> = ({
               <Check size={10} className="text-white" />
             </div>
           )}
-        </button>
+        </Button>
       ))}
     </div>
   );

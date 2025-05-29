@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { BookCreationStep } from "./StoryCreationFlow";
 import { ArrowLeft } from "lucide-react";
+import { Button } from "../../ui";
 import { CategoryFilterComponent } from "./CategoryFilters/CategoryFilterComponent";
 import { EmptyStateComponent } from "./CategoryFilters/EmptyStateComponent";
 import { StoryCardComponent } from "./CategoryFilters/StoryCardComponent";
@@ -96,13 +97,15 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
   return (
     <div className="p-6 h-full w-full overflow-auto bg-gradient-to-b from-slate-800 to-slate-900">
       <div className="flex items-center mb-6">
-        <button
+        <Button
           onClick={handleBack}
-          className="mr-3 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+          variant="ghost"
+          size="sm"
+          isRound
+          leftIcon={<ArrowLeft size={20} />}
+          className="mr-3 bg-white/10 hover:bg-white/20 text-white"
           aria-label="Go back"
-        >
-          <ArrowLeft size={20} className="text-white" />
-        </button>
+        />
 
         <h1 className="text-2xl font-bold text-white">Choose a Story</h1>
       </div>

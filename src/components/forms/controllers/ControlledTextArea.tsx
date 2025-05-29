@@ -5,7 +5,7 @@ import {
   ControllerProps,
   useFormContext,
 } from "react-hook-form";
-import { TextArea, TextAreaProps } from "../TextArea";
+import { TextArea, TextAreaProps } from "../../ui";
 
 interface ControlledTextAreaProps<
   TFieldValues extends FieldValues = FieldValues,
@@ -51,3 +51,5 @@ export function ControlledTextArea<
     />
   );
 }
+
+export default ControlledTextArea;

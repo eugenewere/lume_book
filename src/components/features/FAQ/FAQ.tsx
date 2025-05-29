@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FAQItem } from "./FAQItem";
 import { cn } from "../../../utils/cn";
+import { Button } from "../../ui";
 
 export interface FAQProps {
   title?: string;
@@ -35,7 +36,10 @@ export const FAQ = ({
 
   return (
     <div
-      className={cn("w-full bg-zinc-950 text-white py-12 md:py-16", className)}
+      className={cn(
+        "w-full bg-gradient-to-b from-slate-900 to-zinc-950 text-white py-12 md:py-16",
+        className
+      )}
     >
       <div className="container mx-auto px-4 md:px-6">
         {/* Header */}
@@ -48,18 +52,20 @@ export const FAQ = ({
         {categories && categories.length > 0 && (
           <div className="flex flex-wrap justify-center gap-4 mb-8">
             {categories.map((category) => (
-              <button
+              <Button
                 key={category.name}
                 onClick={() => onCategoryChange?.(category.name)}
-                className={cn(
-                  "px-4 py-2 rounded-md transition-colors",
+                variant={activeCategory === category.name ? "solid" : "ghost"}
+                colorScheme="primary"
+                size="sm"
+                className={
                   activeCategory === category.name
-                    ? "bg-primary-500 text-white"
-                    : "bg-transparent text-white hover:bg-gray-800"
-                )}
+                    ? "bg-primary-200 text-gray-900 hover:bg-primary-300"
+                    : ""
+                }
               >
                 {category.label}
-              </button>
+              </Button>
             ))}
           </div>
         )}

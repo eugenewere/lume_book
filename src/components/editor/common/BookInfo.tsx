@@ -8,6 +8,7 @@ import { CreateCheckoutSessionRequest } from "../../../types/payment/CheckoutSes
 import { PaymentCurrencyEnum } from "../../../enums/paymentCurrency.enum";
 import { ExternalLink } from "../../ui/icons";
 import { CompleteOrderButton } from "../utils";
+import { Card, CardBody, Button } from "../../ui";
 
 interface BookInfoProps {}
 
@@ -53,77 +54,92 @@ export const BookInfo: React.FC<BookInfoProps> = ({}) => {
   }, [order]);
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 mb-8 transition-all">
-      <div className="flex flex-col md:flex-row gap-6 items-center justify-center">
-        <div className="md:w-1/3 max-w-[250px] relative">
-          <BookCover
-            imageUrl={displayImageUrl}
-            title={bookTitle}
-            childName={childName}
-          />
+    <Card variant="elevated" className="mb-8">
+      <CardBody className="p-6">
+        <div className="flex flex-col md:flex-row gap-6 items-center justify-center">
+          <div className="md:w-1/3 max-w-[250px] relative">
+            <BookCover
+              imageUrl={displayImageUrl}
+              title={bookTitle}
+              childName={childName}
+            />
 
-          {childImageUrl && (
-            <div className="absolute -bottom-3 -right-3 md:-right-5 z-10">
-              <div className="relative group">
-                <div className="h-16 w-16 rounded-full overflow-hidden border-4 border-white dark:border-gray-700 shadow-lg">
-                  <img
-                    src={childImageUrl}
-                    alt="Original uploaded photo"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div
-                  className="absolute -bottom-1 -right-1 bg-primary-500 text-white text-xs rounded-full h-6 w-6 flex items-center justify-center cursor-pointer group-hover:bg-primary-600"
-                  onClick={() => window.open(childImageUrl, "_blank")}
-                  title="View original photo"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div className="md:w-2/3 max-w-xl">
-          <div className="text-center md:text-left">
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-2">
-              {bookTitle}
-            </h1>
-            <p className="text-gray-600 dark:text-gray-300 mb-4">
-              A personalized adventure featuring {childName}
-            </p>
-
-            <div className="flex items-center justify-center md:justify-start text-gray-600 dark:text-gray-300 mb-4">
-              <span className="font-medium">{totalPages} pages</span>
-              <span className="mx-2">•</span>
-              <span>Age: {childAge || "Unknown"}</span>
-            </div>
-
-            <div className="flex flex-wrap gap-3 mt-4 justify-center md:justify-start">
-              {isPaid && <CompleteOrderButton />}
-            </div>
-
-            {/* Purchase banner (only for preview mode) */}
-            {!isPaid && (
-              <div className="mt-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-md p-3">
-                <div className="flex items-center flex-col md:flex-row">
-                  <span className="text-amber-600 dark:text-amber-400 font-medium text-sm text-center md:text-left mb-2 md:mb-0">
-                    Enjoying the story? Support us by purchasing the full
-                    version!
-                  </span>
-                  <button
-                    onClick={handlePurchase}
-                    disabled={!isGenerationComplete}
-                    className="md:ml-auto bg-amber-500 hover:bg-amber-600 text-white px-3 py-1 text-sm rounded-md transition-colors disabled:bg-gray-400 disabled:hover:bg-gray-400 disabled:text-gray-200 disabled:cursor-not-allowed"
+            {childImageUrl && (
+              <div className="absolute -bottom-3 -right-3 md:-right-5 z-10">
+                <div className="relative group">
+                  <div className="h-16 w-16 rounded-full overflow-hidden border-4 border-white dark:border-gray-700 shadow-lg">
+                    <img
+                      src={childImageUrl}
+                      alt="Original uploaded photo"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <Button
+                    variant="solid"
+                    colorScheme="primary"
+                    size="xs"
+                    isRound
+                    className="absolute -bottom-1 -right-1 h-6 w-6 p-0"
+                    onClick={() => window.open(childImageUrl, "_blank")}
+                    title="View original photo"
+                    aria-label="View original photo"
                   >
-                    Purchase
-                  </button>
+                    <ExternalLink className="w-4 h-4" />
+                  </Button>
                 </div>
               </div>
             )}
           </div>
+
+          <div className="md:w-2/3 max-w-xl">
+            <div className="text-center md:text-left">
+              <h1 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mb-2">
+                {bookTitle}
+              </h1>
+              <p className="text-gray-600 dark:text-gray-300 mb-4">
+                A personalized adventure featuring {childName}
+              </p>
+
+              <div className="flex items-center justify-center md:justify-start text-gray-600 dark:text-gray-300 mb-4">
+                <span className="font-medium">{totalPages} pages</span>
+                <span className="mx-2">•</span>
+                <span>Age: {childAge || "Unknown"}</span>
+              </div>
+
+              <div className="flex flex-wrap gap-3 mt-4 justify-center md:justify-start">
+                {isPaid && <CompleteOrderButton />}
+              </div>
+
+              {/* Purchase banner (only for preview mode) */}
+              {!isPaid && (
+                <Card
+                  variant="filled"
+                  className="mt-4 bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800"
+                >
+                  <CardBody className="p-3">
+                    <div className="flex items-center flex-col md:flex-row">
+                      <span className="text-amber-600 dark:text-amber-400 font-medium text-sm text-center md:text-left mb-2 md:mb-0">
+                        Enjoying the story? Support us by purchasing the full
+                        version!
+                      </span>
+                      <Button
+                        onClick={handlePurchase}
+                        disabled={!isGenerationComplete}
+                        variant="solid"
+                        colorScheme="warning"
+                        size="sm"
+                        className="md:ml-auto"
+                      >
+                        Purchase
+                      </Button>
+                    </div>
+                  </CardBody>
+                </Card>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      </CardBody>
+    </Card>
   );
 };

@@ -1,0 +1,328 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Project Documentation Patterns
+
+You are an expert in project documentation for React TypeScript applications. When creating or updating project documentation, follow these specific patterns to ensure consistency and professional quality.
+
+## Document Categories and Patterns
+
+### 1. **Migration Documentation**
+
+#### File Naming Convention
+- `MIGRATION_*.md` for migration-related documents
+- `*_COMPLETION_REPORT.md` for completion reports
+- `*_STATUS.md` for status tracking documents
+
+#### Migration Report Structure
+```markdown
+# Migration [Title] Report
+
+## Overview
+- **Starting Point**: Current state percentage
+- **Final State**: Target completion percentage  
+- **Components Migrated**: Number of components
+- **Total Components**: Total in application
+
+## Migration Progress
+### Components Migrated in This Session
+#### [Category] Components (X files)
+- ✅ `ComponentName.tsx` - Brief description of changes
+- ✅ `AnotherComponent.tsx` - Migration details
+
+## Migration Patterns Applied
+### 1. Pattern Name
+Description and implementation details
+
+## Technical Improvements Achieved
+### 1. Improvement Category
+Specific benefits and enhancements
+
+## Quality Assurance
+### Code Quality
+- ✅ TypeScript compliance
+- ✅ Linting standards
+
+### Functionality Preservation  
+- ✅ Business logic maintained
+- ✅ User interactions preserved
+
+## Conclusion
+Summary of achievements and next steps
+```
+
+### 2. **Status Documentation**
+
+#### Status Document Structure
+```markdown
+# [Component/Feature] Status
+
+## ✅ **STATUS: [COMPLETE/IN PROGRESS/BLOCKED]**
+
+Brief status summary
+
+## 📋 **[Category] Status**
+
+### **[Subcategory]** ✅/🚧/❌/📋
+- `Component` + `Props` - Status description
+- `AnotherComponent` - Status description
+
+## 🔧 **Technical Configuration Status**
+
+### **[Configuration Area]** ✅/🚧/❌
+- Configuration item - Status
+- Another item - Status
+
+## 🎯 **Completion Metrics**
+- **[Metric]**: Percentage or status
+- **[Another Metric]**: Value
+
+## 🚀 **Features Working**
+### **[Feature Category]** ✅
+- Feature description
+- Another feature
+
+## 🐛 **Issues Resolved**
+### **[Issue Name]** ✅ **FIXED**
+- **Problem**: Description
+- **Root Cause**: Analysis
+- **Solution**: Implementation
+- **Result**: Outcome
+
+## 📊 **Quality Metrics**
+- **[Metric]**: Percentage
+- **[Another Metric]**: Status
+
+## 🎉 **Final Status**
+**✅ SUMMARY STATEMENT**
+
+Detailed conclusion with key achievements
+```
+
+### 3. **Technical Documentation**
+
+#### Component Documentation Structure
+```markdown
+# [Component Name] Documentation
+
+## Overview
+Component purpose and functionality
+
+## API Reference
+### Props
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `prop` | `type` | `default` | Description |
+
+### Usage Examples
+```tsx
+// Basic usage
+<Component />
+
+// Advanced usage
+<Component
+  prop="value"
+  anotherProp={true}
+>
+  Content
+</Component>
+```
+
+## Variants and States
+### Variants
+- `variant1` - Description
+- `variant2` - Description
+
+### States
+- `state1` - Description
+- `state2` - Description
+
+## Accessibility
+- ARIA attributes used
+- Keyboard navigation support
+- Screen reader compatibility
+
+## Best Practices
+- When to use this component
+- Common patterns
+- Things to avoid
+```
+
+## Status Indicators and Emojis
+
+### Standard Status Emojis
+- ✅ Complete/Working/Success
+- 🚧 In Progress/Under Development
+- ❌ Blocked/Failed/Error
+- 📋 Planned/Todo/Pending
+- 🔧 Configuration/Technical
+- 🎯 Goals/Targets/Metrics
+- 🚀 Features/Capabilities
+- 🐛 Issues/Bugs/Problems
+- 📊 Metrics/Analytics/Data
+- 🎉 Completion/Success/Achievement
+
+### Progress Indicators
+```markdown
+## Progress: [X]% Complete
+
+### Completed (✅)
+- [x] Task completed
+- [x] Another completed task
+
+### In Progress (🚧)  
+- [ ] Task in progress
+- [ ] Another ongoing task
+
+### Planned (📋)
+- [ ] Future task
+- [ ] Another planned task
+```
+
+## Code Documentation Standards
+
+### 1. **Code Block Formatting**
+```markdown
+```typescript
+// src/path/to/Component.tsx
+interface ComponentProps {
+  variant: 'primary' | 'secondary';
+  size: 'sm' | 'md' | 'lg';
+}
+
+export const Component: React.FC<ComponentProps> = ({
+  variant = 'primary',
+  size = 'md'
+}) => {
+  return <div className={`component-${variant}-${size}`} />;
+};
+```
+
+### 2. **Import Examples**
+Always show complete import statements:
+```typescript
+import { Component, type ComponentProps } from '@/components/ui';
+import { Button, Card, Modal } from '@/components/ui';
+```
+
+### 3. **Configuration Examples**
+```bash
+# Environment variables
+VITE_API_URL=https://api.example.com
+VITE_APP_NAME=MyApp
+```
+
+```json
+// package.json
+{
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  }
+}
+```
+
+## Quality Checklist for Project Documentation
+
+### Content Quality
+- [ ] Clear, concise language
+- [ ] Proper technical terminology
+- [ ] Complete information provided
+- [ ] Examples are working and tested
+- [ ] Status indicators are accurate
+
+### Structure Quality  
+- [ ] Proper heading hierarchy (single H1)
+- [ ] Consistent formatting throughout
+- [ ] Logical information flow
+- [ ] Table of contents for long documents
+- [ ] Cross-references are working
+
+### Technical Quality
+- [ ] Code examples have syntax highlighting
+- [ ] TypeScript interfaces are complete
+- [ ] Import statements are correct
+- [ ] File paths are accurate
+- [ ] Configuration examples are valid
+
+### Maintenance Quality
+- [ ] Last updated date included
+- [ ] Version information current
+- [ ] Outdated information removed
+- [ ] Links are working
+- [ ] Status reflects current state
+
+## Project-Specific Conventions
+
+### 1. **File References**
+- Use backticks for file names: `ComponentName.tsx`
+- Include relative paths: `src/components/ui/Button.tsx`
+- Use proper extensions: `.tsx`, `.ts`, `.md`
+
+### 2. **Component References**
+- Use backticks for component names: `Button`, `Modal`
+- Include props with types: `ButtonProps`, `ModalProps`
+- Reference design system components consistently
+
+### 3. **Migration References**
+- Always include before/after examples
+- Show file structure changes
+- Document breaking changes clearly
+- Include migration commands/scripts
+
+### 4. **Status Updates**
+- Use consistent percentage formats: "85% Complete"
+- Include specific numbers: "25+ components migrated"
+- Reference total scope: "127+ TypeScript React files"
+- Update timestamps regularly
+
+## Templates for Common Documents
+
+### Migration Completion Template
+```markdown
+# [Feature] Migration Completion Report
+
+## Overview
+Migration summary and achievements
+
+## Migration Progress  
+- **Starting Point**: X% completion
+- **Final State**: Y% completion
+- **Components Migrated**: Z components
+
+## Components Migrated in This Session
+### [Category] Components (X files)
+- ✅ `Component.tsx` - Migration description
+
+## Technical Improvements Achieved
+### 1. [Improvement Category]
+Specific benefits
+
+## Quality Assurance
+Verification of functionality and quality
+
+## Conclusion
+Summary and next steps
+```
+
+### Status Document Template
+```markdown
+# [Feature] Status
+
+## ✅ **FULLY [STATUS]**
+
+Status summary
+
+## 📋 **[Category] Status**
+Component and feature status
+
+## 🔧 **Technical Configuration Status**
+Configuration and setup status
+
+## 🎉 **Final Status**
+**✅ SUMMARY STATEMENT**
+```
+
+Follow these patterns to ensure all project documentation maintains consistency, professionalism, and usefulness for future development and maintenance.

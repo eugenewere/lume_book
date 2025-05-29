@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import { appConfigSelectors } from "../../../../store/appConfig/appConfig.selectors";
 import { useMemo } from "react";
-import { Button } from "../../../ui/Button";
+import { Button, Card, CardBody, Badge } from "../../../ui";
 import { BookCreationStep } from "../StoryCreationFlow";
 import { flowsSelectors } from "../../../../store/flows/flows.selectors";
 
@@ -47,7 +47,11 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
         <div className="flex flex-col md:flex-row gap-6 mb-8">
           {/* Book Cover */}
           <div className="flex justify-center md:justify-start md:w-1/3">
-            <div className="relative w-[180px] md:w-[220px] aspect-[3/4] rounded-lg overflow-hidden shadow-md transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-gray-700 border border-gray-600">
+            <Card
+              variant="elevated"
+              padding="none"
+              className="relative w-[180px] md:w-[220px] aspect-[3/4] overflow-hidden transform transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-gray-700 border-gray-600"
+            >
               {selectedStoryCatalogue.image ? (
                 <img
                   src={selectedStoryCatalogue.image.default}
@@ -61,73 +65,90 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
               )}
               {selectedStoryCatalogue.isBestseller && (
                 <div className="absolute top-3 right-3">
-                  <span className="px-2 py-1 bg-yellow-500 text-gray-900 text-xs font-bold rounded-full">
+                  <Badge variant="solid" colorScheme="warning" size="sm">
                     Bestseller
-                  </span>
+                  </Badge>
                 </div>
               )}
-            </div>
+            </Card>
           </div>
 
           {/* Book Details */}
           <div className="md:w-2/3 flex flex-col">
-            <div className="mb-4 bg-gray-800 p-4 rounded-lg shadow-md border border-gray-700">
-              <h3 className="text-lg font-semibold mb-2 text-gray-200">
-                Description
-              </h3>
-              <p className="text-gray-300 text-sm md:text-base">
-                {selectedStoryCatalogue.description}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-gray-800 p-4 rounded-lg shadow-md border border-gray-700">
-                <h3 className="text-md font-semibold mb-2 text-gray-200">
-                  Age Group
+            <Card variant="filled" className="mb-4 bg-gray-800 border-gray-700">
+              <CardBody>
+                <h3 className="text-lg font-semibold mb-2 text-gray-200">
+                  Description
                 </h3>
                 <p className="text-gray-300 text-sm md:text-base">
-                  {selectedStoryCatalogue.ageGroup?.length > 0
-                    ? `Ages ${Math.min(
-                        ...selectedStoryCatalogue.ageGroup
-                      )}-${Math.max(...selectedStoryCatalogue.ageGroup)}`
-                    : "For all ages"}
+                  {selectedStoryCatalogue.description}
                 </p>
-              </div>
+              </CardBody>
+            </Card>
 
-              <div className="bg-gray-800 p-4 rounded-lg shadow-md border border-gray-700">
-                <h3 className="text-md font-semibold mb-2 text-gray-200">
-                  Gender
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {selectedStoryCatalogue.gender?.map((gender, index) => (
-                    <span
-                      key={index}
-                      className="px-3 py-1 bg-blue-800 text-blue-100 text-xs rounded-full"
-                    >
-                      {gender}
-                    </span>
-                  ))}
-                </div>
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Card variant="filled" className="bg-gray-800 border-gray-700">
+                <CardBody>
+                  <h3 className="text-md font-semibold mb-2 text-gray-200">
+                    Age Group
+                  </h3>
+                  <p className="text-gray-300 text-sm md:text-base">
+                    {selectedStoryCatalogue.ageGroup?.length > 0
+                      ? `Ages ${Math.min(
+                          ...selectedStoryCatalogue.ageGroup
+                        )}-${Math.max(...selectedStoryCatalogue.ageGroup)}`
+                      : "For all ages"}
+                  </p>
+                </CardBody>
+              </Card>
+
+              <Card variant="filled" className="bg-gray-800 border-gray-700">
+                <CardBody>
+                  <h3 className="text-md font-semibold mb-2 text-gray-200">
+                    Gender
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedStoryCatalogue.gender?.map((gender, index) => (
+                      <Badge
+                        key={index}
+                        variant="subtle"
+                        colorScheme="info"
+                        size="sm"
+                      >
+                        {gender}
+                      </Badge>
+                    ))}
+                  </div>
+                </CardBody>
+              </Card>
             </div>
 
             {selectedStoryCatalogue.category &&
               selectedStoryCatalogue.category.length > 0 && (
-                <div className="mt-4 bg-gray-800 p-4 rounded-lg shadow-md border border-gray-700">
-                  <h3 className="text-md font-semibold mb-2 text-gray-200">
-                    Categories
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedStoryCatalogue.category.map((category, index) => (
-                      <span
-                        key={index}
-                        className="px-3 py-1 bg-blue-800 text-blue-100 text-xs rounded-full"
-                      >
-                        {category}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                <Card
+                  variant="filled"
+                  className="mt-4 bg-gray-800 border-gray-700"
+                >
+                  <CardBody>
+                    <h3 className="text-md font-semibold mb-2 text-gray-200">
+                      Categories
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedStoryCatalogue.category.map(
+                        (category, index) => (
+                          <Badge
+                            key={index}
+                            variant="subtle"
+                            colorScheme="info"
+                            size="sm"
+                          >
+                            {category}
+                          </Badge>
+                        )
+                      )}
+                    </div>
+                  </CardBody>
+                </Card>
               )}
           </div>
         </div>
@@ -171,16 +192,18 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
         <Button
           onClick={handleSelectAnotherStory}
           variant="outline"
+          colorScheme="secondary"
           size="lg"
-          className="w-full md:w-auto text-xs sm:text-sm md:text-base"
+          className="w-full md:w-auto"
         >
           Select Another Story
         </Button>
         <Button
           onClick={handleContinue}
-          variant="primary"
+          variant="solid"
+          colorScheme="primary"
           size="lg"
-          className="w-full md:w-auto text-xs sm:text-sm md:text-base"
+          className="w-full md:w-auto"
         >
           Continue to Customization
         </Button>

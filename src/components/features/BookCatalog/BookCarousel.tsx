@@ -2,6 +2,7 @@ import { FC, useState, useEffect, useRef } from "react";
 import { cn } from "../../../utils/cn";
 import { BookCard } from "./BookCard";
 import { ChevronLeft, ChevronRight } from "../../ui/icons";
+import { Button } from "../../ui";
 import { BookTopicT } from "../../../models/bookTopic.model";
 
 interface BookCarouselProps {
@@ -141,30 +142,28 @@ export const BookCarousel: FC<BookCarouselProps> = ({
 
       {/* Navigation arrows */}
       <div className="absolute inset-0 flex items-center justify-between pointer-events-none">
-        <button
+        <Button
           onClick={prev}
           disabled={activeIndex === 0}
-          className={cn(
-            "rounded-full bg-white/80 p-2 text-gray-800 shadow hover:bg-white pointer-events-auto ml-2",
-            activeIndex === 0
-              ? "opacity-50 cursor-not-allowed"
-              : "opacity-100 cursor-pointer"
-          )}
-        >
-          <ChevronLeft />
-        </button>
-        <button
+          variant="solid"
+          size="sm"
+          colorScheme="neutral"
+          isRound
+          leftIcon={<ChevronLeft />}
+          className="bg-white/80 hover:bg-white text-gray-800 shadow-md pointer-events-auto ml-2"
+          aria-label="Previous books"
+        />
+        <Button
           onClick={next}
           disabled={activeIndex >= maxIndex}
-          className={cn(
-            "rounded-full bg-white/80 p-2 text-gray-800 shadow hover:bg-white pointer-events-auto mr-2",
-            activeIndex >= maxIndex
-              ? "opacity-50 cursor-not-allowed"
-              : "opacity-100 cursor-pointer"
-          )}
-        >
-          <ChevronRight />
-        </button>
+          variant="solid"
+          size="sm"
+          colorScheme="neutral"
+          isRound
+          leftIcon={<ChevronRight />}
+          className="bg-white/80 hover:bg-white text-gray-800 shadow-md pointer-events-auto mr-2"
+          aria-label="Next books"
+        />
       </div>
     </div>
   );

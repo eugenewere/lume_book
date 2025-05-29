@@ -46,14 +46,14 @@ export const HeroSection: FC<HeroSectionProps> = ({ onCreateBook }) => {
         <div className="container mx-auto px-4 md:px-6 lg:px-12 text-white max-w-5xl pb-20 sm:pb-24 md:pb-28 lg:pb-32">
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-2 md:mb-4">
             Make Your Child the Hero <br className="hidden sm:block" />
-            <span className="text-primary-500">of Their Store</span>
+            <span className="text-primary-200">of Their Store</span>
           </h1>
           <p className="text-base sm:text-lg md:text-xl max-w-2xl mb-4 md:mb-8">
             Create and personalize their bedtime story in minutes
           </p>
           <Button
             size="lg"
-            className="flex items-center text-sm sm:text-base md:text-lg"
+            className="flex items-center text-sm sm:text-base md:text-lg bg-primary-500 hover:bg-primary-600"
             onClick={onCreateBook}
           >
             Create My Book
