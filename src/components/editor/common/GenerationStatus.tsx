@@ -13,8 +13,6 @@ export const GenerationStatus: React.FC<GenerationStatusProps> = ({
   isGenerationComplete,
   type,
 }) => {
-  console.log("isGenerating", isGenerating);
-  console.log("isGenerationComplete", isGenerationComplete);
   if (isGenerating && !isGenerationComplete) {
     return (
       <Card

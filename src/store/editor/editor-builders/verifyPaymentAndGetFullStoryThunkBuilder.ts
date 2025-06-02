@@ -21,6 +21,8 @@ export const verifyPaymentAndGetFullStoryThunkBuilder = (
     (state, action) => {
       if (!action.payload.data) return;
       state.order = action.payload.data;
+      state.isGenerating = false;
+      state.isGenerationComplete = false;
     }
   );
   builder.addCase(
