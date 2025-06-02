@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { Button } from "../../../ui/Button";
+import { Button } from "../../../ui";
 import { ChildProfile } from "../../../../types/child/child.types";
 import { userApiService } from "../../../../services/http/user.service";
 import { ProfileCard } from "./ProfileCard";
@@ -149,17 +149,22 @@ export const ProfileSelector: React.FC<ProfileSelectorProps> = ({
           <Button
             type="button"
             variant="ghost"
+            colorScheme="secondary"
             onClick={handleClearSelection}
-            className="text-sm"
+            size="sm"
+            className="text-xs sm:text-sm"
           >
             Clear Selection
           </Button>
         )}
         <Button
           type="button"
-          variant="primary"
+          variant="solid"
+          colorScheme="primary"
           disabled={!selectedProfileId}
           onClick={handleConfirmSelection}
+          size="sm"
+          className="text-xs sm:text-sm"
         >
           Use Selected Profile
         </Button>

@@ -1,4 +1,5 @@
 import React from "react";
+import { Card } from "../../../../components/ui";
 import { ChildProfile } from "../../../../types/child/child.types";
 import { GeneratingLoader } from "./GeneratingLoader";
 
@@ -43,9 +44,13 @@ export const BookCoverImage: React.FC<BookCoverImageProps> = ({
 
   return (
     <>
-      <div className="rounded-lg overflow-hidden border-4 border-amber-300/50 shadow-lg bg-white">
+      <Card
+        variant="elevated"
+        padding="none"
+        className="overflow-hidden border-4 border-amber-300/50 shadow-lg bg-white"
+      >
         {renderContent()}
-      </div>
+      </Card>
       <p className="text-center text-white mt-4 font-medium">
         {isGenerating && !generateError
           ? "Generating book covers..."

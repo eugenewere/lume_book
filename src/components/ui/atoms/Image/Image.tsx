@@ -1,5 +1,11 @@
-import { forwardRef, ImgHTMLAttributes, useState } from "react";
-import { cn } from "../../../utils/cn";
+import {
+  forwardRef,
+  ImgHTMLAttributes,
+  useState,
+  useEffect,
+  useRef,
+} from "react";
+import { cn } from "../../../../utils/cn";
 
 export interface ImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   fallback?: string;
@@ -11,9 +17,29 @@ export interface ImageProps extends ImgHTMLAttributes<HTMLImageElement> {
  */
 export const Image = forwardRef<HTMLImageElement, ImageProps>(
   ({ className, fallback, aspectRatio, alt = "", ...props }, ref) => {
-    const [status, setStatus] = useState<"loading" | "loaded" | "error">(
-      "loading"
-    );
+    const [error, setError] = useState(false);
+    const imgRef = useRef<HTMLImageElement>(null);
+
+    // Combine refs
+    const combinedRef = (node: HTMLImageElement) => {
+      imgRef.current = node;
+      if (typeof ref === "function") {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    };
+
+    useEffect(() => {
+      // Reset error state when src changes
+      if (props.src) {
+        setError(false);
+      }
+    }, [props.src]);
+
+    const handleError = () => {
+      setError(true);
+    };
 
     const aspectRatioClass = {
       "1:1": "aspect-square",
@@ -32,15 +58,11 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(
       >
         {status !== "error" ? (
           <img
-            ref={ref}
-            className={cn(
-              "h-full w-full object-cover transition-opacity duration-200",
-              status === "loading" && "opacity-0"
-            )}
+            ref={combinedRef}
+            className="h-full w-full object-cover"
             loading="lazy"
             decoding="async"
-            onLoad={() => setStatus("loaded")}
-            onError={() => setStatus("error")}
+            onError={handleError}
             alt={alt}
             {...props}
           />
@@ -63,3 +85,5 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(
     );
   }
 );
+
+Image.displayName = "Image";

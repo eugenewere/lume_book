@@ -10,7 +10,7 @@ import { useSelector } from "react-redux";
 import { formatPagesFromGeneratedPagesMap } from "../../../utils/story.utils";
 import { CheckIcon } from "../../ui/icons";
 import { editorActions } from "../../../store/editor/editor.actions";
-import { cn } from "../../../utils/cn";
+import { Button } from "../../ui";
 
 interface CompleteOrderButtonProps {
   className?: string;
@@ -43,24 +43,17 @@ export const CompleteOrderButton: React.FC<CompleteOrderButtonProps> = ({
     dispatch(editorActions.openBookPreviewModal());
   }, [generatedPagesMap, orderId]);
 
-  const defaultButtonClass =
-    "flex items-center gap-2 bg-purple-100 hover:bg-purple-200 dark:bg-purple-900/30 dark:hover:bg-purple-800/50 text-purple-700 dark:text-purple-300 disabled:bg-gray-100 disabled:hover:bg-gray-100 disabled:text-gray-400 disabled:dark:bg-gray-800/30 disabled:dark:hover:bg-gray-800/30 disabled:dark:text-gray-500";
-
   return (
-    <button
+    <Button
       onClick={handlePreviewClick}
       disabled={!isGenerationComplete}
-      className={cn(
-        defaultButtonClass,
-        "px-4 py-2 rounded-md transition-colors disabled:cursor-not-allowed",
-        className
-      )}
+      variant="solid"
+      colorScheme="secondary"
+      leftIcon={<CheckIcon className="w-5 h-5" />}
+      className={className}
       aria-label="Complete your order"
     >
-      <>
-        <CheckIcon className="w-5 h-5 mr-2" />
-        <span>Let's finish your order</span>
-      </>
-    </button>
+      Let's finish your order
+    </Button>
   );
 };

@@ -5,7 +5,7 @@ import {
   ControllerProps,
   useFormContext,
 } from "react-hook-form";
-import { Input, InputProps } from "../Input";
+import { Input, InputProps } from "../../ui";
 
 interface ControlledInputProps<
   TFieldValues extends FieldValues = FieldValues,

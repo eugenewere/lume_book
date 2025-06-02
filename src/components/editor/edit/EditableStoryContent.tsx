@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { PlusCircle, Trash2 } from "lucide-react";
-import { TextArea } from "../../forms/TextArea";
+import { Card, CardBody, TextArea, Button } from "../../ui";
 import { GeneratedPageMap } from "../../../store/editor/editor.types";
 import { useAppDispatch } from "../../../store";
 import { editorActions } from "../../../store/editor/editor.actions";
@@ -121,28 +121,40 @@ export const EditableStoryContent = ({
 
   return (
     <div className="space-y-8">
-      <div className="bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700 rounded-lg p-4 mb-6 flex items-center">
-        <div className="bg-amber-100 dark:bg-amber-800 p-2 rounded-full mr-3">
-          <PlusCircle className="h-5 w-5 text-amber-600 dark:text-amber-300" />
-        </div>
-        <p className="text-amber-800 dark:text-amber-200 text-sm">
-          You can now edit your story. Make your changes and click 'Let's finish
-          your order' when you're done.
-        </p>
-      </div>
+      <Card
+        variant="filled"
+        className="bg-amber-50 dark:bg-amber-900/30 border-amber-200 dark:border-amber-700 mb-6"
+      >
+        <CardBody className="p-4 flex items-center">
+          <div className="bg-amber-100 dark:bg-amber-800 p-2 rounded-full mr-3">
+            <PlusCircle className="h-5 w-5 text-amber-600 dark:text-amber-300" />
+          </div>
+          <p className="text-amber-800 dark:text-amber-200 text-sm">
+            You can now edit your story. Make your changes and click 'Let's
+            finish your order' when you're done.
+          </p>
+        </CardBody>
+      </Card>
 
       {validationError && (
-        <div className="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 rounded-lg p-4 mb-6">
-          <p className="text-red-800 dark:text-red-200 text-sm">
-            {validationError}
-          </p>
-        </div>
+        <Card
+          variant="filled"
+          className="bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-700 mb-6"
+        >
+          <CardBody className="p-4">
+            <p className="text-red-800 dark:text-red-200 text-sm">
+              {validationError}
+            </p>
+          </CardBody>
+        </Card>
       )}
 
       {editablePages.map((page) => (
-        <div
+        <Card
           key={page.pageNumber}
-          className="bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden"
+          variant="elevated"
+          padding="none"
+          className="overflow-hidden"
         >
           <div className="flex flex-col md:flex-row">
             {/* Page image */}
@@ -171,7 +183,7 @@ export const EditableStoryContent = ({
             </div>
 
             {/* Editable page text */}
-            <div className="p-6 w-full">
+            <CardBody className="p-6 w-full">
               <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-4 flex items-center">
                 <span className="bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm font-bold">
                   {page.pageNumber}
@@ -202,11 +214,8 @@ export const EditableStoryContent = ({
                             e.target.value
                           )
                         }
-                        className={`w-full p-3 border ${
-                          isOverLimit
-                            ? "border-red-500"
-                            : "border-gray-300 dark:border-gray-600"
-                        } rounded focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:text-white`}
+                        variant="outline"
+                        isInvalid={isOverLimit}
                         helperText={`${characterCount}/${MAX_CHARACTERS} characters. Spaces and line breaks are allowed.`}
                         error={
                           isOverLimit
@@ -215,36 +224,41 @@ export const EditableStoryContent = ({
                         }
                       />
                       {/* {page.text.length > 1 && (
-                        <button
-                          type="button"
+                        <Button
                           onClick={() =>
                             handleRemoveParagraph(
                               page.pageNumber,
                               paragraphIndex
                             )
                           }
-                          className="absolute top-2 right-2 text-gray-400 hover:text-red-500 p-1 rounded-full bg-white dark:bg-gray-800 shadow-sm"
+                          variant="ghost"
+                          colorScheme="danger"
+                          size="xs"
+                          isRound
+                          className="absolute top-2 right-2"
                           aria-label="Remove paragraph"
                         >
                           <Trash2 className="h-4 w-4" />
-                        </button>
+                        </Button>
                       )} */}
                     </div>
                   );
                 })}
 
-                {/* <button
-                  type="button"
+                {/* <Button
                   onClick={() => handleAddParagraph(page.pageNumber)}
-                  className="mt-2 text-sm text-primary-600 dark:text-primary-400 hover:underline flex items-center"
+                  variant="ghost"
+                  colorScheme="primary"
+                  size="sm"
+                  leftIcon={<PlusCircle className="h-4 w-4" />}
+                  className="mt-2"
                 >
-                  <PlusCircle className="h-4 w-4 mr-1" />
                   Add Paragraph
-                </button> */}
+                </Button> */}
               </div>
-            </div>
+            </CardBody>
           </div>
-        </div>
+        </Card>
       ))}
     </div>
   );

@@ -3,5 +3,6 @@ export interface TestimonialProps {
   role: string;
   content: string;
   time: string;
+  rating: number;
   avatar?: string; // Optional avatar image URL
 }

@@ -14,7 +14,7 @@ import {
   ControlledCheckbox,
 } from "../components/forms/controllers";
 import { ControlledTextArea } from "../components/forms/controllers/ControlledTextArea";
-import { Button } from "../components/ui/Button";
+import { Button, Card, CardBody } from "../components/ui";
 import { Link } from "react-router-dom";
 import { ReactNode } from "react";
 import { emailApiService } from "../services/http/email.service";
@@ -119,99 +119,99 @@ export const ContactUsPage = () => {
           </header>
 
           {isSuccess ? (
-            <section className="rounded-lg bg-green-50 p-6 dark:bg-green-900/30">
-              <h2 className="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
-                {t("successMessage.title")}
-              </h2>
-              <p className="text-gray-700 dark:text-gray-300">
-                {t("successMessage.content")}
-              </p>
-              <div className="mt-6 text-center">
-                <Button
-                  variant="primary"
-                  onClick={() => setIsSuccess(false)}
-                  className="bg-gradient-to-r from-purple-500 to-indigo-600"
-                >
-                  Send Another Message
-                </Button>
-              </div>
-            </section>
+            <Card variant="filled" className="bg-green-50 dark:bg-green-900/30">
+              <CardBody className="p-6">
+                <h2 className="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
+                  {t("successMessage.title")}
+                </h2>
+                <p className="text-gray-700 dark:text-gray-300">
+                  {t("successMessage.content")}
+                </p>
+                <div className="mt-6 text-center">
+                  <Button
+                    variant="solid"
+                    colorScheme="primary"
+                    onClick={() => setIsSuccess(false)}
+                    className="bg-gradient-to-r from-purple-500 to-indigo-600"
+                  >
+                    Send Another Message
+                  </Button>
+                </div>
+              </CardBody>
+            </Card>
           ) : (
-            <section className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6">
-              <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
-                {t("form.title")}
-              </h2>
+            <Card variant="filled">
+              <CardBody className="p-6">
+                <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
+                  {t("form.title")}
+                </h2>
 
-              <FormProvider {...formMethods}>
-                <form onSubmit={formMethods.handleSubmit(onSubmit)}>
-                  <div className="space-y-6">
-                    <ControlledInput
-                      name="fullName"
-                      label={t("form.fields.fullName.label")}
-                      placeholder={t("form.fields.fullName.placeholder")}
-                      required
-                    />
+                <FormProvider {...formMethods}>
+                  <form onSubmit={formMethods.handleSubmit(onSubmit)}>
+                    <div className="space-y-6">
+                      <ControlledInput
+                        name="fullName"
+                        label={t("form.fields.fullName.label")}
+                        placeholder={t("form.fields.fullName.placeholder")}
+                        required
+                      />
 
-                    <ControlledInput
-                      name="email"
-                      label={t("form.fields.email.label")}
-                      placeholder={t("form.fields.email.placeholder")}
-                      type="email"
-                      required
-                    />
+                      <ControlledInput
+                        name="email"
+                        label={t("form.fields.email.label")}
+                        placeholder={t("form.fields.email.placeholder")}
+                        type="email"
+                        required
+                      />
 
-                    <ControlledInput
-                      name="phoneNumber"
-                      label={t("form.fields.phoneNumber.label")}
-                      placeholder={t("form.fields.phoneNumber.placeholder")}
-                      type="tel"
-                      required
-                    />
+                      <ControlledInput
+                        name="phoneNumber"
+                        label={t("form.fields.phoneNumber.label")}
+                        placeholder={t("form.fields.phoneNumber.placeholder")}
+                        type="tel"
+                        required
+                      />
 
-                    <ControlledSelect
-                      name="inquiryType"
-                      label={t("form.fields.inquiryType.label")}
-                      options={inquiryTypeOptions}
-                      placeholder="Select an option"
-                      required
-                    />
+                      <ControlledSelect
+                        name="inquiryType"
+                        label={t("form.fields.inquiryType.label")}
+                        options={inquiryTypeOptions}
+                        placeholder="Select an option"
+                        required
+                      />
 
-                    <ControlledTextArea
-                      name="message"
-                      label={t("form.fields.message.label")}
-                      placeholder={t("form.fields.message.placeholder")}
-                      rows={5}
-                      required
-                    />
+                      <ControlledTextArea
+                        name="message"
+                        label={t("form.fields.message.label")}
+                        placeholder={t("form.fields.message.placeholder")}
+                        rows={5}
+                        required
+                      />
 
-                    <ControlledCheckbox
-                      name="gdprConsent"
-                      label={renderGdprText()}
-                    />
+                      <ControlledCheckbox
+                        name="gdprConsent"
+                        label={renderGdprText()}
+                      />
 
-                    <div className="flex justify-center mt-8">
-                      <Button
-                        type="submit"
-                        variant="primary"
-                        isLoading={isSubmitting}
-                        className="px-8 py-3 text-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700"
-                      >
-                        {t("form.submitButton")}
-                      </Button>
+                      <div className="flex justify-center mt-8">
+                        <Button
+                          type="submit"
+                          variant="solid"
+                          colorScheme="primary"
+                          isLoading={isSubmitting}
+                          className="px-8 py-3 text-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700"
+                        >
+                          {t("form.submitButton")}
+                        </Button>
+                      </div>
                     </div>
-                  </div>
-                </form>
-              </FormProvider>
-            </section>
+                  </form>
+                </FormProvider>
+              </CardBody>
+            </Card>
           )}
         </article>
       </main>
-
-      {/* Gradient transition to footer - positioned outside the main container */}
-      <div
-        className="w-full h-24 bg-gradient-to-b from-transparent to-gray-900 dark:to-black"
-        aria-hidden="true"
-      ></div>
     </>
   );
 };

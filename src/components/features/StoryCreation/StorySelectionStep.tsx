@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
 import { BookCreationStep } from "./StoryCreationFlow";
 import { ArrowLeft } from "lucide-react";
+import { Button, H1, H2, Paragraph, Card, CardBody } from "../../ui";
 import { CategoryFilterComponent } from "./CategoryFilters/CategoryFilterComponent";
 import { EmptyStateComponent } from "./CategoryFilters/EmptyStateComponent";
 import { StoryCardComponent } from "./CategoryFilters/StoryCardComponent";
@@ -67,7 +68,6 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
     return options;
   }, [bookTopics]);
 
-  // Initialize filtered stories when storyOptions changes
   useEffect(() => {
     setFilteredStories(storyOptions);
     setAnimateCards(false);
@@ -94,67 +94,105 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
   }, [handleStepNavigation]);
 
   return (
-    <div className="p-6 h-full w-full overflow-auto bg-gradient-to-b from-slate-800 to-slate-900">
-      <div className="flex items-center mb-6">
-        <button
-          onClick={handleBack}
-          className="mr-3 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
-          aria-label="Go back"
-        >
-          <ArrowLeft size={20} className="text-white" />
-        </button>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
+      <div className="container mx-auto max-w-6xl px-4 py-6 space-y-6">
+        {/* Header Section */}
+        <header className="flex items-center gap-4">
+          <Button
+            onClick={handleBack}
+            variant="ghost"
+            size="md"
+            isRound
+            leftIcon={<ArrowLeft size={20} />}
+            className="bg-white/10 hover:bg-white/20 text-white border border-white/20"
+            aria-label="Go back"
+          />
+          <H1 variant="gradient" weight="extrabold" className="flex-1">
+            Choose a Story
+          </H1>
+        </header>
 
-        <h1 className="text-2xl font-bold text-white">Choose a Story</h1>
-      </div>
-
-      <div className="mb-8 mt-6 bg-slate-700/40 backdrop-blur-sm rounded-xl p-6 flex items-center shadow-md border border-slate-600/30">
-        {childProfile?.originalChildImageUrl && (
-          <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-amber-300/70 mr-5 shadow-sm">
-            <img
-              src={childProfile.originalChildImageUrl}
-              alt={`${childProfile?.name}'s profile`}
-              className="h-full w-full object-cover"
-            />
-          </div>
+        {/* Child Profile Section */}
+        {childProfile && (
+          <Card
+            variant="filled"
+            className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50"
+            padding="lg"
+          >
+            <CardBody padding="none">
+              <div className="flex items-center gap-6">
+                {childProfile.originalChildImageUrl && (
+                  <div className="flex-shrink-0">
+                    <div className="relative">
+                      <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-primary-400 shadow-lg">
+                        <img
+                          src={childProfile.originalChildImageUrl}
+                          alt={`${childProfile.name}'s profile`}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <div className="absolute -top-1 -right-1 h-6 w-6 bg-primary-400 rounded-full flex items-center justify-center">
+                        <span className="text-xs">✨</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <div className="flex-1 min-w-0">
+                  <H2 variant="default" weight="bold" className="mb-1">
+                    {childProfile.name}'s Story Adventure
+                  </H2>
+                  <Paragraph className="text-gray-300">
+                    Choose a magical story to begin the adventure!
+                  </Paragraph>
+                </div>
+              </div>
+            </CardBody>
+          </Card>
         )}
-        <div className="flex-1">
-          <h2 className="text-2xl font-bold text-white">
-            {childProfile?.name}'s Story Adventure
-          </h2>
-          <p className="text-amber-200/90 mt-2 text-lg">
-            Choose a magical story to begin!
-          </p>
-        </div>
-      </div>
 
-      <CategoryFilterComponent
-        storyOptions={storyOptions}
-        bookTopics={bookTopics}
-        selectedCategory={selectedCategory}
-        setSelectedCategory={setSelectedCategory}
-        setFilteredStories={setFilteredStories}
-        setAnimateCards={setAnimateCards}
-      />
+        {/* Category Filters */}
+        <Card
+          variant="outline"
+          className="bg-slate-800/30 border-slate-700/50"
+          padding="lg"
+        >
+          <CategoryFilterComponent
+            storyOptions={storyOptions}
+            bookTopics={bookTopics}
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+            setFilteredStories={setFilteredStories}
+            setAnimateCards={setAnimateCards}
+          />
+        </Card>
 
-      {filteredStories.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-          {filteredStories.map((story, index) => (
-            <StoryCardComponent
-              key={story.id}
-              story={story}
-              index={index}
-              animateCards={animateCards}
-              onStorySelected={handleStorySelected}
-              bookTopics={bookTopics}
+        {/* Stories Grid */}
+        {filteredStories.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredStories.map((story, index) => (
+              <StoryCardComponent
+                key={story.id}
+                story={story}
+                index={index}
+                animateCards={animateCards}
+                onStorySelected={handleStorySelected}
+                bookTopics={bookTopics}
+              />
+            ))}
+          </div>
+        ) : (
+          <Card
+            variant="outline"
+            className="bg-slate-800/30 border-slate-700/50"
+            padding="xl"
+          >
+            <EmptyStateComponent
+              childName={childProfile?.name || "Child"}
+              onReset={() => setSelectedCategory("all")}
             />
-          ))}
-        </div>
-      ) : (
-        <EmptyStateComponent
-          childName={childProfile?.name!}
-          onReset={() => setSelectedCategory("all")}
-        />
-      )}
+          </Card>
+        )}
+      </div>
     </div>
   );
 };

@@ -1,7 +1,7 @@
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link, useNavigate } from "react-router-dom";
-import { Button } from "../../ui/Button";
+import { Link } from "react-router-dom";
+import { Button } from "../../ui";
 import { loginSchema, type LoginFormValues } from "../../../types/schemas";
 import { ControlledInput, ControlledCheckbox } from "../controllers";
 import { useCallback } from "react";
@@ -16,7 +16,6 @@ export const ManualSignUpForm = ({
   isLoading,
   onLoginSuccess,
 }: ManualSignUpFormProps) => {
-  const navigate = useNavigate();
   const formMethods = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -49,10 +48,6 @@ export const ManualSignUpForm = ({
     [onLoginSuccess]
   );
 
-  // Custom input style for matching the card background
-  const inputStyle =
-    "border-gray-300 dark:border-gray-700 !bg-white dark:!bg-white text-gray-900 dark:text-gray-900";
-
   return (
     <FormProvider {...formMethods}>
       <form onSubmit={formMethods.handleSubmit(onSubmit)} autoComplete="on">
@@ -62,7 +57,6 @@ export const ManualSignUpForm = ({
             label="Email Address"
             type="email"
             placeholder="Enter your email address"
-            className={inputStyle}
             aria-required="true"
             autoComplete="email"
           />
@@ -71,22 +65,27 @@ export const ManualSignUpForm = ({
             label="Phone Number"
             type="tel"
             placeholder="Enter your phone number"
-            className={inputStyle}
             autoComplete="tel"
           />
         </div>
 
-        <div className="mb-4 space-y-3 border border-gray-200 p-4 rounded-md">
+        <div className="mb-4 space-y-3 rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4">
           <ControlledCheckbox
             name="termsAccepted"
             label={
               <>
                 I agree to the{" "}
-                <Link to="/terms" className="text-blue-600 hover:underline">
+                <Link
+                  to="/terms"
+                  className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 underline"
+                >
                   Terms of Service
                 </Link>{" "}
                 and{" "}
-                <Link to="/privacy" className="text-blue-600 hover:underline">
+                <Link
+                  to="/privacy"
+                  className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 underline"
+                >
                   Privacy Policy
                 </Link>
               </>
@@ -103,19 +102,21 @@ export const ManualSignUpForm = ({
             label="I agree to receive promotional text messages, including offers and discounts."
           />
 
-          <p className="text-sm text-gray-500 mt-2 ml-6">
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 ml-6">
             Reply STOP to opt out at any time.
           </p>
         </div>
 
         <Button
           type="submit"
-          variant="primary"
+          variant="solid"
+          colorScheme="primary"
+          size="lg"
           fullWidth
           isLoading={isLoading}
-          className="mb-3 py-2 sm:mb-4"
+          className="mb-3 sm:mb-4"
         >
-          Continue
+          Continue to Whimsy-AI
         </Button>
       </form>
     </FormProvider>

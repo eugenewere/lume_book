@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { BookCreationStep } from "../StoryCreationFlow";
 import { ArrowLeft } from "lucide-react";
+import { Button, H2 } from "../../../ui";
 import { storiesApiService } from "../../../../services/http/stories.service";
 import { authSelectors } from "../../../../store/auth/auth.selectors";
 import { AuthRequiredComponent } from "../AuthRequiredComponent";
@@ -149,18 +150,20 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
     <div className="p-6 h-full w-full overflow-auto bg-gradient-to-b from-slate-800 to-slate-900">
       <div className="flex items-center mb-6">
         {!isGenerating && onBack && (
-          <button
+          <Button
             onClick={onBack}
-            className="mr-3 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+            variant="ghost"
+            size="sm"
+            isRound
+            leftIcon={<ArrowLeft size={20} />}
+            className="mr-3 bg-white/10 hover:bg-white/20 text-white"
             aria-label="Go back"
             disabled={isGenerating}
-          >
-            <ArrowLeft size={20} className="text-white" />
-          </button>
+          />
         )}
-        <h2 className="text-2xl font-bold text-white">
+        <H2 size="2xl" weight="bold" variant="default" className="text-white">
           {childProfile?.name}'s Book Preview
-        </h2>
+        </H2>
       </div>
 
       {error && <ErrorMessage message={error} />}

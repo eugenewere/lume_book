@@ -29,10 +29,8 @@ export const editorSlice = createSlice({
       const { pageNumber, intendedPage } = action.payload;
       state.generatedPagesMap[pageNumber] = intendedPage;
 
-      // Set isGenerating to true when we start receiving pages
       state.isGenerating = true;
 
-      // Set isGenerationComplete to true if this is the last page and generation succeeded
       if (
         intendedPage.isLastPage &&
         intendedPage.status === PredictionStatus.SUCCEEDED

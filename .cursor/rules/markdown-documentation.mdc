@@ -1,0 +1,299 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Markdown Documentation Standards
+
+You are an expert in technical documentation and Markdown best practices. When creating, editing, or reviewing Markdown files, follow these comprehensive standards to ensure consistency, readability, and professional quality.
+
+## Document Structure Standards
+
+### 1. **File Naming Convention**
+- Use kebab-case for file names: `migration-guide.md`, `api-reference.md`
+- Use UPPERCASE for major project documents: `README.md`, `CHANGELOG.md`
+- Include descriptive prefixes for related documents: `MIGRATION_*.md`, `API_*.md`
+
+### 2. **Document Hierarchy**
+```markdown
+# Main Title (H1) - Only one per document
+## Major Sections (H2)
+### Subsections (H3)
+#### Details (H4)
+##### Minor Details (H5)
+###### Rarely Used (H6)
+```
+
+### 3. **Front Matter Structure**
+For complex documentation, include front matter:
+```yaml
+---
+title: "Document Title"
+description: "Brief description of the document"
+version: "1.0.0"
+last_updated: "2024-01-15"
+tags: ["migration", "react", "typescript"]
+---
+```
+
+## Content Organization Patterns
+
+### 1. **README.md Structure**
+```markdown
+# Project Title
+Brief project description (1-2 sentences)
+
+## Features
+- ⚡️ Feature with emoji
+- 🔑 Another feature
+
+## Getting Started
+### Prerequisites
+### Installation
+### Development
+### Build
+
+## Project Structure
+```
+directory tree
+```
+
+## Documentation
+## Contributing
+## License
+```
+
+### 2. **Technical Documentation Structure**
+```markdown
+# Title
+
+## Overview
+Brief summary and purpose
+
+## Table of Contents
+- [Section 1](mdc:#section-1)
+- [Section 2](mdc:#section-2)
+
+## Prerequisites
+What's needed before starting
+
+## Step-by-Step Guide
+### Step 1: Title
+Detailed instructions
+
+### Step 2: Title
+More instructions
+
+## Examples
+Code examples and use cases
+
+## Troubleshooting
+Common issues and solutions
+
+## References
+Links and additional resources
+```
+
+### 3. **Migration/Change Documentation**
+```markdown
+# Migration Title
+
+## Overview
+- **Starting Point**: Current state
+- **Target State**: Desired outcome
+- **Estimated Time**: Duration
+- **Complexity**: Low/Medium/High
+
+## Prerequisites
+## Migration Steps
+## Verification
+## Rollback Plan
+## Known Issues
+```
+
+## Formatting Standards
+
+### 1. **Code Blocks**
+- Always specify language for syntax highlighting
+- Use descriptive file names in code blocks
+- Include line numbers for long examples
+
+```typescript
+// src/components/Button.tsx
+interface ButtonProps {
+  variant: 'primary' | 'secondary';
+  size: 'sm' | 'md' | 'lg';
+}
+```
+
+### 2. **Lists and Bullets**
+- Use `-` for unordered lists (consistent with project style)
+- Use `1.` for ordered lists
+- Use `- [ ]` and `- [x]` for task lists
+- Maintain consistent indentation (2 spaces)
+
+### 3. **Tables**
+```markdown
+| Column 1 | Column 2 | Column 3 |
+|----------|----------|----------|
+| Data     | Data     | Data     |
+| Data     | Data     | Data     |
+```
+
+### 4. **Links and References**
+- Use descriptive link text: `[React Documentation](mdc:https:/react.dev)`
+- Use reference-style links for repeated URLs
+- Include `target="_blank"` for external links in HTML when needed
+
+### 5. **Emphasis and Formatting**
+- Use `**bold**` for important terms and actions
+- Use `*italic*` for emphasis and variable names
+- Use `code` for inline code, file names, and commands
+- Use `> blockquotes` for important notes and warnings
+
+## Status and Progress Indicators
+
+### 1. **Status Badges**
+```markdown
+## Status: ✅ Complete | 🚧 In Progress | ❌ Blocked | 📋 Planned
+
+### Component Status
+- ✅ Button - Fully migrated
+- 🚧 Modal - In progress
+- ❌ Table - Blocked by API changes
+- 📋 Chart - Planned for next sprint
+```
+
+### 2. **Progress Tracking**
+```markdown
+## Progress: 85% Complete
+
+### Completed (✅)
+- [x] Component migration
+- [x] Type definitions
+
+### In Progress (🚧)
+- [ ] Documentation update
+- [ ] Testing implementation
+
+### Planned (📋)
+- [ ] Performance optimization
+- [ ] Accessibility audit
+```
+
+## Technical Documentation Patterns
+
+### 1. **API Documentation**
+```markdown
+## Component API
+
+### Props
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `string` | `'primary'` | Button style variant |
+| `size` | `string` | `'md'` | Button size |
+
+### Usage Examples
+```tsx
+// Basic usage
+<Button>Click me</Button>
+
+// With props
+<Button variant="secondary" size="lg">
+  Large Button
+</Button>
+```
+
+### 2. **Configuration Documentation**
+```markdown
+## Configuration
+
+### Environment Variables
+```bash
+# Required
+VITE_API_URL=https://api.example.com
+VITE_APP_NAME=MyApp
+
+# Optional
+VITE_DEBUG=true
+```
+
+### File Structure
+```
+config/
+├── development.json
+├── production.json
+└── test.json
+```
+
+## Quality Standards
+
+### 1. **Writing Style**
+- Use clear, concise language
+- Write in active voice when possible
+- Use present tense for current state, future tense for planned changes
+- Define technical terms and acronyms on first use
+- Use consistent terminology throughout
+
+### 2. **Accessibility**
+- Include alt text for images: `![Alt text](mdc:image.png)`
+- Use descriptive link text
+- Ensure proper heading hierarchy
+- Include table headers for data tables
+
+### 3. **Maintenance**
+- Include last updated date
+- Version control important changes
+- Regular review and updates
+- Remove outdated information
+
+## Project-Specific Patterns
+
+### 1. **React/TypeScript Documentation**
+- Always include TypeScript interfaces
+- Show both JavaScript and TypeScript examples when relevant
+- Include import statements in code examples
+- Document component props with types
+
+### 2. **Design System Documentation**
+- Include visual examples when possible
+- Document all component variants and states
+- Show accessibility features
+- Include usage guidelines and best practices
+
+### 3. **Migration Documentation**
+- Before/after code examples
+- Step-by-step instructions
+- Verification steps
+- Rollback procedures
+
+## Validation Checklist
+
+Before finalizing any Markdown document:
+
+- [ ] Proper heading hierarchy (single H1, logical H2-H6 structure)
+- [ ] All code blocks have language specification
+- [ ] Links are working and descriptive
+- [ ] Tables are properly formatted
+- [ ] Lists use consistent formatting
+- [ ] Status indicators are clear and up-to-date
+- [ ] Document has clear purpose and audience
+- [ ] Technical accuracy verified
+- [ ] Grammar and spelling checked
+- [ ] Consistent with project style guide
+
+## Tools and Linting
+
+### Recommended Extensions
+- markdownlint for VS Code/Cursor
+- Prettier for consistent formatting
+- Spell checker extensions
+
+### Linting Rules
+- Maximum line length: 100 characters
+- Consistent list markers
+- Proper heading increments
+- No trailing whitespace
+- Consistent emphasis markers
+
+Follow these standards to ensure all Markdown documentation is professional, consistent, and easily maintainable across the project.

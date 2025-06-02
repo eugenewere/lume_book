@@ -3,15 +3,14 @@ import { useSelector } from "react-redux";
 import { editorSelectors } from "../store/editor/editor.selectors";
 import { MetaTags } from "../components/seo/MetaTags";
 import {
-  EditorLoading,
   EditorError,
   EditorNoOrder,
   OrderInfoBar,
-  BookInfo,
   StoryContent,
   EditorFooter,
   StoryEditorGuide,
   GenerationStatus,
+  PreviewBookInfo,
 } from "../components/editor";
 import { useSocketImage } from "../hooks/useSocketImage";
 import { useAppDispatch } from "../store";
@@ -27,7 +26,6 @@ export const EditorPreviewPage: React.FC = () => {
   );
   const dispatch = useAppDispatch();
 
-  // Initialize socket for preview image generation
   useSocketImage({
     type: "partial",
   });
@@ -65,7 +63,7 @@ export const EditorPreviewPage: React.FC = () => {
       />
       <OrderInfoBar orderId={order._id} />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-        <BookInfo />
+        <PreviewBookInfo />
         <div className="my-8">
           <StoryEditorGuide />
         </div>

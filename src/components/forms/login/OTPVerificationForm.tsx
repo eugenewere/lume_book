@@ -3,7 +3,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ControlledInput } from "../controllers";
-import { Button } from "../../ui/Button";
+import { Button } from "../../ui";
 import { authApiService } from "../../../services/http/auth.service";
 
 // OTP validation schema
@@ -117,10 +117,12 @@ export const OTPVerificationForm = ({
 
         <Button
           type="submit"
-          variant="primary"
+          variant="solid"
+          colorScheme="primary"
+          size="lg"
           fullWidth
           isLoading={isLoading}
-          className="mb-4 py-2"
+          className="mb-4"
         >
           Verify
         </Button>
@@ -130,9 +132,11 @@ export const OTPVerificationForm = ({
           <Button
             type="button"
             variant="ghost"
+            colorScheme="primary"
+            size="sm"
             onClick={handleResendOTP}
             disabled={resendDisabled}
-            className="text-sm font-medium text-blue-600 hover:text-blue-800"
+            className="text-sm font-medium"
           >
             {resendDisabled
               ? `Resend code in ${countdown}s`

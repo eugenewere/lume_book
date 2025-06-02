@@ -1,9 +1,14 @@
 import React, { useCallback, useEffect, useMemo } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "../../ui/Button";
-import { Input } from "../../forms/Input";
-import { Select, SelectOption } from "../../forms/Select";
+import {
+  Button,
+  Card,
+  CardBody,
+  FormField,
+  Select,
+  SelectOption,
+} from "../../ui";
 import { RangeInput } from "../../forms/RangeInput";
 import {
   childProfileSchema,
@@ -163,16 +168,9 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
       }
 
       dispatch(flowsActions.setBookCreationChildProfile(data));
-      // if (data._id) {
-      // } else if (!isAuthenticated) {
-      //   dispatch(flowsActions.setBookCreationChildProfile(data));
-      // } else {
-      //   await dispatch(flowsThunkActions.createUserChildProfileThunk(data));
-      // }
-
       navigateToNextStep();
     },
-    [navigateToNextStep, childProfile]
+    [navigateToNextStep, childProfile, dispatch]
   );
 
   const onFormSubmit = useCallback(
@@ -185,13 +183,13 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
 
       handleSaveOrUpdateChildProfile(existingChildProfile);
     },
-    [navigateToNextStep, childProfile, handleSaveOrUpdateChildProfile]
+    [childProfile, handleSaveOrUpdateChildProfile]
   );
 
   const handleResetForm = useCallback(() => {
     reset(DEFAULT_VALUES);
     dispatch(flowsActions.clearBookCreationChildProfile());
-  }, [reset]);
+  }, [reset, dispatch]);
 
   return (
     <form
@@ -209,13 +207,15 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
               Saved Profiles
             </h3>
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-              <ProfileSelector
-                onCreateNewProfileClick={handleResetForm}
-                onNavigateToNextStep={handleStepNavigation}
-                onResetForm={handleResetForm}
-              />
-            </div>
+            <Card variant="outline">
+              <CardBody>
+                <ProfileSelector
+                  onCreateNewProfileClick={handleResetForm}
+                  onNavigateToNextStep={handleStepNavigation}
+                  onResetForm={handleResetForm}
+                />
+              </CardBody>
+            </Card>
           </div>
         )}
 
@@ -224,129 +224,136 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
             {childProfile?._id ? "Edit Profile" : "Create New Profile"}
           </h3>
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
-            <div className="grid gap-6 md:grid-cols-2">
-              <Controller
-                name="name"
-                control={control}
-                render={({ field }) => (
-                  <Input
-                    label="Child's Name"
-                    required
-                    error={errors.name?.message}
-                    {...field}
-                  />
-                )}
-              />
+          <Card variant="outline">
+            <CardBody>
+              <div className="grid gap-6 md:grid-cols-2">
+                <Controller
+                  name="name"
+                  control={control}
+                  render={({ field }) => (
+                    <FormField
+                      label="Child's Name"
+                      required
+                      error={errors.name?.message}
+                      placeholder="Enter child's name"
+                      {...field}
+                    />
+                  )}
+                />
 
-              <Controller
-                name="age"
-                control={control}
-                render={({ field: { value, onChange, ...field } }) => (
-                  <RangeInput
-                    label="Age"
-                    required
-                    min={1}
-                    max={12}
-                    showValue={true}
-                    valueLabel=" years old"
-                    error={errors.age?.message}
-                    value={value || 1}
-                    onChange={(e) => onChange(parseInt(e.target.value) || 1)}
-                    {...field}
-                  />
-                )}
-              />
+                <Controller
+                  name="age"
+                  control={control}
+                  render={({ field: { value, onChange, ...field } }) => (
+                    <FormField label="Age" required error={errors.age?.message}>
+                      <RangeInput
+                        min={1}
+                        max={12}
+                        showValue={true}
+                        valueLabel=" years old"
+                        value={value || 1}
+                        onChange={(e) =>
+                          onChange(parseInt(e.target.value) || 1)
+                        }
+                        {...field}
+                      />
+                    </FormField>
+                  )}
+                />
 
-              <Controller
-                name="hairColor"
-                control={control}
-                render={({ field }) => (
-                  <Select
-                    label="Hair Color"
-                    required
-                    error={errors.hairColor?.message}
-                    options={hairColorOptions}
-                    {...field}
-                  />
-                )}
-              />
+                <Controller
+                  name="hairColor"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      label="Hair Color"
+                      required
+                      error={errors.hairColor?.message}
+                      options={hairColorOptions}
+                      {...field}
+                    />
+                  )}
+                />
 
-              <Controller
-                name="hairStyle"
-                control={control}
-                render={({ field }) => (
-                  <Select
-                    label="Hair Style"
-                    required
-                    error={errors.hairStyle?.message}
-                    options={hairStyleOptions}
-                    {...field}
-                  />
-                )}
-              />
+                <Controller
+                  name="hairStyle"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      label="Hair Style"
+                      required
+                      error={errors.hairStyle?.message}
+                      options={hairStyleOptions}
+                      {...field}
+                    />
+                  )}
+                />
 
-              <Controller
-                name="eyeColor"
-                control={control}
-                render={({ field }) => (
-                  <Select
-                    label="Eye Color"
-                    required
-                    error={errors.eyeColor?.message}
-                    options={eyeColorOptions}
-                    {...field}
-                  />
-                )}
-              />
+                <Controller
+                  name="eyeColor"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      label="Eye Color"
+                      required
+                      error={errors.eyeColor?.message}
+                      options={eyeColorOptions}
+                      {...field}
+                    />
+                  )}
+                />
 
-              <Controller
-                name="skinTone"
-                control={control}
-                render={({ field }) => (
-                  <Select
-                    label="Skin Tone"
-                    required
-                    error={errors.skinTone?.message}
-                    options={skinToneOptions}
-                    {...field}
-                  />
-                )}
-              />
+                <Controller
+                  name="skinTone"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      label="Skin Tone"
+                      required
+                      error={errors.skinTone?.message}
+                      options={skinToneOptions}
+                      {...field}
+                    />
+                  )}
+                />
 
-              <Controller
-                name="gender"
-                control={control}
-                render={({ field }) => (
-                  <Select
-                    label="Gender"
-                    required
-                    error={errors.gender?.message}
-                    options={genderOptions}
-                    {...field}
-                  />
-                )}
-              />
-            </div>
+                <Controller
+                  name="gender"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      label="Gender"
+                      required
+                      error={errors.gender?.message}
+                      options={genderOptions}
+                      {...field}
+                    />
+                  )}
+                />
+              </div>
 
-            <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
-              <div className="flex justify-between items-center">
-                <p className="text-sm text-gray-500 dark:text-gray-400">
-                  <span className="text-red-500">*</span> Required fields
-                </p>
-                <div className="flex justify-end space-x-4">
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    isLoading={isSubmitting}
-                    disabled={isSubmitting}
-                  >
-                    {childProfile?._id ? "Update Profile" : "Create Profile"}
-                  </Button>
+              <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <div className="flex justify-between items-center">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <span className="text-red-500">*</span> Required fields
+                  </p>
+                  <div className="flex justify-end space-x-4">
+                    <Button
+                      type="submit"
+                      variant="solid"
+                      colorScheme="primary"
+                      isLoading={isSubmitting}
+                      disabled={isSubmitting}
+                      size="sm"
+                      className="text-xs sm:text-sm"
+                    >
+                      {childProfile?._id ? "Update Profile" : "Create Profile"}
+                    </Button>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </CardBody>
+          </Card>
         </div>
       </div>
     </form>

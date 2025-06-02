@@ -20,9 +20,15 @@ export const ROUTES = {
   ORDER_COMPLETE: "/order-complete",
   TERMS_OF_SERVICE: "/terms-of-service",
   FAQ: "/faq",
+  SANDBOX: "/sandbox", // Development only
 };
 
 export const NAV_LINKS = [
   { label: "About", href: ROUTES.ABOUT },
   { label: "Contact", href: ROUTES.CONTACT },
+];
+
+// Development-only navigation links
+export const DEV_NAV_LINKS = [
+  ...(import.meta.env.DEV ? [{ label: "Sandbox", href: ROUTES.SANDBOX }] : []),
 ];

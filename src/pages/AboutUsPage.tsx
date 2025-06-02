@@ -1,6 +1,7 @@
 import { MetaTags } from "../components/seo/MetaTags";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet-async";
+import { Card, CardBody } from "../components/ui";
 
 // Import images
 import TeamMember1 from "../assets/images/hero/1.png";
@@ -67,39 +68,45 @@ export const AboutUsPage = () => {
               </p>
             </div>
             <div className="mt-12 grid gap-8 md:grid-cols-3">
-              <div className="bg-white dark:bg-gray-800 shadow-md rounded-lg px-6 py-8 text-center">
-                <div className="h-12 w-12 mx-auto flex items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900">
-                  <span className="text-xl font-bold">1</span>
-                </div>
-                <h3 className="mt-6 text-xl font-medium text-gray-900 dark:text-white">
-                  {t("process.step1.title")}
-                </h3>
-                <p className="mt-2 text-base text-gray-500 dark:text-gray-300">
-                  {t("process.step1.description")}
-                </p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 shadow-md rounded-lg px-6 py-8 text-center">
-                <div className="h-12 w-12 mx-auto flex items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900">
-                  <span className="text-xl font-bold">2</span>
-                </div>
-                <h3 className="mt-6 text-xl font-medium text-gray-900 dark:text-white">
-                  {t("process.step2.title")}
-                </h3>
-                <p className="mt-2 text-base text-gray-500 dark:text-gray-300">
-                  {t("process.step2.description")}
-                </p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 shadow-md rounded-lg px-6 py-8 text-center">
-                <div className="h-12 w-12 mx-auto flex items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900">
-                  <span className="text-xl font-bold">3</span>
-                </div>
-                <h3 className="mt-6 text-xl font-medium text-gray-900 dark:text-white">
-                  {t("process.step3.title")}
-                </h3>
-                <p className="mt-2 text-base text-gray-500 dark:text-gray-300">
-                  {t("process.step3.description")}
-                </p>
-              </div>
+              <Card variant="filled" className="text-center">
+                <CardBody className="px-6 py-8">
+                  <div className="h-12 w-12 mx-auto flex items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900">
+                    <span className="text-xl font-bold">1</span>
+                  </div>
+                  <h3 className="mt-6 text-xl font-medium text-gray-900 dark:text-white">
+                    {t("process.step1.title")}
+                  </h3>
+                  <p className="mt-2 text-base text-gray-500 dark:text-gray-300">
+                    {t("process.step1.description")}
+                  </p>
+                </CardBody>
+              </Card>
+              <Card variant="filled" className="text-center">
+                <CardBody className="px-6 py-8">
+                  <div className="h-12 w-12 mx-auto flex items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900">
+                    <span className="text-xl font-bold">2</span>
+                  </div>
+                  <h3 className="mt-6 text-xl font-medium text-gray-900 dark:text-white">
+                    {t("process.step2.title")}
+                  </h3>
+                  <p className="mt-2 text-base text-gray-500 dark:text-gray-300">
+                    {t("process.step2.description")}
+                  </p>
+                </CardBody>
+              </Card>
+              <Card variant="filled" className="text-center">
+                <CardBody className="px-6 py-8">
+                  <div className="h-12 w-12 mx-auto flex items-center justify-center rounded-full bg-primary-100 text-primary-600 dark:bg-primary-900">
+                    <span className="text-xl font-bold">3</span>
+                  </div>
+                  <h3 className="mt-6 text-xl font-medium text-gray-900 dark:text-white">
+                    {t("process.step3.title")}
+                  </h3>
+                  <p className="mt-2 text-base text-gray-500 dark:text-gray-300">
+                    {t("process.step3.description")}
+                  </p>
+                </CardBody>
+              </Card>
             </div>
           </div>
         </div>
@@ -116,33 +123,51 @@ export const AboutUsPage = () => {
               </p>
             </div>
             <div className="mt-12 grid gap-8 md:grid-cols-3">
-              <div className="bg-white dark:bg-gray-800 shadow-lg transform transition-all duration-200 hover:-translate-y-1 hover:shadow-xl rounded-lg px-6 py-8 border-t-4 border-primary-500">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                  {t("mission.value1.title")}
-                </h3>
-                <div className="w-12 h-1 bg-primary-500 my-4"></div>
-                <p className="mt-4 text-base text-gray-600 dark:text-gray-300">
-                  {t("mission.value1.description")}
-                </p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 shadow-lg transform transition-all duration-200 hover:-translate-y-1 hover:shadow-xl rounded-lg px-6 py-8 border-t-4 border-primary-500">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                  {t("mission.value2.title")}
-                </h3>
-                <div className="w-12 h-1 bg-primary-500 my-4"></div>
-                <p className="mt-4 text-base text-gray-600 dark:text-gray-300">
-                  {t("mission.value2.description")}
-                </p>
-              </div>
-              <div className="bg-white dark:bg-gray-800 shadow-lg transform transition-all duration-200 hover:-translate-y-1 hover:shadow-xl rounded-lg px-6 py-8 border-t-4 border-primary-500">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                  {t("mission.value3.title")}
-                </h3>
-                <div className="w-12 h-1 bg-primary-500 my-4"></div>
-                <p className="mt-4 text-base text-gray-600 dark:text-gray-300">
-                  {t("mission.value3.description")}
-                </p>
-              </div>
+              <Card
+                variant="elevated"
+                isHoverable
+                className="border-t-4 border-primary-500"
+              >
+                <CardBody className="px-6 py-8">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                    {t("mission.value1.title")}
+                  </h3>
+                  <div className="w-12 h-1 bg-primary-500 my-4"></div>
+                  <p className="mt-4 text-base text-gray-600 dark:text-gray-300">
+                    {t("mission.value1.description")}
+                  </p>
+                </CardBody>
+              </Card>
+              <Card
+                variant="elevated"
+                isHoverable
+                className="border-t-4 border-primary-500"
+              >
+                <CardBody className="px-6 py-8">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                    {t("mission.value2.title")}
+                  </h3>
+                  <div className="w-12 h-1 bg-primary-500 my-4"></div>
+                  <p className="mt-4 text-base text-gray-600 dark:text-gray-300">
+                    {t("mission.value2.description")}
+                  </p>
+                </CardBody>
+              </Card>
+              <Card
+                variant="elevated"
+                isHoverable
+                className="border-t-4 border-primary-500"
+              >
+                <CardBody className="px-6 py-8">
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                    {t("mission.value3.title")}
+                  </h3>
+                  <div className="w-12 h-1 bg-primary-500 my-4"></div>
+                  <p className="mt-4 text-base text-gray-600 dark:text-gray-300">
+                    {t("mission.value3.description")}
+                  </p>
+                </CardBody>
+              </Card>
             </div>
           </div>
         </div>
@@ -159,7 +184,7 @@ export const AboutUsPage = () => {
               </p>
             </div>
             <div className="mt-12 grid gap-8 md:grid-cols-3">
-              <div className="bg-white dark:bg-gray-800 shadow-md rounded-lg overflow-hidden">
+              <Card variant="filled" className="overflow-hidden">
                 <div className="aspect-[4/3]">
                   <img
                     src={TeamMember1}
@@ -167,7 +192,7 @@ export const AboutUsPage = () => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="px-6 py-8">
+                <CardBody className="px-6 py-8">
                   <h3 className="text-xl font-medium text-gray-900 dark:text-white">
                     {t("team.member1.name")}
                   </h3>
@@ -177,9 +202,9 @@ export const AboutUsPage = () => {
                   <p className="mt-4 text-base text-gray-500 dark:text-gray-300">
                     {t("team.member1.bio")}
                   </p>
-                </div>
-              </div>
-              <div className="bg-white dark:bg-gray-800 shadow-md rounded-lg overflow-hidden">
+                </CardBody>
+              </Card>
+              <Card variant="filled" className="overflow-hidden">
                 <div className="aspect-[4/3]">
                   <img
                     src={TeamMember2}
@@ -187,7 +212,7 @@ export const AboutUsPage = () => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="px-6 py-8">
+                <CardBody className="px-6 py-8">
                   <h3 className="text-xl font-medium text-gray-900 dark:text-white">
                     {t("team.member2.name")}
                   </h3>
@@ -197,9 +222,9 @@ export const AboutUsPage = () => {
                   <p className="mt-4 text-base text-gray-500 dark:text-gray-300">
                     {t("team.member2.bio")}
                   </p>
-                </div>
-              </div>
-              <div className="bg-white dark:bg-gray-800 shadow-md rounded-lg overflow-hidden">
+                </CardBody>
+              </Card>
+              <Card variant="filled" className="overflow-hidden">
                 <div className="aspect-[4/3]">
                   <img
                     src={TeamMember3}
@@ -207,7 +232,7 @@ export const AboutUsPage = () => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="px-6 py-8">
+                <CardBody className="px-6 py-8">
                   <h3 className="text-xl font-medium text-gray-900 dark:text-white">
                     {t("team.member3.name")}
                   </h3>
@@ -217,18 +242,12 @@ export const AboutUsPage = () => {
                   <p className="mt-4 text-base text-gray-500 dark:text-gray-300">
                     {t("team.member3.bio")}
                   </p>
-                </div>
-              </div>
+                </CardBody>
+              </Card>
             </div>
           </div>
         </div>
       </main>
-
-      {/* Gradient transition to footer - positioned outside the main container */}
-      <div
-        className="w-full h-24 bg-gradient-to-b from-transparent to-gray-900 dark:to-black"
-        aria-hidden="true"
-      ></div>
     </>
   );
 };

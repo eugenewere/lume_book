@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { TestimonialProps } from "./types";
 import { TestimonialCard } from "./TestimonialCard";
 import { cn } from "../../../utils/cn";
+import { Button, H2, Paragraph } from "../../ui";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export const Testimonials = () => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -15,34 +17,49 @@ export const Testimonials = () => {
       content:
         "OMG! My kids can't put these books down! They keep saying 'One more chapter, pleease!' Best bedtime ever! ❤️",
       time: "9:41 AM",
+      rating: 5,
+      avatar:
+        "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
     },
     {
       author: "Mike C.",
       role: "Father",
       content:
-        "My daughter's face lit up like a Christmas tree when she saw herself in the book!",
+        "My daughter's face lit up like a Christmas tree when she saw herself in the book! The AI-generated illustrations are absolutely stunning.",
       time: "11:15 AM",
+      rating: 5,
+      avatar:
+        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
     },
     {
       author: "Emma D.",
       role: "Mother of three",
       content:
-        "Finally found something that gets all my kids excited about reading!",
+        "Finally found something that gets all my kids excited about reading! Each child has their own personalized story.",
       time: "2:30 PM",
+      rating: 5,
+      avatar:
+        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
     },
     {
       author: "Robert T.",
       role: "Grandfather",
       content:
-        "These books are pure magic! Sent one to each grandkid and now our calls are all about their stories!",
+        "These books are pure magic! Sent one to each grandkid and now our calls are all about their stories! Technology at its finest.",
       time: "4:20 PM",
+      rating: 5,
+      avatar:
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
     },
     {
       author: "James P.",
       role: "Uncle",
       content:
-        "Best uncle award goes to... ME! These books are my go-to gift now.",
+        "Best uncle award goes to... ME! These books are my go-to gift now. The kids love seeing themselves as the main character.",
       time: "6:18 PM",
+      rating: 5,
+      avatar:
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
     },
     {
       author: "Lisa M.",
@@ -50,11 +67,14 @@ export const Testimonials = () => {
       content:
         "Creating the book together with my kid is true quality time. The process is just as fun as the bedtime story itself! ⭐️",
       time: "7:50 PM",
+      rating: 5,
+      avatar:
+        "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
     },
   ];
 
   // Duration of the transition animation
-  const transitionDuration = 400;
+  const transitionDuration = 500;
 
   // Auto-rotate testimonials every 5 seconds unless paused
   useEffect(() => {
@@ -62,7 +82,7 @@ export const Testimonials = () => {
 
     const interval = setInterval(() => {
       handleNavigation((activeIndex + 1) % testimonials.length);
-    }, 5000);
+    }, 6000); // Increased to 6 seconds for better readability
 
     return () => clearInterval(interval);
   }, [isPaused, isTransitioning, activeIndex, testimonials.length]);
@@ -108,86 +128,170 @@ export const Testimonials = () => {
   };
 
   return (
-    <section className="py-16 bg-zinc-950 relative">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold">
-            <span className="text-white">Made with </span>
-            <span className="text-primary-600">Love</span>
-            <span className="text-white">, Loved by Many</span>
-          </h2>
+    <section className="relative py-24 overflow-hidden">
+      {/* Enhanced background with animated elements */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-zinc-950 to-black">
+        {/* Floating orbs */}
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute top-1/4 left-1/6 w-96 h-96 bg-primary-500/20 rounded-full blur-3xl animate-pulse delay-0"></div>
+          <div className="absolute bottom-1/3 right-1/5 w-80 h-80 bg-blue-500/15 rounded-full blur-3xl animate-pulse delay-1000"></div>
+          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-purple-500/10 rounded-full blur-2xl animate-pulse delay-2000"></div>
         </div>
 
-        {/* Desktop view with visible cards */}
+        {/* Geometric pattern overlay */}
+        <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[length:32px_32px]"></div>
+      </div>
+
+      <div className="container mx-auto px-4 max-w-7xl relative z-10">
+        {/* Enhanced section header */}
+        <div className="text-center mb-20">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary-500/10 to-pink-500/10 border border-primary-500/20 mb-8">
+            <div className="w-2 h-2 rounded-full bg-gradient-to-r from-primary-400 to-pink-400 animate-pulse"></div>
+            <span className="text-sm font-medium text-primary-300">
+              Real stories from happy families
+            </span>
+          </div>
+
+          <H2
+            size="4xl"
+            weight="bold"
+            align="center"
+            className="mb-6 leading-tight"
+          >
+            <span className="text-white">Made with </span>
+            <span className="bg-gradient-to-r from-primary-200 via-pink-200 to-purple-200 bg-clip-text text-transparent animate-pulse">
+              Love
+            </span>
+            <span className="text-white">, Loved by </span>
+            <span className="bg-gradient-to-r from-blue-200 via-cyan-200 to-teal-200 bg-clip-text text-transparent">
+              Many
+            </span>
+          </H2>
+
+          <Paragraph
+            size="lg"
+            variant="muted"
+            align="center"
+            className="max-w-3xl mx-auto leading-relaxed"
+          >
+            Join thousands of families who have transformed bedtime stories into
+            magical adventures where their children become the heroes of their
+            own tales.
+          </Paragraph>
+
+          {/* Trust indicators */}
+          <div className="flex flex-wrap items-center justify-center gap-8 mt-8 text-sm text-gray-500">
+            <div className="flex items-center gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></div>
+              <span>5,000+ Happy Families</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse delay-300"></div>
+              <span>4.9★ Average Rating</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse delay-700"></div>
+              <span>50,000+ Books Created</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop view with enhanced 3D cards */}
         <div className="hidden md:block">
-          <div className="max-w-6xl mx-auto relative">
-            <div className="grid grid-cols-3 gap-6">
-              {/* Show active testimonial and next two */}
+          <div className="max-w-7xl mx-auto relative">
+            <div className="grid grid-cols-3 gap-8 lg:gap-12">
               {getDesktopTestimonials().map(({ index, testimonial }, i) => (
                 <div
                   key={`${index}-${i}`}
                   className={cn(
-                    "h-full transition-opacity duration-400 ease-in-out",
-                    isTransitioning ? "opacity-0" : "opacity-100"
+                    "h-full transition-all duration-500 ease-out transform",
+                    isTransitioning
+                      ? "opacity-0 scale-95 translate-y-4"
+                      : "opacity-100 scale-100 translate-y-0",
+                    i === 1 ? "md:scale-105 md:-translate-y-4" : "", // Center card emphasis
+                    i === 0 ? "md:rotate-1" : i === 2 ? "md:-rotate-1" : "" // Subtle rotation
                   )}
                   style={{
-                    transitionDelay: isTransitioning ? `${i * 75}ms` : "0ms",
-                    transitionDuration: `${transitionDuration}ms`,
+                    transitionDelay: isTransitioning ? `${i * 100}ms` : "0ms",
                   }}
                 >
-                  <TestimonialCard testimonial={testimonial} />
+                  <TestimonialCard
+                    testimonial={testimonial}
+                    isCenter={i === 1}
+                    index={i}
+                  />
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Mobile view with single card */}
+        {/* Enhanced mobile view */}
         <div className="md:hidden">
-          <div className="max-w-sm mx-auto">
+          <div className="max-w-lg mx-auto">
             <div
               className={cn(
-                "transition-all duration-400 ease-in-out",
+                "transition-all duration-500 ease-out transform",
                 isTransitioning
-                  ? "opacity-0 transform translate-y-4"
-                  : "opacity-100 transform translate-y-0"
+                  ? "opacity-0 scale-95 translate-y-8"
+                  : "opacity-100 scale-100 translate-y-0"
               )}
-              style={{ transitionDuration: `${transitionDuration}ms` }}
             >
-              <TestimonialCard testimonial={testimonials[activeIndex]} />
+              <TestimonialCard
+                testimonial={testimonials[activeIndex]}
+                isCenter={true}
+                index={0}
+              />
             </div>
           </div>
         </div>
 
-        {/* Navigation dots */}
-        <div className="mt-10 flex justify-center items-center">
-          <button
-            onClick={goToPrev}
-            disabled={isTransitioning}
-            className={cn(
-              "w-10 h-10 flex items-center justify-center rounded-full border border-gray-700 text-gray-400 mx-2 hover:bg-gray-800 transition-colors",
-              isTransitioning && "opacity-50 cursor-not-allowed"
-            )}
-            aria-label="Previous testimonial"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              viewBox="0 0 20 20"
-              fill="currentColor"
+        {/* Enhanced navigation controls */}
+        <div className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-6">
+          {/* Navigation arrows */}
+          <div className="flex items-center gap-4">
+            <Button
+              onClick={goToPrev}
+              disabled={isTransitioning}
+              variant="outline"
+              size="sm"
+              className={cn(
+                "group relative w-12 h-12 rounded-full transition-all duration-300",
+                "bg-black/40 backdrop-blur-sm border-gray-700/50",
+                "hover:bg-primary-500/20 hover:border-primary-500/50 hover:scale-110",
+                "focus:ring-2 focus:ring-primary-500/50 focus:outline-none",
+                isTransitioning && "opacity-50 cursor-not-allowed"
+              )}
+              aria-label="Previous testimonial"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
             >
-              <path
-                fillRule="evenodd"
-                d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
+              <ChevronLeft className="h-5 w-5 text-gray-400 group-hover:text-primary-300 transition-colors" />
+            </Button>
 
+            <Button
+              onClick={goToNext}
+              disabled={isTransitioning}
+              variant="outline"
+              size="sm"
+              className={cn(
+                "group relative w-12 h-12 rounded-full transition-all duration-300",
+                "bg-black/40 backdrop-blur-sm border-gray-700/50",
+                "hover:bg-primary-500/20 hover:border-primary-500/50 hover:scale-110",
+                "focus:ring-2 focus:ring-primary-500/50 focus:outline-none",
+                isTransitioning && "opacity-50 cursor-not-allowed"
+              )}
+              aria-label="Next testimonial"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+            >
+              <ChevronRight className="h-5 w-5 text-gray-400 group-hover:text-primary-300 transition-colors" />
+            </Button>
+          </div>
+
+          {/* Enhanced pagination dots */}
           <div
-            className="flex items-center space-x-2"
+            className="flex items-center gap-3"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
@@ -197,39 +301,39 @@ export const Testimonials = () => {
                 onClick={() => goToTestimonial(i)}
                 disabled={isTransitioning}
                 className={cn(
-                  "w-2 h-2 rounded-full transition-all",
-                  activeIndex === i ? "bg-primary-600 w-4" : "bg-gray-700",
+                  "relative transition-all duration-300 focus:outline-none group",
                   isTransitioning && "cursor-not-allowed"
                 )}
                 aria-label={`Go to testimonial ${i + 1}`}
-              />
+              >
+                <div
+                  className={cn(
+                    "rounded-full transition-all duration-300",
+                    activeIndex === i
+                      ? "w-8 h-2 bg-gradient-to-r from-primary-400 to-pink-400"
+                      : "w-2 h-2 bg-gray-600 hover:bg-gray-500 group-hover:scale-125"
+                  )}
+                />
+                {activeIndex === i && (
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-primary-400/30 to-pink-400/30 blur-sm animate-pulse" />
+                )}
+              </button>
             ))}
           </div>
+        </div>
 
-          <button
-            onClick={goToNext}
-            disabled={isTransitioning}
-            className={cn(
-              "w-10 h-10 flex items-center justify-center rounded-full border border-gray-700 text-gray-400 mx-2 hover:bg-gray-800 transition-colors",
-              isTransitioning && "opacity-50 cursor-not-allowed"
-            )}
-            aria-label="Next testimonial"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
+        {/* Call to action */}
+        <div className="mt-20 text-center">
+          <Paragraph variant="muted" align="center" className="mb-6">
+            Ready to create your own magical story?
+          </Paragraph>
+          <Button
+            variant="solid"
+            size="lg"
+            className="bg-gradient-to-r from-primary-500 to-pink-500 hover:from-primary-600 hover:to-pink-600 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-primary-500/25 transform hover:scale-105 transition-all duration-300"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                fillRule="evenodd"
-                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                clipRule="evenodd"
-              />
-            </svg>
-          </button>
+            Start Creating Now
+          </Button>
         </div>
       </div>
     </section>

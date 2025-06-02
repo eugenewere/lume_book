@@ -1,2 +1,2 @@
-export { BookPreview } from "./BookPreview";
+export { BookPreviewModal } from "./BookPreviewModal";
 export { PdfSender } from "./PdfSender";

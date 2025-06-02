@@ -1,5 +1,7 @@
 export { BookInfo } from "./BookInfo";
 export { BookCover } from "./BookCover";
+export { BookInfoDisplay } from "./BookInfoDisplay";
+export { ProfileImageOverlay } from "./ProfileImageOverlay";
 export { EditorError } from "./EditorError";
 export { EditorFooter } from "./EditorFooter";
 export { EditorNoOrder } from "./EditorNoOrder";
