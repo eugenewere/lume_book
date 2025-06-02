@@ -15,6 +15,9 @@ All design system components and migration changes are properly recognized by Cu
 - `TextArea` + `TextAreaProps` - Fully exported and recognized
 - `Spinner` + `SpinnerProps` - Fully exported and recognized
 - `Checkbox` + `CheckboxProps` - Fully exported and recognized
+- `Image` + `ImageProps` - Fully exported and recognized
+- `Text` + `TextProps` - Fully exported and recognized
+- `Heading` + `HeadingProps` - Fully exported and recognized
 
 ### **Molecular Components** ✅
 

@@ -10,7 +10,7 @@ import {
   EditorFooter,
   StoryEditorGuide,
   GenerationStatus,
-  BookPreview,
+  BookPreviewModal,
   EditBookInfo,
 } from "../components/editor";
 import { EditableStoryContent } from "../components/editor";
@@ -39,8 +39,6 @@ export const EditStoryPage: React.FC = () => {
   const isGenerationComplete = useSelector(
     editorSelectors.isGenerationComplete
   );
-
-  console.log("generatedPagesMap", generatedPagesMap);
 
   // Initialize socket for full image generation
   useSocketImage({
@@ -124,7 +122,7 @@ export const EditStoryPage: React.FC = () => {
           </Button>
         </div>
 
-        {isBookPreviewModalOpen && <BookPreview />}
+        {isBookPreviewModalOpen && <BookPreviewModal />}
       </div>
       <EditorFooter />
     </div>

@@ -3,6 +3,7 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import { PaymentService } from "../../../services/http/payment.service";
 import { VerifyPaymentRequest } from "../../../types/payment/VerifyPayment.type";
 import { EditorState } from "../editor.types";
+import { isFullStoryGenerationComplete } from "../../../utils/story.utils";
 
 export const verifyPaymentAndGetFullStoryThunk = createAsyncThunk(
   "editor/verifyPaymentAndGetFullStoryThunk",
@@ -21,8 +22,10 @@ export const verifyPaymentAndGetFullStoryThunkBuilder = (
     (state, action) => {
       if (!action.payload.data) return;
       state.order = action.payload.data;
-      state.isGenerating = false;
-      state.isGenerationComplete = false;
+
+      const isComplete = isFullStoryGenerationComplete(action.payload.data);
+      state.isGenerating = !isComplete;
+      state.isGenerationComplete = isComplete;
     }
   );
   builder.addCase(

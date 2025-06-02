@@ -18,14 +18,18 @@ import {
   ModalBody,
   Button,
   Card,
-  CardBody,
 } from "../../ui";
+import { Text } from "../../ui/atoms/Text/Text";
+import { Heading } from "../../ui/atoms/Heading/Heading";
+import { Image } from "../../ui/atoms/Image/Image";
 
-interface BookPreviewProps {
+interface BookPreviewModalProps {
   onPrint?: () => void;
 }
 
-export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
+export const BookPreviewModal: React.FC<BookPreviewModalProps> = ({
+  onPrint,
+}) => {
   const { info, success } = useToast();
   const storyDetails = useSelector(editorSelectors.storyDetails);
   const profileInfo = useSelector(editorSelectors.profileInfo);
@@ -81,9 +85,14 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
         <div className="flex flex-col h-full">
           {/* Page header */}
           <div className="bg-blue-50 dark:bg-gray-700 p-2 flex items-center">
-            <span className="text-sm font-medium text-blue-700 dark:text-blue-300">
+            <Text
+              as="span"
+              size="sm"
+              weight="medium"
+              className="text-blue-700 dark:text-blue-300"
+            >
               Cover
-            </span>
+            </Text>
           </div>
 
           {/* Cover content */}
@@ -92,16 +101,16 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
             <div className="w-full md:w-1/2 p-4">
               <div className="h-full rounded-lg overflow-hidden bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
                 {storyDetails?.pages?.[0]?.imageUrl ? (
-                  <img
+                  <Image
                     src={storyDetails.pages[0].imageUrl}
                     alt={`${bookTitle} Cover`}
-                    className="max-h-full max-w-full object-contain"
+                    className="max-h-full max-w-full object-contain bg-transparent"
                   />
                 ) : (
                   <div className="w-full h-full min-h-[200px] flex items-center justify-center bg-gray-100 dark:bg-gray-800">
-                    <p className="text-gray-500 dark:text-gray-400">
+                    <Text as="p" className="text-gray-500 dark:text-gray-400">
                       No cover image available
-                    </p>
+                    </Text>
                   </div>
                 )}
               </div>
@@ -109,12 +118,21 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
 
             {/* Cover text */}
             <div className="p-6 md:w-1/2 overflow-y-auto flex flex-col items-center justify-center">
-              <h1 className="text-3xl font-bold text-center text-blue-900 dark:text-blue-100 mb-4 break-words break-normal whitespace-pre-wrap">
+              <Heading
+                as="h1"
+                size="3xl"
+                weight="bold"
+                className="text-center text-blue-900 dark:text-blue-100 mb-4 break-words break-normal whitespace-pre-wrap"
+              >
                 {bookTitle}
-              </h1>
-              <p className="text-xl text-center text-blue-700 dark:text-blue-300 break-words break-normal whitespace-pre-wrap">
+              </Heading>
+              <Text
+                as="p"
+                size="xl"
+                className="text-center text-blue-700 dark:text-blue-300 break-words break-normal whitespace-pre-wrap"
+              >
                 A magical adventure with {childName}
-              </p>
+              </Text>
             </div>
           </div>
         </div>
@@ -129,9 +147,14 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
         <div className="flex flex-col h-full">
           {/* Page header */}
           <div className="bg-blue-50 dark:bg-gray-700 p-2 flex items-center">
-            <span className="text-sm font-medium text-blue-700 dark:text-blue-300">
+            <Text
+              as="span"
+              size="sm"
+              weight="medium"
+              className="text-blue-700 dark:text-blue-300"
+            >
               Page {page.pageNumber}
-            </span>
+            </Text>
           </div>
 
           {/* Page content */}
@@ -140,10 +163,10 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
             {page.imageUrl && (
               <div className="w-full md:w-1/2 p-4">
                 <div className="h-full rounded-lg overflow-hidden bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
-                  <img
+                  <Image
                     src={page.imageUrl}
                     alt={`Page ${page.pageNumber} illustration`}
-                    className="max-h-full max-w-full object-contain"
+                    className="max-h-full max-w-full object-contain bg-transparent"
                   />
                 </div>
               </div>
@@ -158,12 +181,13 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
               <div className="space-y-4 break-words break-normal">
                 {page.text &&
                   formatLongText(page.text.join(" ")).map((paragraph, idx) => (
-                    <p
+                    <Text
                       key={idx}
+                      as="p"
                       className="text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-wrap text-center"
                     >
                       {paragraph}
-                    </p>
+                    </Text>
                   ))}
               </div>
             </div>
@@ -188,8 +212,11 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
                   colorScheme="primary"
                   size="sm"
                   leftIcon={<Printer size={16} />}
+                  className="text-xs sm:text-sm"
                 >
-                  Print
+                  <Text as="span" className="hidden sm:inline">
+                    Print
+                  </Text>
                 </Button>
               )}
             </div>
@@ -245,14 +272,21 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
             </div>
 
             {/* Action buttons */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1 sm:gap-3">
               <Button
                 onClick={handleOnClose}
                 variant="outline"
                 colorScheme="secondary"
                 disabled={isSubmitting}
+                size="sm"
+                className="text-sm px-2 sm:px-4"
               >
-                Return to Edit
+                <Text as="span" className="hidden sm:inline">
+                  Return to Edit
+                </Text>
+                <Text as="span" className="sm:hidden">
+                  Back
+                </Text>
               </Button>
 
               <Button
@@ -261,8 +295,15 @@ export const BookPreview: React.FC<BookPreviewProps> = ({ onPrint }) => {
                 variant="solid"
                 colorScheme="success"
                 isLoading={isSubmitting}
+                size="sm"
+                className="text-sm px-2 sm:px-4"
               >
-                {isSubmitting ? "Processing..." : "Complete Order"}
+                <Text as="span" className="hidden sm:inline">
+                  {isSubmitting ? "Processing..." : "Complete Order"}
+                </Text>
+                <Text as="span" className="sm:hidden">
+                  {isSubmitting ? "..." : "Done"}
+                </Text>
               </Button>
             </div>
           </div>

@@ -1,16 +1,17 @@
 import { ActionReducerMapBuilder, PayloadAction } from "@reduxjs/toolkit";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { orderApiService } from "../../../services/http/order.service";
+import { GetOrderByIdResponse } from "../../../types/orders/getOrderById.type";
 import { EditorState, GeneratedPageMap } from "../editor.types";
 import { ApiResponse } from "../../../types/api-base";
-import { GetOrderByIdResponse } from "../../../types/orders/getOrderById.type";
-import { PredictionStatus } from "../../../enums/prediction.enum";
 import { GeneratedPage } from "../../../models/order.model";
+import { PredictionStatus } from "../../../enums/prediction.enum";
+import { isFullStoryGenerationComplete } from "../../../utils/story.utils";
+
 export const getOrderByIdThunk = createAsyncThunk(
   "editor/getOrderByIdThunk",
-  async (orderId: string, thunkApi) => {
+  async (orderId: string) => {
     const response = await orderApiService.getOrderById(orderId);
-
     return response;
   }
 );
@@ -38,7 +39,10 @@ export const getOrderByIdThunkBuilder = (
 
       state.order = action.payload.data;
       state.generatedPagesMap = generatedPagesMap;
-      state.isGenerationComplete = true;
+
+      const isComplete = isFullStoryGenerationComplete(action.payload.data);
+      state.isGenerating = !isComplete;
+      state.isGenerationComplete = isComplete;
     }
   );
 };
