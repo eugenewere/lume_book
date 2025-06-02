@@ -165,9 +165,9 @@ export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
       onClick={handleProceed}
       variant="solid"
       colorScheme="primary"
-      size="lg"
+      size="sm"
       fullWidth
-      className="bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-600 hover:to-indigo-700"
+      className="text-xs sm:text-sm"
     >
       Continue
     </Button>

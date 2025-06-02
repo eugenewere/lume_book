@@ -1,7 +1,7 @@
 import { FC } from "react";
 import i18next from "i18next";
 import { Carousel } from "../../ui/Carousel";
-import { Button } from "../../ui/Button";
+import { Button, H1, Paragraph } from "../../ui";
 import { ArrowLeft } from "../../ui/icons";
 
 // Import hero images
@@ -44,24 +44,32 @@ export const HeroSection: FC<HeroSectionProps> = ({ onCreateBook }) => {
       {/* Content Overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex items-end">
         <div className="container mx-auto px-4 md:px-6 lg:px-12 text-white max-w-5xl pb-20 sm:pb-24 md:pb-28 lg:pb-32">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-2 md:mb-4">
+          <H1 size="4xl" weight="extrabold" className="mb-2 md:mb-4">
             Make Your Child the Hero <br className="hidden sm:block" />
             <span className="text-primary-200">of Their Store</span>
-          </h1>
-          <p className="text-base sm:text-lg md:text-xl max-w-2xl mb-4 md:mb-8">
+          </H1>
+          <Paragraph size="lg" className="max-w-2xl mb-4 md:mb-8">
             Create and personalize their bedtime story in minutes
-          </p>
+          </Paragraph>
           <Button
             size="lg"
-            className="flex items-center text-sm sm:text-base md:text-lg bg-primary-500 hover:bg-primary-600"
+            className="flex items-center text-sm sm:text-base md:text-lg relative overflow-hidden
+                       bg-gradient-to-r from-primary-700 to-blue-700 
+                       hover:from-primary-600 hover:to-blue-600 
+                       backdrop-blur-sm border border-primary-600/30
+                       shadow-lg shadow-primary-900/50 hover:shadow-primary-800/50
+                       transform hover:scale-105 transition-all duration-300 ease-out
+                       px-8 py-4 rounded-full font-semibold"
             onClick={onCreateBook}
           >
-            Create My Book
+            <span className="relative z-10">Create My Book</span>
             <ArrowLeft
-              className={`h-4 w-4 sm:h-5 sm:w-5 ml-2 rotate-180 ${
+              className={`h-4 w-4 sm:h-5 sm:w-5 ml-2 rotate-180 relative z-10 ${
                 isRtl ? "-rotate-180" : ""
               }`}
             />
+            {/* Subtle glow effect */}
+            <div className="absolute inset-0 bg-gradient-to-r from-primary-400/20 to-blue-400/20 opacity-0 hover:opacity-100 transition-opacity duration-300 rounded-full"></div>
           </Button>
         </div>
       </div>

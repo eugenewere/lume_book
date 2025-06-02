@@ -1,6 +1,6 @@
 import React, { useCallback } from "react";
 import { useSelector } from "react-redux";
-import { Button, Card, CardBody } from "../../ui";
+import { Button, Card, CardBody, H2, Paragraph } from "../../ui";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
 import { BookCreationStep } from "./StoryCreationFlow";
@@ -34,9 +34,9 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
   return (
     <div className="h-full w-full flex flex-col bg-white dark:bg-gray-800">
       <div className="flex-1 overflow-auto p-6 space-y-6">
-        <h2 className="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
+        <H2 size="2xl" weight="bold" variant="default" className="mb-4">
           Sign In Required
-        </h2>
+        </H2>
 
         <div className="mb-6 flex justify-center">
           <div className="h-24 w-24 flex items-center justify-center rounded-full bg-blue-100 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400">
@@ -59,9 +59,9 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
 
         <Card variant="outline">
           <CardBody>
-            <p className="mb-4 text-gray-600 dark:text-gray-300">
+            <Paragraph size="md" variant="muted" className="mb-4">
               To create a personalized book, we need to:
-            </p>
+            </Paragraph>
 
             <ul className="mb-4 space-y-2 text-gray-600 dark:text-gray-300">
               <li className="flex items-start">
@@ -117,10 +117,10 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
               </li>
             </ul>
 
-            <p className="text-gray-600 dark:text-gray-300">
+            <Paragraph size="md" variant="muted">
               Your profile information has been temporarily saved and will be
               restored after you log in.
-            </p>
+            </Paragraph>
           </CardBody>
         </Card>
 
@@ -129,14 +129,18 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
           className="bg-blue-50 dark:bg-blue-900/10 border-blue-200 dark:border-blue-900/30"
         >
           <CardBody>
-            <p className="mb-2 text-sm font-medium text-blue-800 dark:text-blue-300">
+            <Paragraph
+              size="sm"
+              weight="medium"
+              className="mb-2 text-blue-800 dark:text-blue-300"
+            >
               Why do I need to sign in?
-            </p>
-            <p className="text-sm text-blue-700 dark:text-blue-400">
+            </Paragraph>
+            <Paragraph size="sm" className="text-blue-700 dark:text-blue-400">
               We require authentication to ensure the security and privacy of
               your child's information. This also allows you to access your
               personalized books on any device.
-            </p>
+            </Paragraph>
           </CardBody>
         </Card>
       </div>

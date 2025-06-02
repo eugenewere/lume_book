@@ -1,7 +1,7 @@
 import React, { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Lock } from "lucide-react";
-import { Button, Card, CardBody } from "../../ui";
+import { Button, Card, CardBody, H2, H3, Paragraph } from "../../ui";
 import { ROUTES } from "../../../constants/app";
 import { useAppDispatch } from "../../../store";
 import { flowsActions } from "../../../store/flows/flows.actions";
@@ -42,7 +42,14 @@ export const AuthRequiredComponent: React.FC<AuthRequiredComponentProps> = ({
             Back
           </Button>
         )}
-        <h2 className="text-2xl font-bold text-white ml-3">{title}</h2>
+        <H2
+          size="2xl"
+          weight="bold"
+          variant="default"
+          className="text-white ml-3"
+        >
+          {title}
+        </H2>
       </div>
 
       <Card
@@ -54,8 +61,12 @@ export const AuthRequiredComponent: React.FC<AuthRequiredComponentProps> = ({
           <div className="w-16 h-16 rounded-full bg-red-500/20 mb-4 flex items-center justify-center">
             <Lock className="h-8 w-8 text-red-500" />
           </div>
-          <h3 className="text-xl font-bold text-white mb-3">Please Sign In</h3>
-          <p className="text-slate-300 mb-6 max-w-md">{message}</p>
+          <H3 size="xl" weight="bold" variant="default" className="mb-3">
+            Please Sign In
+          </H3>
+          <Paragraph size="md" variant="muted" className="mb-6 max-w-md">
+            {message}
+          </Paragraph>
           <div className="flex gap-4">
             <Button
               variant="outline"

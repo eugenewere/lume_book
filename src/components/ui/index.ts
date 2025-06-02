@@ -9,6 +9,18 @@ export { Select, type SelectProps, type SelectOption } from "./atoms/Select";
 export { TextArea, type TextAreaProps } from "./atoms/TextArea";
 export { Spinner, type SpinnerProps } from "./atoms/Spinner";
 export { Checkbox, type CheckboxProps } from "./atoms/Checkbox";
+export { Image, type ImageProps } from "./atoms/Image";
+export {
+  Heading,
+  H1,
+  H2,
+  H3,
+  H4,
+  H5,
+  H6,
+  type HeadingProps,
+} from "./atoms/Heading";
+export { Text, Paragraph, Span, Small, type TextProps } from "./atoms/Text";
 
 // Molecules
 export {

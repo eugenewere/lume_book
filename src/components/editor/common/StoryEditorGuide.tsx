@@ -10,7 +10,7 @@ interface StepProps {
 const Step: React.FC<StepProps> = ({ number, title, description }) => {
   return (
     <div className="flex flex-col items-center">
-      <div className="flex items-center justify-center w-7 h-7 rounded-full bg-indigo-600 text-white font-bold text-sm">
+      <div className="flex items-center justify-center w-7 h-7 rounded-full bg-primary-600 text-white font-bold text-sm">
         {number}
       </div>
       <h3 className="font-semibold text-center text-gray-800 dark:text-white text-sm mt-3 mb-1">

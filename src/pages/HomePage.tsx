@@ -25,12 +25,6 @@ export const HomePage = () => {
       <Testimonials />
       <PricingTiers />
       <HomeFAQ />
-
-      {/* Gradient transition to footer */}
-      <div
-        className="w-full h-24 bg-gradient-to-b from-zinc-950 via-slate-900 to-black"
-        aria-hidden="true"
-      ></div>
     </>
   );
 };

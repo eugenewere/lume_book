@@ -2,8 +2,8 @@ import React, { useCallback } from "react";
 import { ChildProfile } from "../../../../types/child/child.types";
 import { CheckCircleIcon } from "../../../ui/icons";
 import { Trash2 } from "lucide-react";
-import { Image } from "../../../ui/images/Image";
 import { Card, CardBody, Badge } from "../../../ui";
+import { Image } from "../../../ui/atoms/Image";
 
 interface ProfileCardProps {
   profile: ChildProfile;

@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Card, CardBody } from "../../../ui";
+import { Button, Card, CardBody, H3, Paragraph } from "../../../ui";
 
 interface EmptyStateComponentProps {
   childName: string;
@@ -34,16 +34,16 @@ export const EmptyStateComponent: React.FC<EmptyStateComponentProps> = ({
               <rect x="8" y="6" width="12" height="12" rx="2"></rect>
             </svg>
           </div>
-          <h3 className="text-xl font-bold text-white mb-3">
+          <H3 size="xl" weight="bold" variant="default" className="mb-3">
             More stories coming soon!
-          </h3>
-          <p className="text-slate-300 mb-2">
+          </H3>
+          <Paragraph size="md" variant="muted" className="mb-2">
             We're currently working on new adventures for this category.
-          </p>
-          <p className="text-slate-400 text-sm mb-5">
+          </Paragraph>
+          <Paragraph size="sm" variant="muted" className="mb-5">
             Our team of storytellers and illustrators is creating magical new
             books to inspire {childName}.
-          </p>
+          </Paragraph>
           <Button
             onClick={onReset}
             variant="solid"

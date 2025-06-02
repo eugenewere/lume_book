@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Card, CardBody, Badge } from "../../../ui";
+import { Button, Card, CardBody, Badge, H3, Image } from "../../../ui";
 import { StoryOption } from "../StorySelectionStep";
 import { BookTopicT } from "../../../../models/bookTopic.model";
 
@@ -41,7 +41,8 @@ export const StoryCardComponent: React.FC<StoryCardComponentProps> = ({
       variant="filled"
       isHoverable
       className={`
-        bg-slate-700/30 backdrop-blur-sm border-slate-600/40 hover:border-amber-300/50
+        bg-slate-800/40 backdrop-blur-sm border border-slate-700/50 
+        hover:border-primary-400/50 hover:bg-slate-800/60
         transform transition-all duration-500 hover:scale-[1.02]
         ${
           animateCards ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
@@ -53,41 +54,51 @@ export const StoryCardComponent: React.FC<StoryCardComponentProps> = ({
       }}
       padding="none"
     >
-      <div className="relative">
+      <div className="relative overflow-hidden">
         {/* Story image with decorative elements */}
-        <div className="relative h-44 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-800/80 to-transparent z-10" />
-          <img
+        <div className="relative">
+          <Image
             src={story.coverImage}
             alt={story.title}
-            className="w-full h-full object-cover"
+            aspectRatio="4:3"
+            className="w-full transition-transform duration-300 hover:scale-105"
+            fallback="/placeholder-book.jpg"
           />
+
+          {/* Gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent" />
+
           {/* Category badge */}
-          <div className="absolute top-2 right-2 z-20">
-            <Badge variant="solid" colorScheme="warning" size="sm">
+          <div className="absolute top-3 right-3">
+            <Badge variant="solid" colorScheme="secondary" size="xs">
               {getTopicTitle()}
             </Badge>
           </div>
         </div>
 
         {/* Story content */}
-        <CardBody>
-          <h3 className="text-xl font-bold text-white mb-2 flex items-center">
-            <span className="mr-2 opacity-80">✨</span>
-            {story.title}
-          </h3>
+        <CardBody padding="md">
+          <div className="space-y-3">
+            <H3
+              size="md"
+              weight="semibold"
+              variant="default"
+              className="truncate leading-tight"
+            >
+              {story.title}
+            </H3>
 
-          {/* Select story button */}
-          <Button
-            onClick={() => onStorySelected(story.id)}
-            variant="solid"
-            colorScheme="warning"
-            fullWidth
-            isRound
-            className="bg-gradient-to-r from-amber-400/90 to-amber-500/90 hover:from-amber-300/90 hover:to-amber-400/90 text-slate-800 font-bold transform hover:-translate-y-1 hover:shadow-md"
-          >
-            Choose This Adventure!
-          </Button>
+            <Button
+              onClick={() => onStorySelected(story.id)}
+              variant="solid"
+              colorScheme="secondary"
+              size="sm"
+              fullWidth
+              className="font-medium"
+            >
+              Choose Story
+            </Button>
+          </div>
         </CardBody>
       </div>
     </Card>

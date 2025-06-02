@@ -1,5 +1,5 @@
 import React from "react";
-import { Button } from "../../../../components/ui";
+import { Button, Heading } from "../../../ui";
 import { ChevronLeft } from "lucide-react";
 
 interface HeaderProps {
@@ -21,11 +21,14 @@ export const Header: React.FC<HeaderProps> = ({
           size="sm"
           leftIcon={<ChevronLeft size={20} />}
           aria-label="Go back"
+          className="text-xs sm:text-sm"
         >
           Back
         </Button>
       )}
-      <h1 className="text-xl font-medium text-white">Upload Photo</h1>
+      <Heading as="h1" size="md" className="text-base sm:text-xl">
+        Upload Photo
+      </Heading>
       <div className="w-16"></div> {/* Spacer for balance */}
     </div>
   );

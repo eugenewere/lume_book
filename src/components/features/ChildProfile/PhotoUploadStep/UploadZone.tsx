@@ -1,5 +1,5 @@
 import React, { useRef, ForwardedRef, forwardRef } from "react";
-import { Button, Card, CardBody } from "../../../ui";
+import { Button, Card, CardBody, Heading, Text, Image } from "../../../ui";
 
 interface UploadZoneProps {
   previewUrl?: string;
@@ -43,16 +43,18 @@ export const UploadZone = forwardRef<HTMLInputElement, UploadZoneProps>(
                 d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
               />
             </svg>
-            <h3 className="mb-2 text-xl font-semibold">Upload File</h3>
-            <p className="mb-4 text-center text-gray-400">
+            <Heading as="h3" size="lg" className="mb-2 text-lg sm:text-xl">
+              Upload File
+            </Heading>
+            <Text size="sm" variant="muted" align="center" className="mb-4">
               Accepted file types: JPG, JPEG, and PNG
-            </p>
+            </Text>
 
             {previewUrl ? (
               <div className="w-full max-w-xs">
                 <div className="mb-4 flex flex-col items-center">
                   <div className="h-32 w-32 mb-2 rounded-full overflow-hidden">
-                    <img
+                    <Image
                       src={previewUrl}
                       alt="Uploaded preview"
                       className="h-full w-full object-cover"
@@ -64,7 +66,9 @@ export const UploadZone = forwardRef<HTMLInputElement, UploadZoneProps>(
                       }
                     />
                   </div>
-                  <p className="text-green-500">Photo uploaded successfully!</p>
+                  <Text size="sm" variant="success" className="text-center">
+                    Photo uploaded successfully!
+                  </Text>
                 </div>
                 <div className="flex flex-col gap-2 w-full">
                   <Button
@@ -72,6 +76,8 @@ export const UploadZone = forwardRef<HTMLInputElement, UploadZoneProps>(
                     variant="outline"
                     colorScheme="secondary"
                     onClick={onClearImage}
+                    size="sm"
+                    className="text-xs sm:text-sm"
                   >
                     Upload a different photo
                   </Button>
@@ -95,6 +101,8 @@ export const UploadZone = forwardRef<HTMLInputElement, UploadZoneProps>(
                   colorScheme="primary"
                   disabled={isUploading}
                   isLoading={isUploading}
+                  size="sm"
+                  className="text-xs sm:text-sm"
                   onClick={() => {
                     if (
                       fileInputRef &&
@@ -110,11 +118,15 @@ export const UploadZone = forwardRef<HTMLInputElement, UploadZoneProps>(
               </div>
             )}
 
-            {error && <p className="mt-2 text-red-500">{error}</p>}
+            {error && (
+              <Text size="sm" variant="error" className="mt-2">
+                {error}
+              </Text>
+            )}
 
-            <p className="mt-3 text-center text-gray-400">
+            <Text size="sm" variant="muted" align="center" className="mt-3">
               or drag and drop your image here
-            </p>
+            </Text>
           </div>
         </CardBody>
       </Card>

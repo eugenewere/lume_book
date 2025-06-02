@@ -16,6 +16,16 @@ import { ROUTES } from "../../constants/app";
 import { EditorRouterWrapper } from "./RouterWrapper/EditorRouterWrapper";
 import { EditStoryPage } from "../../pages/EditStoryPage";
 import { FAQPage } from "../../pages/FAQPage";
+import { lazy, Suspense } from "react";
+
+// Conditionally import SandboxPage only in development using lazy loading
+const SandboxPage = import.meta.env.DEV
+  ? lazy(() =>
+      import("../../pages/SandboxPage").then((module) => ({
+        default: module.SandboxPage,
+      }))
+    )
+  : null;
 
 const AppRoutes = () => {
   return (
@@ -42,6 +52,24 @@ const AppRoutes = () => {
         }
       >
         <Route path={ROUTES.HOME} element={<HomePage />} />
+
+        {/* Development-only Sandbox route */}
+        {import.meta.env.DEV && SandboxPage && (
+          <Route
+            path={ROUTES.SANDBOX}
+            element={
+              <Suspense
+                fallback={
+                  <div className="min-h-screen flex items-center justify-center bg-black">
+                    <div className="text-white">Loading Sandbox...</div>
+                  </div>
+                }
+              >
+                <SandboxPage />
+              </Suspense>
+            }
+          />
+        )}
 
         {/* About Us page */}
         <Route path={ROUTES.ABOUT} element={<AboutUsPage />} />

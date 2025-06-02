@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Button } from "../../../ui";
+import { Button, H3 } from "../../../ui";
 import { StoryOption } from "../StorySelectionStep";
 import { BookTopicT } from "../../../../models/bookTopic.model";
 
@@ -64,7 +64,9 @@ export const CategoryFilterComponent: React.FC<
 
   return (
     <div className="mb-8">
-      <h3 className="text-lg font-medium text-white mb-4">Story Categories:</h3>
+      <H3 size="lg" weight="medium" variant="default" className="mb-4">
+        Story Categories:
+      </H3>
       <div className="flex flex-wrap gap-3">
         <Button
           onClick={() => handleCategorySelect("all")}

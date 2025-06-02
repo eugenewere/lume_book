@@ -212,12 +212,6 @@ export const ContactUsPage = () => {
           )}
         </article>
       </main>
-
-      {/* Gradient transition to footer - positioned outside the main container */}
-      <div
-        className="w-full h-24 bg-gradient-to-b from-transparent to-gray-900 dark:to-black"
-        aria-hidden="true"
-      ></div>
     </>
   );
 };

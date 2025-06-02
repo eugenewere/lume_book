@@ -152,6 +152,7 @@ export const ProfileSelector: React.FC<ProfileSelectorProps> = ({
             colorScheme="secondary"
             onClick={handleClearSelection}
             size="sm"
+            className="text-xs sm:text-sm"
           >
             Clear Selection
           </Button>
@@ -162,6 +163,8 @@ export const ProfileSelector: React.FC<ProfileSelectorProps> = ({
           colorScheme="primary"
           disabled={!selectedProfileId}
           onClick={handleConfirmSelection}
+          size="sm"
+          className="text-xs sm:text-sm"
         >
           Use Selected Profile
         </Button>

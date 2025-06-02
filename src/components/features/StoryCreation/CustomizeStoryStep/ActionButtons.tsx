@@ -19,15 +19,6 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({
 }) => {
   return (
     <div className="flex gap-4 justify-center mt-6">
-      <Button
-        variant="outline"
-        colorScheme="secondary"
-        onClick={onBack}
-        disabled={isGenerating}
-        className="min-w-32"
-      >
-        Back
-      </Button>
       {hasGeneratedImages ? (
         <>
           <Button
@@ -35,7 +26,7 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({
             colorScheme="primary"
             onClick={onRegenerate}
             disabled={isGenerating}
-            className="min-w-32"
+            className="min-w-32 text-sm md:text-base"
             isLoading={isGenerating}
             leftIcon={!isGenerating ? <RefreshCw size={16} /> : undefined}
           >
@@ -46,7 +37,7 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({
             colorScheme="warning"
             onClick={onApprove}
             disabled={isGenerating}
-            className="min-w-32 bg-gradient-to-r from-amber-500 to-amber-600"
+            className="min-w-32 bg-gradient-to-r from-amber-500 to-amber-600 text-sm md:text-base"
           >
             Approve Image
           </Button>
@@ -57,7 +48,7 @@ export const ActionButtons: React.FC<ActionButtonsProps> = ({
           colorScheme="warning"
           onClick={onRegenerate}
           disabled={isGenerating}
-          className="min-w-32 bg-gradient-to-r from-amber-500 to-amber-600"
+          className="min-w-32 bg-gradient-to-r from-amber-500 to-amber-600 text-sm md:text-base"
           isLoading={isGenerating}
         >
           {isGenerating ? "Generating..." : "Generate Image"}

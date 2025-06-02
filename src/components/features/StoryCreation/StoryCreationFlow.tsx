@@ -8,7 +8,7 @@ import { StorySelectionStep } from "./StorySelectionStep";
 import { CustomizeStoryStep } from "./CustomizeStoryStep/CustomizeStoryStep";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
 import { StoryPreviewStep } from "./StoryPreviewStep/StoryPreviewStep";
-import { Modal } from "../../ui";
+import { Modal, H2 } from "../../ui";
 import { ROUTES } from "../../../constants/app";
 import { AuthenticationStep } from "./AuthenticationStep";
 import { X } from "lucide-react";
@@ -127,9 +127,14 @@ export const StoryCreationFlow: React.FC = () => {
       <div className="flex flex-col max-h-[90vh] bg-white dark:bg-gray-900 rounded-lg overflow-hidden">
         {/* Header with close button */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex-shrink-0">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 truncate">
+          <H2
+            size="lg"
+            weight="semibold"
+            variant="default"
+            className="truncate"
+          >
             {getStepTitle(currentStep || BookCreationStep.CHILD_PROFILE)}
-          </h2>
+          </H2>
           <Button
             variant="ghost"
             size="sm"

@@ -344,6 +344,8 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
                       colorScheme="primary"
                       isLoading={isSubmitting}
                       disabled={isSubmitting}
+                      size="sm"
+                      className="text-xs sm:text-sm"
                     >
                       {childProfile?._id ? "Update Profile" : "Create Profile"}
                     </Button>

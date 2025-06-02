@@ -8,6 +8,8 @@ import { editorSelectors } from "../../../../store/editor/editor.selectors";
 import StoryPreviewList from "./StoryPreviewList/StoryPreviewList";
 import { GeneratedPageMap } from "../../../../store/editor/editor.types";
 import { Card, CardBody, Button } from "../../../ui";
+import { Text, Span } from "../../../ui/atoms/Text/Text";
+import { Heading } from "../../../ui/atoms/Heading/Heading";
 
 interface StoryContentProps {
   generatedPagesMap: GeneratedPageMap;
@@ -55,13 +57,18 @@ export const StoryContent: React.FC<StoryContentProps> = ({
               <Lock className="h-4 w-4 text-amber-600 dark:text-amber-300" />
             </div>
             <div>
-              <p className="text-amber-800 dark:text-amber-200 font-medium text-sm">
+              <Text
+                as="p"
+                className="text-amber-800 dark:text-amber-200 font-medium text-sm"
+                weight="medium"
+                size="sm"
+              >
                 Preview Mode
-                <span className="hidden sm:inline">
+                <Span className="hidden sm:inline">
                   {" "}
                   - Unlock to access the full story
-                </span>
-              </p>
+                </Span>
+              </Text>
             </div>
           </div>
           <Button
@@ -85,9 +92,14 @@ export const StoryContent: React.FC<StoryContentProps> = ({
         <>
           <div className="flex items-center justify-center my-8">
             <div className="h-px bg-gray-200 dark:bg-gray-700 w-1/3"></div>
-            <div className="mx-4 text-gray-400 dark:text-gray-500 text-sm font-medium">
+            <Text
+              as="div"
+              className="mx-4 text-gray-400 dark:text-gray-500 text-[10px] sm:text-xs font-medium"
+              size="xs"
+              weight="medium"
+            >
               Locked Content
-            </div>
+            </Text>
             <div className="h-px bg-gray-200 dark:bg-gray-700 w-1/3"></div>
           </div>
 
@@ -108,12 +120,21 @@ export const StoryContent: React.FC<StoryContentProps> = ({
                     </div>
                     <CardBody className="h-40 bg-gradient-to-r from-gray-200 to-gray-100 dark:from-gray-700 dark:to-gray-800 flex items-center justify-center">
                       <div className="text-center">
-                        <h3 className="text-lg font-semibold text-gray-400 dark:text-gray-500 mb-1">
+                        <Heading
+                          as="h3"
+                          className="text-lg font-semibold text-gray-400 dark:text-gray-500 mb-1"
+                          size="md"
+                          weight="semibold"
+                        >
                           Page {pageNum}
-                        </h3>
-                        <p className="text-gray-400 dark:text-gray-500 text-sm">
+                        </Heading>
+                        <Text
+                          as="p"
+                          className="text-gray-400 dark:text-gray-500 text-sm"
+                          size="sm"
+                        >
                           Unlock to reveal more of the story
-                        </p>
+                        </Text>
                       </div>
                     </CardBody>
                   </Card>

@@ -7,11 +7,11 @@ import {
   EditorError,
   EditorNoOrder,
   OrderInfoBar,
-  BookInfo,
   EditorFooter,
   StoryEditorGuide,
   GenerationStatus,
   BookPreview,
+  EditBookInfo,
 } from "../components/editor";
 import { EditableStoryContent } from "../components/editor";
 import { editorActions } from "../store/editor/editor.actions";
@@ -39,6 +39,8 @@ export const EditStoryPage: React.FC = () => {
   const isGenerationComplete = useSelector(
     editorSelectors.isGenerationComplete
   );
+
+  console.log("generatedPagesMap", generatedPagesMap);
 
   // Initialize socket for full image generation
   useSocketImage({
@@ -95,7 +97,7 @@ export const EditStoryPage: React.FC = () => {
       />
       <OrderInfoBar orderId={order._id} />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
-        <BookInfo />
+        <EditBookInfo />
         <div className="my-8">
           <StoryEditorGuide />
         </div>

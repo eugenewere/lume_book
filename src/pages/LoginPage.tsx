@@ -1,6 +1,11 @@
 import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
-import { GoogleIcon, ArrowLeft } from "../components/ui/icons";
+import {
+  GoogleIcon,
+  ArrowLeft,
+  ShieldCheck,
+  CheckIcon,
+} from "../components/ui/icons";
 import { Card, CardBody, Button } from "../components/ui";
 import { getBaseURl } from "../utils/api.utils";
 import { useSelector } from "react-redux";
@@ -90,40 +95,59 @@ export const LoginPage = () => {
       />
 
       <div
-        className="flex min-h-screen flex-col items-center justify-center bg-black px-4 py-8 sm:px-6"
+        className="flex min-h-screen flex-col items-center justify-center bg-gray-50 dark:bg-gray-900 px-4 py-8 sm:px-6"
         lang="en"
       >
-        <header>
-          <div className="absolute left-4 top-4 z-10 text-white">
-            <Link
-              to="/"
-              className="flex items-center"
-              aria-label="Back to homepage"
-            >
-              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-              <span className="ml-1">Back</span>
-            </Link>
-          </div>
+        {/* Back Button */}
+        <header className="absolute left-4 top-4 z-10">
+          <Link
+            to="/"
+            className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200"
+            aria-label="Back to homepage"
+          >
+            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+            <span className="text-sm font-medium">Back to home</span>
+          </Link>
         </header>
 
+        {/* Main Content */}
         <main className="w-full max-w-md">
           <Card variant="elevated" shadow="lg" padding="none">
             <CardBody padding="lg">
-              <h1 className="mb-4 text-center text-xl font-bold text-gray-900 sm:mb-6 sm:text-2xl">
-                Continue to Whimsy-AI
-              </h1>
+              {/* Header */}
+              <div className="text-center mb-8">
+                <div className="mb-4 flex justify-center">
+                  <div className="rounded-full bg-primary-100 dark:bg-primary-900 p-3">
+                    <CheckIcon
+                      className="h-8 w-8 text-primary-600 dark:text-primary-400"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+                <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                  Welcome to Whimsy-AI
+                </h1>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Create magical stories with AI-powered illustrations
+                </p>
+              </div>
 
+              {/* Error Message */}
               {error && (
                 <div
-                  className="mb-4 rounded-md bg-red-50 p-3 text-sm text-red-600"
+                  className="mb-6 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 p-4 text-sm text-red-700 dark:text-red-400"
                   role="alert"
                 >
-                  {error}
+                  <div className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-red-500" />
+                    {error}
+                  </div>
                 </div>
               )}
 
               {!showOTPVerification ? (
                 <>
+                  {/* Social Login */}
                   <div className="mb-6">
                     <Button
                       variant="outline"
@@ -133,43 +157,73 @@ export const LoginPage = () => {
                       onClick={handleSocialLogin}
                       isLoading={isLoading}
                       aria-label="Sign in with Google"
-                      className="justify-center gap-3"
+                      className="justify-center"
                     >
                       Continue with Google
                     </Button>
                   </div>
 
+                  {/* Divider */}
                   <div className="relative mb-6">
                     <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-gray-200"></div>
+                      <div className="w-full border-t border-gray-300 dark:border-gray-600"></div>
                     </div>
                     <div className="relative flex justify-center text-sm">
-                      <span className="bg-white px-6 py-1 text-gray-400 font-medium tracking-wide">
-                        or
+                      <span className="bg-white dark:bg-gray-800 px-4 text-gray-500 dark:text-gray-400">
+                        or continue with email
                       </span>
                     </div>
                   </div>
 
+                  {/* Manual Login Form */}
                   <ManualSignUpForm
                     isLoading={isLoading}
                     onLoginSuccess={handleLoginSuccess}
                   />
+
+                  {/* Trust Indicators */}
+                  <div className="mt-8 flex items-center justify-center gap-6 text-xs text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center gap-1">
+                      <ShieldCheck className="h-3 w-3" />
+                      <span>Secure</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <CheckIcon className="h-3 w-3" />
+                      <span>Fast</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <CheckIcon className="h-3 w-3" />
+                      <span>AI-Powered</span>
+                    </div>
+                  </div>
                 </>
               ) : (
                 <>
                   {userId && (
-                    <div className="mt-2">
+                    <div className="space-y-6">
+                      {/* Back Button */}
                       <Button
-                        variant="link"
-                        colorScheme="primary"
+                        variant="ghost"
+                        colorScheme="neutral"
                         size="sm"
                         leftIcon={<ArrowLeft className="h-4 w-4" />}
                         onClick={handleBackToLogin}
-                        className="mb-4 p-0"
+                        className="p-0 h-auto text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"
                       >
                         Back to login
                       </Button>
 
+                      {/* OTP Header */}
+                      <div className="text-center">
+                        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                          Verify your account
+                        </h2>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">
+                          We've sent a verification code to your device
+                        </p>
+                      </div>
+
+                      {/* OTP Form */}
                       <OTPVerificationForm
                         userId={userId}
                         isLoading={isLoading}
@@ -183,6 +237,13 @@ export const LoginPage = () => {
               )}
             </CardBody>
           </Card>
+
+          {/* Footer */}
+          <div className="mt-6 text-center">
+            <p className="text-xs text-gray-500 dark:text-gray-400">
+              Protected by industry-standard encryption
+            </p>
+          </div>
         </main>
       </div>
     </>

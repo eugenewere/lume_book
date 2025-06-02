@@ -5,6 +5,7 @@ import { BookCarousel } from "../BookCatalog/BookCarousel";
 import { Gender as UIGender } from "../BookCatalog/types";
 import { BookCatalogue } from "../../../models/bookCatalogue.model";
 import { ArrowRight } from "../../ui/icons";
+import { H2 } from "../../ui";
 import { appConfigSelectors } from "../../../store/appConfig/appConfig.selectors";
 import { BookCategoryEnum } from "../../../enums/server.enum";
 
@@ -49,9 +50,9 @@ const BookTopics: FC = () => {
         {filteredTopics.map((topic) => (
           <div key={topic._id} className="mb-12">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+              <H2 size="xl" weight="extrabold" variant="default">
                 {topic.title}
-              </h2>
+              </H2>
               <Link
                 to={`/books?category=${topic.category}`}
                 className="text-primary-200 hover:text-primary-300 dark:hover:text-primary-100 font-medium flex items-center transition-colors"

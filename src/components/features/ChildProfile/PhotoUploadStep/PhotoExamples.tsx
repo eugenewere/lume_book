@@ -1,4 +1,5 @@
 import React from "react";
+import { Heading, Text, Image } from "../../../ui";
 
 // Import good and bad example images
 import goodExample1 from "../../../../assets/images/examples/good/1.png";
@@ -29,11 +30,13 @@ export const PhotoExamples: React.FC = () => {
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
             <polyline points="22 4 12 14.01 9 11.01"></polyline>
           </svg>
-          <h3 className="text-lg font-medium">Good Photo Examples</h3>
+          <Heading as="h3" size="md" className="text-sm sm:text-lg">
+            Good Photo Examples
+          </Heading>
         </div>
-        <p className="mb-3 text-gray-300 text-sm">
+        <Text size="sm" variant="default" className="mb-3 text-xs sm:text-sm">
           We need a close-up selfie of one person, facing the camera and smiling
-        </p>
+        </Text>
         <div className="grid grid-cols-2 gap-2">
           {[
             { src: goodExample1, alt: "Good example 1" },
@@ -45,9 +48,10 @@ export const PhotoExamples: React.FC = () => {
               key={`good-${index}`}
               className="aspect-square overflow-hidden rounded-md bg-gray-600"
             >
-              <img
+              <Image
                 src={image.src}
                 alt={image.alt}
+                aspectRatio="1:1"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -72,12 +76,14 @@ export const PhotoExamples: React.FC = () => {
             <line x1="15" y1="9" x2="9" y2="15"></line>
             <line x1="9" y1="9" x2="15" y2="15"></line>
           </svg>
-          <h3 className="text-lg font-medium">Bad Photo Examples</h3>
+          <Heading as="h3" size="md" className="text-sm sm:text-lg">
+            Bad Photo Examples
+          </Heading>
         </div>
-        <p className="mb-3 text-gray-300 text-sm">
+        <Text size="sm" variant="default" className="mb-3 text-xs sm:text-sm">
           Group photos, face covered (sunglasses/mask), animals, badly visible
           face, full-body shots
-        </p>
+        </Text>
         <div className="grid grid-cols-2 gap-2">
           {[
             { src: badExample1, alt: "Bad example 1" },
@@ -89,9 +95,10 @@ export const PhotoExamples: React.FC = () => {
               key={`bad-${index}`}
               className="aspect-square overflow-hidden rounded-md bg-gray-600"
             >
-              <img
+              <Image
                 src={image.src}
                 alt={image.alt}
+                aspectRatio="1:1"
                 className="w-full h-full object-cover"
               />
             </div>

@@ -11,7 +11,7 @@ export const GlobalLoader = () => {
     <Modal isOpen={isLoading} onClose={() => {}} closeOnOverlayClick={false}>
       <ModalOverlay className="bg-black bg-opacity-50" />
       <ModalContent
-        className="bg-transparent shadow-none max-w-fit"
+        className="!bg-transparent !shadow-none !border-none absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-auto h-auto max-w-none"
         aria-label="Loading"
         role="alert"
       >

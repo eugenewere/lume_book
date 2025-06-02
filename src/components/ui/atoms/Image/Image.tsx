@@ -1,5 +1,11 @@
-import { forwardRef, ImgHTMLAttributes, useState, useEffect } from "react";
-import { cn } from "../../../utils/cn";
+import {
+  forwardRef,
+  ImgHTMLAttributes,
+  useState,
+  useEffect,
+  useRef,
+} from "react";
+import { cn } from "../../../../utils/cn";
 
 export interface ImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   fallback?: string;
@@ -11,16 +17,29 @@ export interface ImageProps extends ImgHTMLAttributes<HTMLImageElement> {
  */
 export const Image = forwardRef<HTMLImageElement, ImageProps>(
   ({ className, fallback, aspectRatio, alt = "", ...props }, ref) => {
-    const [loaded, setLoaded] = useState(false);
     const [error, setError] = useState(false);
+    const imgRef = useRef<HTMLImageElement>(null);
+
+    // Combine refs
+    const combinedRef = (node: HTMLImageElement) => {
+      imgRef.current = node;
+      if (typeof ref === "function") {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    };
 
     useEffect(() => {
-      // Reset states when src changes
+      // Reset error state when src changes
       if (props.src) {
-        setLoaded(false);
         setError(false);
       }
     }, [props.src]);
+
+    const handleError = () => {
+      setError(true);
+    };
 
     const aspectRatioClass = {
       "1:1": "aspect-square",
@@ -39,18 +58,11 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(
       >
         {!error ? (
           <img
-            ref={ref}
-            className={cn(
-              "h-full w-full object-cover transition-opacity",
-              !loaded && "opacity-0"
-            )}
+            ref={combinedRef}
+            className="h-full w-full object-cover"
             loading="lazy"
             decoding="async"
-            onLoad={() => setLoaded(true)}
-            onError={() => {
-              setError(true);
-              setLoaded(true);
-            }}
+            onError={handleError}
             alt={alt}
             {...props}
           />
@@ -73,3 +85,5 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(
     );
   }
 );
+
+Image.displayName = "Image";

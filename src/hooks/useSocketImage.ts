@@ -31,7 +31,6 @@ export const useSocketImage = ({
   const [socketMessage, setSocketMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    // Reset generation status when component mounts
     dispatch(
       editorActions.setGenerationStatus({
         isGenerating: false,

@@ -1,5 +1,5 @@
 import { FC, useCallback } from "react";
-import { Card, Badge } from "../../ui";
+import { Card, Badge, H3 } from "../../ui";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { useAppDispatch } from "../../../store";
 import { BookCatalogue } from "../../../models/bookCatalogue.model";
@@ -59,9 +59,14 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
           )}
         </div>
         <div className="px-3 pb-3">
-          <h3 className="text-sm sm:text-base md:text-lg font-bold text-white mb-1 truncate">
+          <H3
+            size="sm"
+            weight="bold"
+            variant="default"
+            className="mb-1 truncate"
+          >
             {bookCatalogue.title}
-          </h3>
+          </H3>
           <div className="flex">
             <span className="text-amber-400 font-semibold text-xs uppercase">
               TEACHES {category.toUpperCase()}

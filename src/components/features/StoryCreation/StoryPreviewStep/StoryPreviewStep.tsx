@@ -1,9 +1,9 @@
+import React, { useMemo } from "react";
 import { useSelector } from "react-redux";
+import { Button, Card, CardBody, Badge, H2, H3, Paragraph } from "../../../ui";
 import { appConfigSelectors } from "../../../../store/appConfig/appConfig.selectors";
-import { useMemo } from "react";
-import { Button, Card, CardBody, Badge } from "../../../ui";
-import { BookCreationStep } from "../StoryCreationFlow";
 import { flowsSelectors } from "../../../../store/flows/flows.selectors";
+import { BookCreationStep } from "../StoryCreationFlow";
 
 interface StoryPreviewStepProps {
   handleStepNavigation: (step: BookCreationStep) => void;
@@ -39,9 +39,15 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
     <div className="flex flex-col w-full h-full">
       <div className="flex-1 px-4 py-6 md:px-8 md:py-8 rounded-lg max-w-5xl mx-auto overflow-auto">
         {/* Book Title Header */}
-        <h2 className="text-xl md:text-2xl font-bold text-center mb-6 text-gray-100">
+        <H2
+          size="xl"
+          weight="bold"
+          align="center"
+          variant="default"
+          className="mb-6 text-gray-100"
+        >
           {selectedStoryCatalogue.title}
-        </h2>
+        </H2>
 
         {/* Book Preview Section */}
         <div className="flex flex-col md:flex-row gap-6 mb-8">
@@ -77,36 +83,51 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
           <div className="md:w-2/3 flex flex-col">
             <Card variant="filled" className="mb-4 bg-gray-800 border-gray-700">
               <CardBody>
-                <h3 className="text-lg font-semibold mb-2 text-gray-200">
+                <H3
+                  size="lg"
+                  weight="semibold"
+                  variant="default"
+                  className="mb-2 text-gray-200"
+                >
                   Description
-                </h3>
-                <p className="text-gray-300 text-sm md:text-base">
+                </H3>
+                <Paragraph size="sm" className="text-gray-300 md:text-base">
                   {selectedStoryCatalogue.description}
-                </p>
+                </Paragraph>
               </CardBody>
             </Card>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Card variant="filled" className="bg-gray-800 border-gray-700">
                 <CardBody>
-                  <h3 className="text-md font-semibold mb-2 text-gray-200">
+                  <H3
+                    size="md"
+                    weight="semibold"
+                    variant="default"
+                    className="mb-2 text-gray-200"
+                  >
                     Age Group
-                  </h3>
-                  <p className="text-gray-300 text-sm md:text-base">
+                  </H3>
+                  <Paragraph size="sm" className="text-gray-300 md:text-base">
                     {selectedStoryCatalogue.ageGroup?.length > 0
                       ? `Ages ${Math.min(
                           ...selectedStoryCatalogue.ageGroup
                         )}-${Math.max(...selectedStoryCatalogue.ageGroup)}`
                       : "For all ages"}
-                  </p>
+                  </Paragraph>
                 </CardBody>
               </Card>
 
               <Card variant="filled" className="bg-gray-800 border-gray-700">
                 <CardBody>
-                  <h3 className="text-md font-semibold mb-2 text-gray-200">
+                  <H3
+                    size="md"
+                    weight="semibold"
+                    variant="default"
+                    className="mb-2 text-gray-200"
+                  >
                     Gender
-                  </h3>
+                  </H3>
                   <div className="flex flex-wrap gap-2">
                     {selectedStoryCatalogue.gender?.map((gender, index) => (
                       <Badge
@@ -130,9 +151,14 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
                   className="mt-4 bg-gray-800 border-gray-700"
                 >
                   <CardBody>
-                    <h3 className="text-md font-semibold mb-2 text-gray-200">
+                    <H3
+                      size="md"
+                      weight="semibold"
+                      variant="default"
+                      className="mb-2 text-gray-200"
+                    >
                       Categories
-                    </h3>
+                    </H3>
                     <div className="flex flex-wrap gap-2">
                       {selectedStoryCatalogue.category.map(
                         (category, index) => (
@@ -155,33 +181,33 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
 
         {/* Story Highlights Section - Optional */}
         {/* <div className="mb-8 px-4 py-5 bg-gray-800 rounded-lg shadow-md border border-gray-700">
-          <h3 className="text-lg font-semibold mb-4 text-center text-gray-200">
+          <H3 size="lg" weight="semibold" align="center" variant="default" className="mb-4 text-gray-200">
             Why This Story?
-          </h3>
+          </H3>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <div className="flex flex-col items-center p-4 bg-gray-700 rounded-lg">
               <div className="w-10 h-10 rounded-full bg-blue-900 flex items-center justify-center mb-2">
                 <span className="text-blue-100 font-bold">1</span>
               </div>
-              <p className="text-center text-sm text-gray-300">
+              <Paragraph size="sm" align="center" className="text-gray-300">
                 Personalized for your child
-              </p>
+              </Paragraph>
             </div>
             <div className="flex flex-col items-center p-4 bg-gray-700 rounded-lg">
               <div className="w-10 h-10 rounded-full bg-blue-900 flex items-center justify-center mb-2">
                 <span className="text-blue-100 font-bold">2</span>
               </div>
-              <p className="text-center text-sm text-gray-300">
+              <Paragraph size="sm" align="center" className="text-gray-300">
                 Beautiful AI-generated illustrations
-              </p>
+              </Paragraph>
             </div>
             <div className="flex flex-col items-center p-4 bg-gray-700 rounded-lg">
               <div className="w-10 h-10 rounded-full bg-blue-900 flex items-center justify-center mb-2">
                 <span className="text-blue-100 font-bold">3</span>
               </div>
-              <p className="text-center text-sm text-gray-300">
+              <Paragraph size="sm" align="center" className="text-gray-300">
                 Engaging storyline with learning opportunities
-              </p>
+              </Paragraph>
             </div>
           </div>
         </div> */}
@@ -194,16 +220,16 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
           variant="outline"
           colorScheme="secondary"
           size="lg"
-          className="w-full md:w-auto"
+          className="w-full md:w-auto text-sm md:text-lg"
         >
-          Select Another Story
+          Select Another
         </Button>
         <Button
           onClick={handleContinue}
           variant="solid"
           colorScheme="primary"
           size="lg"
-          className="w-full md:w-auto"
+          className="w-full md:w-auto text-sm md:text-lg"
         >
           Continue to Customization
         </Button>

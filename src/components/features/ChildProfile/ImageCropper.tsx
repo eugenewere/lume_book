@@ -93,10 +93,27 @@ const ImageCropper: React.FC<ImageCropperProps> = ({
   onCancel,
   isLoading = false,
 }) => {
-  // Cropping states
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
+
+  // Test if the image can load
+  React.useEffect(() => {
+    if (imageSrc) {
+      const img = new Image();
+      img.onload = () => {
+        setImageLoaded(true);
+        setImageError(false);
+      };
+      img.onerror = (error) => {
+        setImageError(true);
+        setImageLoaded(false);
+      };
+      img.src = imageSrc;
+    }
+  }, [imageSrc]);
 
   // Crop complete callback
   const handleCropComplete = useCallback(
@@ -142,18 +159,47 @@ const ImageCropper: React.FC<ImageCropperProps> = ({
 
       <div className="flex-1 w-full overflow-hidden flex flex-col">
         {/* Cropper container */}
-        <div className="relative flex-1 w-full">
-          <Cropper
-            image={imageSrc}
-            crop={crop}
-            zoom={zoom}
-            aspect={1}
-            cropShape="round"
-            showGrid={false}
-            onCropChange={setCrop}
-            onZoomChange={setZoom}
-            onCropComplete={handleCropComplete}
-          />
+        <div className="relative flex-1 w-full min-h-[400px]">
+          {imageError ? (
+            <div className="absolute inset-0 flex items-center justify-center bg-red-100 text-red-800 p-4">
+              <div className="text-center">
+                <p className="mb-2">Failed to load image</p>
+                <p className="text-sm">Please try a different image</p>
+                <Button onClick={onCancel} className="mt-4">
+                  Go Back
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <>
+              <Cropper
+                image={imageSrc}
+                crop={crop}
+                zoom={zoom}
+                aspect={1}
+                cropShape="round"
+                showGrid={false}
+                onCropChange={setCrop}
+                onZoomChange={setZoom}
+                onCropComplete={handleCropComplete}
+                style={{
+                  containerStyle: {
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    backgroundColor: "#1e2635",
+                  },
+                }}
+              />
+              {!imageLoaded && (
+                <div className="absolute inset-0 flex items-center justify-center bg-gray-800 text-white">
+                  Loading image...
+                </div>
+              )}
+            </>
+          )}
         </div>
 
         {/* Controls */}
