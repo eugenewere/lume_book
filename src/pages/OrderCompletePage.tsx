@@ -5,7 +5,15 @@ import { useSelector } from "react-redux";
 import { editorSelectors } from "../store/editor/editor.selectors";
 import { useAppDispatch } from "../store";
 import { editorActions } from "../store/editor/editor.actions";
-import { Card, CardBody, Button } from "../components/ui";
+import {
+  Card,
+  CardBody,
+  Button,
+  H1,
+  Paragraph,
+  Text,
+  Span,
+} from "../components/ui";
 
 export const OrderCompletePage: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -32,7 +40,7 @@ export const OrderCompletePage: React.FC = () => {
         <link rel="canonical" href="/order-complete" />
       </Helmet>
 
-      <div className="min-h-screen bg-gradient-to-b from-white via-white to-gray-900 dark:from-gray-800 dark:via-gray-800 dark:to-black pt-12 pb-32">
+      <div className="min-h-screen bg-gradient-to-b from-white via-white to-transparent dark:from-gray-800 dark:via-gray-800 dark:to-transparent pt-12 pb-32">
         <div className="container mx-auto px-4 text-center">
           <Card variant="elevated" className="max-w-md mx-auto">
             <CardBody className="p-8">
@@ -42,7 +50,7 @@ export const OrderCompletePage: React.FC = () => {
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
                   fill="currentColor"
-                  className="w-16 h-16 mx-auto text-purple-600"
+                  className="w-16 h-16 mx-auto text-primary-600"
                 >
                   <path
                     fillRule="evenodd"
@@ -76,27 +84,39 @@ export const OrderCompletePage: React.FC = () => {
                 </svg>
               </div>
 
-              <h1 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
+              <H1
+                size="2xl"
+                weight="bold"
+                align="center"
+                className="mb-4 text-gray-900 dark:text-white"
+              >
                 Your Book is Ready!
-              </h1>
+              </H1>
 
-              <div className="mb-8 text-gray-700 dark:text-gray-300">
-                <p className="mb-4">
+              <div className="mb-8">
+                <Paragraph className="mb-4 text-gray-700 dark:text-gray-300">
                   Thank you for creating your personalized children's book!
                   We've sent the PDF to your email.
-                </p>
-                <p>
-                  Order #<span className="font-medium">{order?._id}</span> has
-                  been confirmed.
-                </p>
+                </Paragraph>
+                <Paragraph className="text-gray-700 dark:text-gray-300">
+                  Order #<Span weight="medium">{order?._id}</Span> has been
+                  confirmed.
+                </Paragraph>
               </div>
 
-              <div className="mb-8 p-4 bg-gray-100 dark:bg-gray-700 rounded-md text-gray-700 dark:text-gray-300">
-                <p className="mb-2 font-medium">What happens next?</p>
+              <div className="mb-8 p-4 bg-gray-100 dark:bg-gray-700 rounded-md">
+                <Paragraph
+                  weight="medium"
+                  className="mb-2 text-gray-700 dark:text-gray-300"
+                >
+                  What happens next?
+                </Paragraph>
                 <ul className="text-left list-disc list-inside">
-                  <li>Check your email for the PDF download link</li>
-                  <li>The book will arrive within a few minutes</li>
-                  <li>Need help? Contact our support team</li>
+                  <Text as="div" className="text-gray-700 dark:text-gray-300">
+                    <li>Check your email for the PDF download link</li>
+                    <li>The book will arrive within a few minutes</li>
+                    <li>Need help? Contact our support team</li>
+                  </Text>
                 </ul>
               </div>
 
@@ -106,7 +126,7 @@ export const OrderCompletePage: React.FC = () => {
                   variant="solid"
                   colorScheme="primary"
                   fullWidth
-                  className="bg-purple-600 hover:bg-purple-700"
+                  className="bg-primary-600 hover:bg-primary-700"
                 >
                   Create Another Book
                 </Button>
@@ -114,16 +134,16 @@ export const OrderCompletePage: React.FC = () => {
             </CardBody>
           </Card>
 
-          <div className="mt-8 text-gray-600 dark:text-gray-400">
-            <p>
+          <div className="mt-8">
+            <Paragraph className="text-gray-600 dark:text-gray-400">
               Questions? Contact us at{" "}
               <a
                 href="mailto:support@whimsy-ai.com"
-                className="text-purple-600 hover:underline"
+                className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 hover:underline"
               >
                 Support@whimsy-ai.com
               </a>
-            </p>
+            </Paragraph>
           </div>
         </div>
       </div>
