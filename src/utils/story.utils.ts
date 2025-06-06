@@ -32,7 +32,6 @@ export const formatGeneratedPageToSocketPage = (
     ...page,
     message,
     status,
-    isLastPage: page.pageNumber === totalPageCount,
   };
 };
 
