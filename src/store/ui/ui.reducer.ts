@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { UIState, Toast } from "./ui.state";
 
 const initialState: UIState = {
-  theme: "system",
+  theme: "dark",
   isNavMenuOpen: false,
   isSidebarOpen: false,
   toasts: [],
