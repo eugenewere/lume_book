@@ -19,7 +19,7 @@ export const BookCarousel: FC<BookCarouselProps> = ({
   className,
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(4);
+  const [visibleCount, setVisibleCount] = useState(1); // Start with 1 to prevent layout issues
   const autoSlideTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Calculate how many books to show based on responsive design
@@ -49,6 +49,7 @@ export const BookCarousel: FC<BookCarouselProps> = ({
   }, []);
 
   const maxIndex = Math.max(0, topic.books.length - visibleCount);
+  const showNavigation = topic.books.length > visibleCount;
 
   // Reset the auto slide timer
   const resetAutoSlideTimer = () => {
@@ -119,9 +120,9 @@ export const BookCarousel: FC<BookCarouselProps> = ({
   }
 
   return (
-    <div className={cn("relative", className)}>
+    <div className={cn("relative group", className)}>
       {/* The carousel */}
-      <div className="overflow-hidden px-2">
+      <div className="overflow-hidden px-12">
         <div
           className="flex transition-transform duration-500 ease-out"
           style={{
@@ -141,30 +142,53 @@ export const BookCarousel: FC<BookCarouselProps> = ({
       </div>
 
       {/* Navigation arrows */}
-      <div className="absolute inset-0 flex items-center justify-between pointer-events-none">
-        <Button
-          onClick={prev}
-          disabled={activeIndex === 0}
-          variant="solid"
-          size="sm"
-          colorScheme="neutral"
-          isRound
-          leftIcon={<ChevronLeft />}
-          className="bg-white/80 hover:bg-white text-gray-800 shadow-md pointer-events-auto ml-2"
-          aria-label="Previous books"
-        />
-        <Button
-          onClick={next}
-          disabled={activeIndex >= maxIndex}
-          variant="solid"
-          size="sm"
-          colorScheme="neutral"
-          isRound
-          leftIcon={<ChevronRight />}
-          className="bg-white/80 hover:bg-white text-gray-800 shadow-md pointer-events-auto mr-2"
-          aria-label="Next books"
-        />
-      </div>
+      {showNavigation && (
+        <>
+          {/* Previous Button */}
+          <Button
+            onClick={prev}
+            disabled={activeIndex === 0}
+            variant="solid"
+            size="sm"
+            colorScheme="neutral"
+            isRound
+            className={cn(
+              "absolute left-2 top-1/2 -translate-y-1/2 z-10",
+              "bg-white/90 hover:bg-white text-gray-800 shadow-lg",
+              "transition-all duration-300",
+              "opacity-70 hover:opacity-100",
+              activeIndex === 0
+                ? "opacity-30 cursor-not-allowed"
+                : "opacity-70 hover:opacity-100"
+            )}
+            aria-label="Previous books"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </Button>
+
+          {/* Next Button */}
+          <Button
+            onClick={next}
+            disabled={activeIndex >= maxIndex}
+            variant="solid"
+            size="sm"
+            colorScheme="neutral"
+            isRound
+            className={cn(
+              "absolute right-2 top-1/2 -translate-y-1/2 z-10",
+              "bg-white/90 hover:bg-white text-gray-800 shadow-lg",
+              "transition-all duration-300",
+              "opacity-70 hover:opacity-100",
+              activeIndex >= maxIndex
+                ? "opacity-30 cursor-not-allowed"
+                : "opacity-70 hover:opacity-100"
+            )}
+            aria-label="Next books"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </Button>
+        </>
+      )}
     </div>
   );
 };

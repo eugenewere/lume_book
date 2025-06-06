@@ -1,5 +1,6 @@
 import { BookCreationStep } from "../../components/features/StoryCreation/StoryCreationFlow";
 import { ChildProfile } from "../../types/child/child.types";
+import { PricingTier } from "../../models/countryPricing.model";
 
 export interface FlowsState {
   bookCreation: BookCreationFlowState;
@@ -10,4 +11,5 @@ export interface BookCreationFlowState {
   selectedStoryId: number | null;
   currentStep?: BookCreationStep;
   childProfile?: ChildProfile;
+  selectedPricingTier?: PricingTier;
 }

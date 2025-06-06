@@ -4,9 +4,9 @@ import { Helmet } from "react-helmet-async";
 import { Card, CardBody } from "../components/ui";
 
 // Import images
-import TeamMember1 from "../assets/images/hero/1.png";
-import TeamMember2 from "../assets/images/hero/2.png";
-import TeamMember3 from "../assets/images/hero/3.png";
+import TeamMember1 from "../assets/images/hero/1-ke.png";
+import TeamMember2 from "../assets/images/hero/2-ke.png";
+import TeamMember3 from "../assets/images/hero/3-ke.png";
 
 export const AboutUsPage = () => {
   const { t, i18n } = useTranslation("about");

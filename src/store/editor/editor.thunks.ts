@@ -7,8 +7,6 @@ export const generatePartialStoryThunk = createAsyncThunk(
   "editor/generatePartialStory",
   async (request: GeneratePartialStoryWithAvatarRequest, { dispatch }) => {
     try {
-      dispatch(editorActions.setError(null));
-
       const response = await storiesApiService.generatePartialStoryWithAvatar(
         request
       );
@@ -19,11 +17,6 @@ export const generatePartialStoryThunk = createAsyncThunk(
 
       return response;
     } catch (error) {
-      dispatch(
-        editorActions.setError(
-          error instanceof Error ? error.message : "Failed to generate story"
-        )
-      );
       throw error;
     }
   }

@@ -3,7 +3,6 @@ import { useSelector } from "react-redux";
 import { editorSelectors } from "../store/editor/editor.selectors";
 import { MetaTags } from "../components/seo/MetaTags";
 import {
-  EditorError,
   EditorNoOrder,
   OrderInfoBar,
   StoryContent,
@@ -18,12 +17,7 @@ import { generatePartialStoryThunk } from "../store/editor/editor.thunks";
 
 export const EditorPreviewPage: React.FC = () => {
   const order = useSelector(editorSelectors.order);
-  const error = useSelector(editorSelectors.error);
   const generatedPagesMap = useSelector(editorSelectors.generatedPagesMap);
-  const isGenerating = useSelector(editorSelectors.isGenerating);
-  const isGenerationComplete = useSelector(
-    editorSelectors.isGenerationComplete
-  );
   const dispatch = useAppDispatch();
 
   useSocketImage({
@@ -45,9 +39,6 @@ export const EditorPreviewPage: React.FC = () => {
     );
   }, [order]);
 
-  if (error) {
-    return <EditorError errorMessage={error} />;
-  }
   if (!order) {
     return <EditorNoOrder />;
   }
@@ -68,11 +59,7 @@ export const EditorPreviewPage: React.FC = () => {
           <StoryEditorGuide />
         </div>
 
-        <GenerationStatus
-          isGenerating={isGenerating}
-          isGenerationComplete={isGenerationComplete}
-          type="preview"
-        />
+        <GenerationStatus />
 
         <StoryContent generatedPagesMap={generatedPagesMap} />
       </div>

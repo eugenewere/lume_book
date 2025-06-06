@@ -35,6 +35,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
   const childProfile = useSelector(flowsSelectors.childProfile);
   const selectedStoryId = useSelector(flowsSelectors.selectedStoryId);
   const isAuthenticated = useSelector(authSelectors.selectIsAuthenticated);
+  const selectedPricingTier = useSelector(flowsSelectors.selectedPricingTier);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isStarting, setIsStarting] = useState(false);
 
@@ -118,7 +119,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
   }, []);
 
   const handleApprove = useCallback(async () => {
-    if (!childProfile || !selectedStoryId) return;
+    if (!childProfile || !selectedStoryId || !selectedPricingTier) return;
 
     const createPreOrderResponse = (
       await dispatch(
@@ -126,6 +127,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
           childProfile,
           storyId: selectedStoryId,
           coverImageUrl: selectedImageUrl!,
+          pricingTierType: selectedPricingTier.type,
         })
       )
     ).payload as ApiResponse<CreatePreOrderResponse>;
@@ -135,7 +137,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
 
     navigate(`${ROUTES.EDITOR_PREVIEW}/${createPreOrderResponse.data._id}`);
     dispatch(flowsActions.resetBookCreation());
-  }, [childProfile, selectedStoryId, selectedImageUrl]);
+  }, [childProfile, selectedStoryId, selectedImageUrl, selectedPricingTier]);
 
   if (!isAuthenticated) {
     return (

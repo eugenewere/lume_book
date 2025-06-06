@@ -8,6 +8,7 @@ import { StorySelectionStep } from "./StorySelectionStep";
 import { CustomizeStoryStep } from "./CustomizeStoryStep/CustomizeStoryStep";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
 import { StoryPreviewStep } from "./StoryPreviewStep/StoryPreviewStep";
+import { ChoosingPricingTier } from "./ChoosingPricingTier/ChoosingPricingTier";
 import { Modal, H2 } from "../../ui";
 import { ROUTES } from "../../../constants/app";
 import { AuthenticationStep } from "./AuthenticationStep";
@@ -21,6 +22,7 @@ export enum BookCreationStep {
   PHOTO_UPLOAD = "PHOTO_UPLOAD",
   STORY_PREVIEW = "STORY_PREVIEW",
   STORY_SELECTION = "STORY_SELECTION",
+  CHOOSING_PRICING_TIER = "CHOOSING_PRICING_TIER",
   CUSTOMIZE_STORY = "CUSTOMIZE_STORY",
 }
 
@@ -36,6 +38,8 @@ const getStepTitle = (step: BookCreationStep): string => {
       return "Select Story";
     case BookCreationStep.STORY_PREVIEW:
       return "Preview Story";
+    case BookCreationStep.CHOOSING_PRICING_TIER:
+      return "Choose Format";
     case BookCreationStep.CUSTOMIZE_STORY:
       return "Customize Story";
     default:
@@ -105,6 +109,10 @@ export const StoryCreationFlow: React.FC = () => {
         );
       case BookCreationStep.STORY_PREVIEW:
         return <StoryPreviewStep handleStepNavigation={handleStepNavigation} />;
+      case BookCreationStep.CHOOSING_PRICING_TIER:
+        return (
+          <ChoosingPricingTier handleStepNavigation={handleStepNavigation} />
+        );
       case BookCreationStep.CUSTOMIZE_STORY:
         return <CustomizeStoryStep />;
       default:

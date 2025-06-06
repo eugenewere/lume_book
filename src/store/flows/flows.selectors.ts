@@ -15,10 +15,14 @@ const originalChildImageUrl = (state: RootState) =>
 const childProfile = (state: RootState) =>
   state.flows.bookCreation.childProfile;
 
+const selectedPricingTier = (state: RootState) =>
+  state.flows.bookCreation.selectedPricingTier;
+
 export const flowsSelectors = {
   isBookCreationActive,
   selectedStoryId,
   bookCreationFlowStep,
   childProfile,
   originalChildImageUrl,
+  selectedPricingTier,
 };

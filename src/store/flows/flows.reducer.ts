@@ -2,6 +2,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { FlowsState } from "./flows.types";
 import { BookCreationStep } from "../../components/features/StoryCreation/StoryCreationFlow";
 import { ChildProfile } from "../../types/child/child.types";
+import { PricingTier } from "../../models/countryPricing.model";
 import { flowsThunkActionsBuilder } from "./flows-builders/flows.thunk-builder";
 
 const initialState: FlowsState = {
@@ -60,6 +61,14 @@ export const flowsSlice = createSlice({
     clearSelectedStory: (state) => {
       state.bookCreation.selectedStoryId =
         initialState.bookCreation.selectedStoryId;
+    },
+
+    setSelectedPricingTier: (state, action: PayloadAction<PricingTier>) => {
+      state.bookCreation.selectedPricingTier = action.payload;
+    },
+
+    clearSelectedPricingTier: (state) => {
+      state.bookCreation.selectedPricingTier = undefined;
     },
 
     resetBookCreation: (state) => {

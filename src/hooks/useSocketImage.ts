@@ -12,14 +12,14 @@ interface UseSocketImageProps {
   type?: ImageType;
 }
 
-interface ReceivedSocketData {
+export interface GeneratedSocketPage {
   message: string;
   status: PredictionStatus;
   candidateImages: string[];
   pageNumber: number;
   text: string[];
   imagePrompt: string;
-  isLastPage: boolean;
+  imageUrl: string;
 }
 
 export const useSocketImage = ({
@@ -31,13 +31,6 @@ export const useSocketImage = ({
   const [socketMessage, setSocketMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    dispatch(
-      editorActions.setGenerationStatus({
-        isGenerating: false,
-        isGenerationComplete: false,
-      })
-    );
-
     if (type === "cover") {
       replicateSocketService.generateCoverImage(handleImageGenerated);
     } else if (type === "partial") {
@@ -57,7 +50,7 @@ export const useSocketImage = ({
     };
   }, []);
 
-  const onGeneratedImageOptions = useCallback((data: ReceivedSocketData) => {
+  const onGeneratedImageOptions = useCallback((data: GeneratedSocketPage) => {
     if (data.pageNumber === undefined) return;
 
     dispatch(
@@ -84,7 +77,7 @@ export const useSocketImage = ({
   );
 
   const handleImageGenerated = useCallback(
-    (data: ReceivedSocketData) => {
+    (data: GeneratedSocketPage) => {
       switch (data.status) {
         case PredictionStatus.SUCCEEDED:
           onGeneratedImageOptions(data);
@@ -100,11 +93,9 @@ export const useSocketImage = ({
           break;
         case PredictionStatus.PENDING:
           break;
-        default:
-          console.warn(`Unhandled prediction status: ${data.status}`);
       }
     },
-    [onGeneratedImageOptions]
+    [onGeneratedImageOptions, updatePageStatus]
   );
 
   const selectImageFromImageOptions = useCallback(

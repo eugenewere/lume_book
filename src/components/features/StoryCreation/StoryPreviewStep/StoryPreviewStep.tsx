@@ -28,7 +28,7 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
   }
 
   const handleContinue = () => {
-    handleStepNavigation(BookCreationStep.CUSTOMIZE_STORY);
+    handleStepNavigation(BookCreationStep.CHOOSING_PRICING_TIER);
   };
 
   const handleSelectAnotherStory = () => {
@@ -231,7 +231,7 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
           size="lg"
           className="w-full md:w-auto text-sm md:text-lg"
         >
-          Continue to Customization
+          Continue to Format Selection
         </Button>
       </div>
     </div>

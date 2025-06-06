@@ -29,7 +29,6 @@ const createCheckoutSession = async (
     url: "/payments/createCheckoutSession",
     data: {
       ...request,
-      amount: request.amount * 100,
     },
     ...requestOptions,
   };

@@ -2,6 +2,7 @@ import { PredictionStatus } from "../enums/prediction.enum";
 import { GeneratedPage } from "../models/order.model";
 import { GeneratedPageMap } from "../store/editor/editor.types";
 import { Order } from "../models/order.model";
+import { GeneratedSocketPage } from "../hooks/useSocketImage";
 
 export const formatPagesFromGeneratedPagesMap = (
   generatedPagesMap: GeneratedPageMap
@@ -12,7 +13,7 @@ export const formatPagesFromGeneratedPagesMap = (
   }));
 };
 
-export const isPageProcessing = (page: GeneratedPage) => {
+export const isPageProcessing = (page: GeneratedSocketPage) => {
   return (
     !page.status ||
     page.status === PredictionStatus.PROCESSING ||
@@ -21,28 +22,41 @@ export const isPageProcessing = (page: GeneratedPage) => {
   );
 };
 
-/**
- * Determines if the full story generation is complete based on order data
- */
+export const formatGeneratedPageToSocketPage = (
+  page: GeneratedPage,
+  totalPageCount: number,
+  message: string = "Page loaded successfully",
+  status: PredictionStatus = PredictionStatus.SUCCEEDED
+): GeneratedSocketPage => {
+  return {
+    ...page,
+    message,
+    status,
+    isLastPage: page.pageNumber === totalPageCount,
+  };
+};
+
 export const isFullStoryGenerationComplete = (
-  order: Order | undefined
+  generatedPagesMap: GeneratedPageMap,
+  totalPageCount: number
 ): boolean => {
-  if (!order) return false;
+  const pages = Object.values(generatedPagesMap);
 
-  const { storyDetails } = order;
-  const { pages, totalPageCount, previewMode } = storyDetails;
-
-  // If in preview mode, generation is not complete for full story
-  if (previewMode) return false;
-
-  // Check if we have all expected pages
   if (pages.length < totalPageCount) return false;
 
-  // Check if all pages have succeeded status
-  const allPagesSucceeded = pages.every(
-    (page) =>
-      page.status === undefined || page.status === PredictionStatus.SUCCEEDED
-  );
+  if (pages.some(isPageProcessing)) return false;
 
-  return allPagesSucceeded;
+  return true;
+};
+
+export const isPreviewModeGenerationComplete = (
+  generatedPagesMap: GeneratedPageMap
+): boolean => {
+  const pages = Object.values(generatedPagesMap);
+
+  if (pages.length === 0) return false;
+
+  if (pages.some(isPageProcessing)) return false;
+
+  return true;
 };

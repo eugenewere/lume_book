@@ -38,7 +38,6 @@ export const BookInfo: React.FC<BookInfoProps> = ({}) => {
     if (!order?._id) return;
 
     const item: CreateCheckoutSessionRequest = {
-      amount: 1,
       orderId: order?._id,
       bookTitle: order?.storyDetails.title,
     };

@@ -27,8 +27,6 @@ export const StoryContent: React.FC<StoryContentProps> = ({
     if (!order?._id) return;
 
     const item: CreateCheckoutSessionRequest = {
-      amount: 1,
-      currency: PaymentCurrencyEnum.USD,
       orderId: order._id,
       bookTitle: order?.storyDetails?.title || "Adventure Book",
     };

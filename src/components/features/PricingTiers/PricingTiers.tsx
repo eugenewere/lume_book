@@ -7,21 +7,18 @@ import { useAppDispatch } from "../../../store";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { H2, H3, H4, Paragraph } from "../../ui";
 import { Star, Sparkles, Heart } from "lucide-react";
+import { PricingTier as PricingTierModel } from "../../../models/countryPricing.model";
 
 export const PricingTiers: FC = () => {
   const dispatch = useAppDispatch();
   const countryPricing = useSelector(appConfigSelectors.countryPricing);
 
-  const handleTierClick = useCallback((type: string) => {
+  const handleTierClick = useCallback((pricingTier: PricingTierModel) => {
     dispatch(flowsActions.startBookCreation());
+    dispatch(flowsActions.setSelectedPricingTier(pricingTier));
   }, []);
 
   if (!countryPricing?.pricingTiers?.length) return null;
-
-  // Filter enabled tiers for display
-  const tiersToDisplay = countryPricing.pricingTiers.filter(
-    (tier) => tier.enabled !== false
-  );
 
   // Enhanced structured data for SEO with more detailed information
   const pricingStructuredData = {
@@ -35,7 +32,7 @@ export const PricingTiers: FC = () => {
       "@type": "Brand",
       name: "AI Children's Book Creator",
     },
-    offers: tiersToDisplay.map((tier) => ({
+    offers: countryPricing.pricingTiers.map((tier) => ({
       "@type": "Offer",
       name: tier.title,
       description:
@@ -162,7 +159,7 @@ export const PricingTiers: FC = () => {
             <div className="absolute inset-0 bg-gradient-to-r from-primary-500/10 via-transparent to-secondary-500/10 blur-3xl rounded-3xl"></div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 relative">
-              {tiersToDisplay.map((tier, index) => (
+              {countryPricing.pricingTiers.map((tier, index) => (
                 <div
                   key={tier._id}
                   className="animate-fade-in-up"

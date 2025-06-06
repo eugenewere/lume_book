@@ -4,7 +4,6 @@ import { useAppDispatch } from "../store";
 import { editorSelectors } from "../store/editor/editor.selectors";
 import { MetaTags } from "../components/seo/MetaTags";
 import {
-  EditorError,
   EditorNoOrder,
   OrderInfoBar,
   EditorFooter,
@@ -33,14 +32,11 @@ export const EditStoryPage: React.FC = () => {
     editorSelectors.isBookPreviewModalOpen
   );
   const order = useSelector(editorSelectors.order);
-  const error = useSelector(editorSelectors.error);
   const generatedPagesMap = useSelector(editorSelectors.generatedPagesMap);
-  const isGenerating = useSelector(editorSelectors.isGenerating);
   const isGenerationComplete = useSelector(
     editorSelectors.isGenerationComplete
   );
 
-  // Initialize socket for full image generation
   useSocketImage({
     type: "full",
   });
@@ -73,13 +69,6 @@ export const EditStoryPage: React.FC = () => {
     dispatch(editorActions.openBookPreviewModal());
   }, [generatedPagesMap, order?._id]);
 
-  const handleOpenBookPreview = useCallback(() => {
-    dispatch(editorActions.openBookPreviewModal());
-  }, []);
-
-  if (error) {
-    return <EditorError errorMessage={error} />;
-  }
   if (!order) {
     return <EditorNoOrder />;
   }
@@ -100,11 +89,7 @@ export const EditStoryPage: React.FC = () => {
           <StoryEditorGuide />
         </div>
 
-        <GenerationStatus
-          isGenerating={isGenerating}
-          isGenerationComplete={isGenerationComplete}
-          type="full"
-        />
+        <GenerationStatus />
 
         <EditableStoryContent generatedPagesMap={generatedPagesMap} />
 

@@ -48,6 +48,7 @@ export {
   type ModalContentProps,
 } from "./molecules/Modal";
 export { FormField, type FormFieldProps } from "./molecules/FormField";
+export { PriceTag, type PriceTagProps } from "./molecules/PriceTag";
 
 // Additional UI Components
 export { Carousel, type CarouselProps } from "./Carousel";

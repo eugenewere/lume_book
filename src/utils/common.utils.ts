@@ -68,6 +68,8 @@ export function formatPrice(amount: number, currencyCode: string): string {
   const formatter = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: currencyCode.toUpperCase(),
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
   });
 
   return formatter.format(amount);

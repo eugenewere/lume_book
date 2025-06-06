@@ -3,7 +3,6 @@ import { useSelector } from "react-redux";
 import { editorSelectors } from "../store/editor/editor.selectors";
 import { PaymentService } from "../services/http/payment.service";
 import { CreateCheckoutSessionRequest } from "../types/payment/CheckoutSession.type";
-import { PaymentCurrencyEnum } from "../enums/paymentCurrency.enum";
 
 export const useBookPurchase = () => {
   const order = useSelector(editorSelectors.order);
@@ -15,8 +14,6 @@ export const useBookPurchase = () => {
     if (!order?._id) return;
 
     const item: CreateCheckoutSessionRequest = {
-      amount: 1,
-      currency: PaymentCurrencyEnum.USD,
       orderId: order._id,
       bookTitle: order.storyDetails.title,
     };

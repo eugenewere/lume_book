@@ -1,18 +1,20 @@
 import { StoryPreviewLoader } from "./StoryPreviewLoader";
 import { isPageProcessing } from "../../../../../utils/story.utils";
-import { GeneratedPage } from "../../../../../models/order.model";
 import { Card, CardBody } from "../../../../ui";
+import { GeneratedSocketPage } from "../../../../../hooks/useSocketImage";
 
 type StoryPreviewListProps = {
-  contentPages: GeneratedPage[];
+  contentPages: GeneratedSocketPage[];
 };
+
+const COVER_PAGE_SLICE = 1;
 
 const StoryPreviewList: React.FC<StoryPreviewListProps> = ({
   contentPages,
 }) => {
   return (
     <>
-      {contentPages.slice(1).map((page, pageIndex) => {
+      {contentPages.slice(COVER_PAGE_SLICE).map((page, pageIndex) => {
         return (
           <Card
             id={`page-${pageIndex + 1}`}
@@ -22,7 +24,6 @@ const StoryPreviewList: React.FC<StoryPreviewListProps> = ({
             className="overflow-hidden"
           >
             <div className="flex flex-col md:flex-row">
-              {/* Page image or loading state */}
               {isPageProcessing(page) ? (
                 <StoryPreviewLoader />
               ) : (

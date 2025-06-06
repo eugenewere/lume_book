@@ -24,6 +24,7 @@ All design system components and migration changes are properly recognized by Cu
 - `Card`, `CardHeader`, `CardBody`, `CardFooter` + all props - Fully exported and recognized
 - `Modal`, `ModalHeader`, `ModalBody`, `ModalFooter`, `ModalOverlay`, `ModalContent` + all props - Fully exported and recognized
 - `FormField` + `FormFieldProps` - Fully exported and recognized
+- `PriceTag` + `PriceTagProps` - Fully exported and recognized
 
 ### **Additional UI Components** ✅
 

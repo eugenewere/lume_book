@@ -16,7 +16,6 @@ export const PricingTag: FC<PricingTagProps> = ({
   size = "md",
 }) => {
   const numericPrice = typeof price === "string" ? parseFloat(price) : price;
-  console.log(numericPrice);
 
   const formattedPrice = formatPrice(numericPrice, currency);
 

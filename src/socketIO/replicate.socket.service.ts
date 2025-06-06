@@ -1,5 +1,6 @@
 import socketIOService from "./socketIOService";
 import { REPLICATE_SOCKET_EVENTS } from "../constants/socket-io.constants";
+import { StoryBatchProgress } from "../types/socket/index.type";
 
 class ReplicateSocketService {
   private socketService = socketIOService;
@@ -21,6 +22,24 @@ class ReplicateSocketService {
   public generatePartialImage(callback: (data: any) => void) {
     this.socketService.on(
       REPLICATE_SOCKET_EVENTS.GENERATE_PARTIAL_STORY_IMAGE,
+      callback
+    );
+  }
+
+  public generateStoryBatchProgress(
+    callback: (data: StoryBatchProgress) => void
+  ) {
+    this.socketService.on(
+      REPLICATE_SOCKET_EVENTS.STORY_BATCH_PROGRESS,
+      callback
+    );
+  }
+
+  public removeStoryBatchProgressListener(
+    callback: (data: StoryBatchProgress) => void
+  ) {
+    this.socketService.off(
+      REPLICATE_SOCKET_EVENTS.STORY_BATCH_PROGRESS,
       callback
     );
   }

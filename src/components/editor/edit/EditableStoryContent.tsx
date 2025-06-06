@@ -11,6 +11,7 @@ import { StoryPreviewLoader } from "../preview/StoryContent/StoryPreviewList/Sto
 import { GeneratedPage } from "../../../models/order.model";
 import { paragraphSchema } from "../../../types/schemas/story.schema";
 import { ZodError } from "zod";
+import { GeneratedSocketPage } from "../../../hooks/useSocketImage";
 
 const MAX_CHARACTERS = 150;
 
@@ -47,15 +48,13 @@ export const EditableStoryContent = ({
     );
   }, []);
 
-  const editablePages = useMemo((): GeneratedPage[] => {
+  const editablePages = useMemo((): GeneratedSocketPage[] => {
     return Object.values(generatedPagesMap).slice(1);
   }, [generatedPagesMap]);
 
   const debouncedUpdateText = useMemo(() => {
     return debounce(
       (pageNumber: number, paragraphIndex: number, text: string) => {
-        // Apply final schema that trims whitespace when storing in Redux
-        // const finalText = finalParagraphSchema.parse(text);
         dispatch(
           editorActions.updatePageParagraph({
             pageNumber,

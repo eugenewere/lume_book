@@ -2,7 +2,16 @@ import { FC, useCallback } from "react";
 import { cn } from "../../../utils/cn";
 import { PricingTier as PricingTierType } from "../../../models/countryPricing.model";
 import { PricingTierType as TierType } from "../../../types/index.type";
-import { Card, CardBody, Button, Badge, H3, H4, Paragraph } from "../../ui";
+import {
+  Card,
+  CardBody,
+  Button,
+  Badge,
+  H3,
+  H4,
+  Paragraph,
+  PriceTag,
+} from "../../ui";
 import { Check, Download, Truck, Sparkles, Zap, Shield } from "lucide-react";
 
 // Helper function to get features by tier type with enhanced descriptions
@@ -83,7 +92,7 @@ const getTierStyling = (type: TierType) => {
 
 interface PricingTierProps {
   tier: PricingTierType;
-  onClick: (type: TierType) => void;
+  onClick: (tier: PricingTierType) => void;
   currency: string;
 }
 
@@ -99,8 +108,8 @@ export const PricingTier: FC<PricingTierProps> = ({
 
   const handleClick = useCallback(() => {
     if (isDisabled) return;
-    onClick(tier.type as TierType);
-  }, [onClick, isDisabled, tier.type]);
+    onClick(tier);
+  }, [onClick, isDisabled, tier]);
 
   return (
     <Card
@@ -189,14 +198,16 @@ export const PricingTier: FC<PricingTierProps> = ({
           </div>
 
           {/* Enhanced price display */}
-          <div className="flex items-baseline mb-6">
-            <span className="text-5xl md:text-6xl font-extrabold text-white tracking-tight">
-              ${tier.price}
-            </span>
-            <div className="ml-3 flex flex-col">
-              <span className="text-gray-400 text-sm">
-                {isPrinted ? "per book" : "per download"}
-              </span>
+          <div className="flex items-baseline mb-6 gap-3">
+            <PriceTag
+              amount={tier.price}
+              currency={currency}
+              size="2xl"
+              variant="default"
+              className="text-white"
+              label={isPrinted ? "per book" : "per download"}
+            />
+            <div className="flex flex-col min-w-0 flex-1">
               {isPrinted && (
                 <span className="text-green-400 text-xs font-medium">
                   + Free shipping

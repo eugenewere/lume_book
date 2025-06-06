@@ -3,13 +3,12 @@ import { EditorState } from "./editor.types";
 import { editorThunkActionsBuilder } from "./editor-builders/editor.thunk-builder";
 import { Order } from "../../models/order.model";
 import { PredictionStatus } from "../../enums/prediction.enum";
-import { GeneratedPage } from "../../models/order.model";
+import { GeneratedSocketPage } from "../../hooks/useSocketImage";
+import { StoryBatchProgress } from "../../types/socket/index.type";
 
 const initialState: EditorState = {
   generatedPagesMap: {},
-  error: null,
-  isGenerating: false,
-  isGenerationComplete: false,
+  generationProgress: null,
   bookPreviewModalInfo: {
     isOpen: false,
   },
@@ -23,20 +22,11 @@ export const editorSlice = createSlice({
       state,
       action: PayloadAction<{
         pageNumber: number;
-        intendedPage: GeneratedPage;
+        intendedPage: GeneratedSocketPage;
       }>
     ) => {
       const { pageNumber, intendedPage } = action.payload;
       state.generatedPagesMap[pageNumber] = intendedPage;
-
-      state.isGenerating = true;
-
-      if (
-        intendedPage.isLastPage &&
-        intendedPage.status === PredictionStatus.SUCCEEDED
-      ) {
-        state.isGenerationComplete = true;
-      }
     },
     updateGeneratePagesSelectedImage: (
       state,
@@ -61,10 +51,8 @@ export const editorSlice = createSlice({
 
       if (!page) return;
 
-      // Update the page status using proper Redux Toolkit immutable update pattern
       state.generatedPagesMap[pageNumber] = {
         ...page,
-        status: action.payload.status,
       };
     },
     removePageParagraph: (
@@ -118,27 +106,20 @@ export const editorSlice = createSlice({
       state.generatedPagesMap[action.payload.pageNumber].imageUrl =
         action.payload.bookImage;
     },
-    clearState: (state) => {
+    clearState: () => {
       return { ...initialState };
     },
     setOrder: (state, action: PayloadAction<Order>) => {
       state.order = action.payload;
     },
-    setError: (state, action: PayloadAction<string | null>) => {
-      state.error = action.payload;
-    },
-    clearOrder: (state) => {
+    clearOrder: () => {
       return { ...initialState };
     },
-    setGenerationStatus: (
+    setGenerationProgress: (
       state,
-      action: PayloadAction<{
-        isGenerating: boolean;
-        isGenerationComplete: boolean;
-      }>
+      action: PayloadAction<StoryBatchProgress | null>
     ) => {
-      state.isGenerating = action.payload.isGenerating;
-      state.isGenerationComplete = action.payload.isGenerationComplete;
+      state.generationProgress = action.payload;
     },
 
     // Book Preview Modal
