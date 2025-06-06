@@ -17,9 +17,19 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Force dark mode always - override any light mode styles */
+  html {
+    color-scheme: dark;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-50 min-h-screen;
+    @apply bg-gray-900 text-gray-50 min-h-screen;
     font-family: "Inter", sans-serif;
+    color-scheme: dark;
   }
 
   #root {
