@@ -18,6 +18,25 @@ export const editorSlice = createSlice({
   name: "editor",
   initialState,
   reducers: {
+    updateCoverGeneratedPage: (
+      state,
+      action: PayloadAction<{
+        pageNumber: number;
+        intendedPage: GeneratedSocketPage;
+      }>
+    ) => {
+      const { pageNumber, intendedPage } = action.payload;
+      const page = state.generatedPagesMap[pageNumber];
+      const candidatesImages = [
+        ...(page?.candidateImages || []),
+        ...intendedPage.candidateImages,
+      ];
+
+      state.generatedPagesMap[pageNumber] = {
+        ...intendedPage,
+        candidateImages: candidatesImages,
+      };
+    },
     updateGeneratedPage: (
       state,
       action: PayloadAction<{

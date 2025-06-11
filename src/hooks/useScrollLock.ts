@@ -42,9 +42,6 @@ export const useScrollLock = <T extends HTMLElement = HTMLDivElement>(
 
   // Handle body scroll lock
   useEffect(() => {
-    const originalOverflow = document.body.style.overflow;
-    const originalPaddingRight = document.body.style.paddingRight;
-
     if (isLocked) {
       const scrollbarWidth =
         window.innerWidth - document.documentElement.clientWidth;
@@ -54,11 +51,16 @@ export const useScrollLock = <T extends HTMLElement = HTMLDivElement>(
       if (scrollbarWidth > 0) {
         document.body.style.paddingRight = `${scrollbarWidth}px`;
       }
+    } else {
+      // Explicitly restore when not locked
+      document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
     }
 
     return () => {
-      document.body.style.overflow = originalOverflow;
-      document.body.style.paddingRight = originalPaddingRight;
+      // Always restore on cleanup
+      document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
     };
   }, [isLocked]);
 

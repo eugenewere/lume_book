@@ -10,6 +10,7 @@ type ImageType = "cover" | "partial" | "full";
 
 interface UseSocketImageProps {
   type?: ImageType;
+  onGeneratedImage?: (data: GeneratedSocketPage) => void;
 }
 
 export interface GeneratedSocketPage {
@@ -24,6 +25,7 @@ export interface GeneratedSocketPage {
 
 export const useSocketImage = ({
   type = "cover",
+  onGeneratedImage,
 }: UseSocketImageProps = {}) => {
   const dispatch = useAppDispatch();
   const generatedPagesMap = useSelector(editorSelectors.generatedPagesMap);
@@ -50,19 +52,53 @@ export const useSocketImage = ({
     };
   }, []);
 
-  const onGeneratedImageOptions = useCallback((data: GeneratedSocketPage) => {
-    if (data.pageNumber === undefined) return;
+  const handleCoverUpdateGeneratedImages = useCallback(
+    (data: GeneratedSocketPage) => {
+      dispatch(
+        editorActions.updateCoverGeneratedPage({
+          pageNumber: data.pageNumber,
+          intendedPage: {
+            ...data,
+            imageUrl: data.candidateImages[0],
+          },
+        })
+      );
+    },
+    []
+  );
 
-    dispatch(
-      editorActions.updateGeneratedPage({
-        pageNumber: data.pageNumber!,
-        intendedPage: {
-          ...data,
-          imageUrl: data.candidateImages[0],
-        },
-      })
-    );
-  }, []);
+  const onGeneratedImageOptions = useCallback(
+    (data: GeneratedSocketPage) => {
+      if (data.pageNumber === undefined) return;
+
+      const dataWithSelectedImage = {
+        ...data,
+        imageUrl: data.candidateImages[0],
+      };
+
+      onGeneratedImage && onGeneratedImage(dataWithSelectedImage);
+
+      if (type === "cover") {
+        handleCoverUpdateGeneratedImages(dataWithSelectedImage);
+        return;
+      }
+
+      dispatch(
+        editorActions.updateGeneratedPage({
+          pageNumber: data.pageNumber!,
+          intendedPage: {
+            ...dataWithSelectedImage,
+          },
+        })
+      );
+    },
+    [
+      handleCoverUpdateGeneratedImages,
+      type,
+      generatedPagesMap,
+      onGeneratedImage,
+    ]
+  );
 
   const updatePageStatus = useCallback(
     (pageNumber: number, status: PredictionStatus) => {

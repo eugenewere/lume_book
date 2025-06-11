@@ -5,17 +5,34 @@ import { Button, H1, Paragraph } from "../../ui";
 import { ArrowLeft } from "../../ui/icons";
 
 // Import hero images
-import hero1 from "../../../assets/images/hero/1-ke.png";
-import hero2 from "../../../assets/images/hero/2-ke.png";
-import hero3 from "../../../assets/images/hero/3-ke.png";
-import hero4 from "../../../assets/images/hero/4-ke.png";
+import hero_boy_1 from "../../../assets/images/hero/1-boy.png";
+import hero_boy_2 from "../../../assets/images/hero/2-boy.png";
+import hero_boy_3 from "../../../assets/images/hero/3-boy.png";
+import hero_boy_4 from "../../../assets/images/hero/4-boy.png";
+import hero_boy_5 from "../../../assets/images/hero/5-boy.png";
+import hero_boy_6 from "../../../assets/images/hero/6-boy.png";
+import hero_girl_1 from "../../../assets/images/hero/7-girl.png";
+import hero_girl_2 from "../../../assets/images/hero/8-girl.png";
+import hero_girl_3 from "../../../assets/images/hero/9-girl.png";
+import hero_girl_4 from "../../../assets/images/hero/10-girl.png";
 
 export interface HeroSectionProps {
   onCreateBook?: () => void;
 }
 
 export const HeroSection: FC<HeroSectionProps> = ({ onCreateBook }) => {
-  const heroImages = [hero1, hero2, hero3, hero4];
+  const heroImages = [
+    hero_boy_1,
+    hero_girl_1,
+    hero_boy_2,
+    hero_girl_2,
+    hero_boy_3,
+    hero_girl_3,
+    hero_boy_4,
+    hero_girl_4,
+    hero_boy_5,
+    hero_boy_6,
+  ];
   const isRtl = i18next.dir() === "rtl";
 
   return (

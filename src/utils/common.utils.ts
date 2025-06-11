@@ -33,7 +33,7 @@ export function formatLongText(
   // Try to split by sentences first
   const sentences = text.match(/[^.!?]+[.!?]+/g) || [];
   if (sentences.length > 1) {
-    let paragraphs: string[] = [];
+    const paragraphs: string[] = [];
     let currentParagraph = "";
 
     sentences.forEach((sentence) => {

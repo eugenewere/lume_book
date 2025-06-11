@@ -14,6 +14,7 @@ import { ROUTES } from "../../../constants/app";
 import { AuthenticationStep } from "./AuthenticationStep";
 import { X } from "lucide-react";
 import { Button } from "../../ui";
+import { modalsActions } from "../../../store/modals/modals.actions";
 
 export enum BookCreationStep {
   CHILD_PROFILE = "CHILD_PROFILE",
@@ -26,7 +27,7 @@ export enum BookCreationStep {
   CUSTOMIZE_STORY = "CUSTOMIZE_STORY",
 }
 
-const getStepTitle = (step: BookCreationStep): string => {
+const getStepTitle = (step?: BookCreationStep): string => {
   switch (step) {
     case BookCreationStep.CHILD_PROFILE:
       return "Create Child Profile";
@@ -61,12 +62,23 @@ export const StoryCreationFlow: React.FC = () => {
         flowsActions.setBookCreationFlowStep(BookCreationStep.CHILD_PROFILE)
       );
     }
-  }, [currentStep, dispatch]);
+  }, [currentStep]);
 
   const handleCloseTransition = useCallback(() => {
+    if (currentStep === BookCreationStep.CUSTOMIZE_STORY) {
+      dispatch(
+        modalsActions.openBeforeLeavingWarningModal({
+          onConfirm: () => {
+            dispatch(flowsActions.closeBookCreation());
+          },
+        })
+      );
+      return;
+    }
+
     setIsOpen(false);
     dispatch(flowsActions.closeBookCreation());
-  }, [dispatch]);
+  }, [currentStep]);
 
   const handleIsTransition = useCallback((isTransitioning: boolean) => {
     setIsTransitioning(isTransitioning);
@@ -76,12 +88,11 @@ export const StoryCreationFlow: React.FC = () => {
     (step: BookCreationStep) => {
       handleIsTransition(true);
       dispatch(flowsActions.setBookCreationFlowStep(step));
-      // Small delay to allow for smooth transitions
       setTimeout(() => {
         handleIsTransition(false);
       }, 100);
     },
-    [handleIsTransition, dispatch]
+    [handleIsTransition]
   );
 
   const handleLoginRedirect = useCallback(() => {
@@ -131,9 +142,7 @@ export const StoryCreationFlow: React.FC = () => {
       showCloseButton={false}
       className="max-w-4xl w-full mx-4 max-h-[90vh]"
     >
-      {/* Modal content with proper layout */}
       <div className="flex flex-col max-h-[90vh] bg-white dark:bg-gray-900 rounded-lg overflow-hidden">
-        {/* Header with close button */}
         <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex-shrink-0">
           <H2
             size="lg"
@@ -141,7 +150,7 @@ export const StoryCreationFlow: React.FC = () => {
             variant="default"
             className="truncate"
           >
-            {getStepTitle(currentStep || BookCreationStep.CHILD_PROFILE)}
+            {getStepTitle(currentStep)}
           </H2>
           <Button
             variant="ghost"
@@ -156,7 +165,6 @@ export const StoryCreationFlow: React.FC = () => {
           </Button>
         </div>
 
-        {/* Scrollable content area */}
         <div
           className={`flex-1 overflow-y-auto overflow-x-hidden bg-white dark:bg-gray-900 transition-opacity duration-300 min-h-0 ${
             isTransitioning ? "opacity-50" : "opacity-100"

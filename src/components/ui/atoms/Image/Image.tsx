@@ -56,7 +56,7 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(
           className
         )}
       >
-        {status !== "error" ? (
+        {!error ? (
           <img
             ref={combinedRef}
             className="h-full w-full object-cover"

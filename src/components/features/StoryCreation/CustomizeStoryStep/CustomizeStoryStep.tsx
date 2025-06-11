@@ -57,6 +57,17 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
   }, []);
 
   useEffect(() => {
+    if (!generatedPagesMap[COVER_PAGE_INDEX]) return;
+
+    const selectedCandidateImageIndex = generatedPagesMap[
+      COVER_PAGE_INDEX
+    ]?.candidateImages.findIndex(
+      (image) => image === generatedPagesMap[COVER_PAGE_INDEX]?.imageUrl
+    );
+    setSelectedImageIndex(selectedCandidateImageIndex);
+  }, [generatedPagesMap[COVER_PAGE_INDEX]?.candidateImages]);
+
+  useEffect(() => {
     const status = generatedPagesMap[COVER_PAGE_INDEX]?.status;
     if (
       status === PredictionStatus.SUCCEEDED ||

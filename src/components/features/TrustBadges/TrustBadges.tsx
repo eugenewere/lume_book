@@ -31,24 +31,18 @@ export const TrustBadges: FC = () => {
       description: "PCI-DSS compliant secure transactions",
       color: "purple",
     },
-    {
-      icon: ExternalLink,
-      title: "Instant Access",
-      description: "Download your book immediately",
-      color: "orange",
-    },
-    {
-      icon: CheckCircleIcon,
-      title: "Satisfaction Promise",
-      description: "30-day money-back guarantee",
-      color: "pink",
-    },
-    {
-      icon: Truck,
-      title: "Fast Shipping",
-      description: "Free delivery in 3-5 business days",
-      color: "green",
-    },
+    // {
+    //   icon: ExternalLink,
+    //   title: "Instant Access",
+    //   description: "Download your book immediately",
+    //   color: "orange",
+    // },
+    // {
+    //   icon: CheckCircleIcon,
+    //   title: "Satisfaction Promise",
+    //   description: "30-day money-back guarantee",
+    //   color: "pink",
+    // },
   ];
 
   const getColorClasses = (color: string) => {
