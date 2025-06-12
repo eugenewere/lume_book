@@ -1,5 +1,5 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { ModalsState, BeforeLeavingWarningModal } from "./modals.types";
+import { createSlice } from "@reduxjs/toolkit";
+import { ModalsState } from "./modals.types";
 
 const initialState: ModalsState = {
   beforeLeavingWarningModalInfo: {
@@ -10,22 +10,7 @@ const initialState: ModalsState = {
 export const modalsSlice = createSlice({
   name: "modals",
   initialState,
-  reducers: {
-    openBeforeLeavingWarningModal: (
-      state,
-      action: PayloadAction<Partial<BeforeLeavingWarningModal>>
-    ) => {
-      state.beforeLeavingWarningModalInfo = {
-        ...action.payload,
-        isOpen: true,
-      };
-    },
-
-    closeBeforeLeavingWarningModal: (state) => {
-      state.beforeLeavingWarningModalInfo =
-        initialState.beforeLeavingWarningModalInfo;
-    },
-  },
+  reducers: {},
 });
 
 export default modalsSlice.reducer;

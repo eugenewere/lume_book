@@ -14,7 +14,7 @@ import { ROUTES } from "../../../constants/app";
 import { AuthenticationStep } from "./AuthenticationStep";
 import { X } from "lucide-react";
 import { Button } from "../../ui";
-import { modalsActions } from "../../../store/modals/modals.actions";
+import { BeforeLeavingWarningModal } from "../../ui/modals";
 
 export enum BookCreationStep {
   CHILD_PROFILE = "CHILD_PROFILE",
@@ -55,6 +55,8 @@ export const StoryCreationFlow: React.FC = () => {
 
   const [isOpen, setIsOpen] = useState(true);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [isBeforeLeavingWarningModalOpen, setIsBeforeLeavingWarningModalOpen] =
+    useState(false);
 
   useEffect(() => {
     if (!currentStep) {
@@ -64,21 +66,19 @@ export const StoryCreationFlow: React.FC = () => {
     }
   }, [currentStep]);
 
+  const handleCloseFlow = useCallback(() => {
+    dispatch(flowsActions.closeBookCreation());
+  }, []);
+
   const handleCloseTransition = useCallback(() => {
     if (currentStep === BookCreationStep.CUSTOMIZE_STORY) {
-      dispatch(
-        modalsActions.openBeforeLeavingWarningModal({
-          onConfirm: () => {
-            dispatch(flowsActions.closeBookCreation());
-          },
-        })
-      );
+      setIsBeforeLeavingWarningModalOpen(true);
       return;
     }
 
     setIsOpen(false);
-    dispatch(flowsActions.closeBookCreation());
-  }, [currentStep]);
+    handleCloseFlow();
+  }, [currentStep, handleCloseFlow]);
 
   const handleIsTransition = useCallback((isTransitioning: boolean) => {
     setIsTransitioning(isTransitioning);
@@ -99,6 +99,10 @@ export const StoryCreationFlow: React.FC = () => {
     handleCloseTransition();
     navigate(ROUTES.LOGIN);
   }, [handleCloseTransition, navigate]);
+
+  const handleCloseBeforeLeavingWarningModal = useCallback(() => {
+    setIsBeforeLeavingWarningModalOpen(false);
+  }, []);
 
   const renderStepContent = () => {
     switch (currentStep) {
@@ -132,47 +136,54 @@ export const StoryCreationFlow: React.FC = () => {
   };
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={handleCloseTransition}
-      size="xl"
-      placement="center"
-      closeOnOverlayClick={false}
-      closeOnEsc={true}
-      showCloseButton={false}
-      className="max-w-4xl w-full mx-4 max-h-[90vh]"
-    >
-      <div className="flex flex-col max-h-[90vh] bg-white dark:bg-gray-900 rounded-lg overflow-hidden">
-        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex-shrink-0">
-          <H2
-            size="lg"
-            weight="semibold"
-            variant="default"
-            className="truncate"
-          >
-            {getStepTitle(currentStep)}
-          </H2>
-          <Button
-            variant="ghost"
-            size="sm"
-            colorScheme="neutral"
-            isRound
-            onClick={handleCloseTransition}
-            aria-label="Close modal"
-            className="hover:bg-gray-100 dark:hover:bg-gray-800 flex-shrink-0 ml-4"
-          >
-            <X size={20} />
-          </Button>
-        </div>
+    <>
+      <Modal
+        isOpen={isOpen}
+        onClose={handleCloseTransition}
+        size="xl"
+        placement="center"
+        closeOnOverlayClick={false}
+        closeOnEsc={true}
+        showCloseButton={false}
+        className="max-w-4xl w-full mx-4 max-h-[90vh]"
+      >
+        <div className="flex flex-col max-h-[90vh] bg-white dark:bg-gray-900 rounded-lg overflow-hidden">
+          <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex-shrink-0">
+            <H2
+              size="lg"
+              weight="semibold"
+              variant="default"
+              className="truncate"
+            >
+              {getStepTitle(currentStep)}
+            </H2>
+            <Button
+              variant="ghost"
+              size="sm"
+              colorScheme="neutral"
+              isRound
+              onClick={handleCloseTransition}
+              aria-label="Close modal"
+              className="hover:bg-gray-100 dark:hover:bg-gray-800 flex-shrink-0 ml-4"
+            >
+              <X size={20} />
+            </Button>
+          </div>
 
-        <div
-          className={`flex-1 overflow-y-auto overflow-x-hidden bg-white dark:bg-gray-900 transition-opacity duration-300 min-h-0 ${
-            isTransitioning ? "opacity-50" : "opacity-100"
-          }`}
-        >
-          <div className="p-6">{renderStepContent()}</div>
+          <div
+            className={`flex-1 overflow-y-auto overflow-x-hidden bg-white dark:bg-gray-900 transition-opacity duration-300 min-h-0 ${
+              isTransitioning ? "opacity-50" : "opacity-100"
+            }`}
+          >
+            <div className="p-6">{renderStepContent()}</div>
+          </div>
         </div>
-      </div>
-    </Modal>
+      </Modal>
+      <BeforeLeavingWarningModal
+        isOpen={isBeforeLeavingWarningModalOpen}
+        onConfirm={handleCloseFlow}
+        onClose={handleCloseBeforeLeavingWarningModal}
+      />
+    </>
   );
 };

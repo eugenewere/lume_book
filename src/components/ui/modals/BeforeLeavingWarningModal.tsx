@@ -1,27 +1,25 @@
-import React from "react";
-import { useSelector, useDispatch } from "react-redux";
 import { AlertTriangle } from "lucide-react";
 import { ModalBase } from "./ModalBase";
 import { Button, H2 } from "../";
-import { modalsSelectors } from "../../../store/modals/modals.selectors";
-import { modalsActions } from "../../../store/modals/modals.actions";
+import { ModalsBase } from "../../../store/modals/modals.types";
 
-export const BeforeLeavingWarningModal: React.FC = () => {
-  const dispatch = useDispatch();
-  const { isOpen, onConfirm } = useSelector(
-    modalsSelectors.beforeLeavingWarningModalInfo
-  );
+type BeforeLeavingWarningModalProps = {
+  onConfirm?: () => void;
+  onClose?: () => void;
+} & ModalsBase;
 
-  const handleClose = () => {
-    dispatch(modalsActions.closeBeforeLeavingWarningModal());
-  };
-
+export const BeforeLeavingWarningModal = ({
+  isOpen,
+  onConfirm,
+  onClose,
+}: BeforeLeavingWarningModalProps) => {
   const handleConfirm = () => {
-    dispatch(modalsActions.closeBeforeLeavingWarningModal());
     onConfirm?.();
   };
 
-  if (!isOpen) return null;
+  const handleClose = () => {
+    onClose?.();
+  };
 
   return (
     <ModalBase

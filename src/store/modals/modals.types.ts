@@ -1,10 +1,4 @@
-export interface ModalsState {
-  beforeLeavingWarningModalInfo: BeforeLeavingWarningModal;
-}
-
-export type BeforeLeavingWarningModal = {
-  onConfirm?: () => void;
-} & ModalsBase;
+export interface ModalsState {}
 
 export type ModalsBase = {
   isOpen: boolean;
