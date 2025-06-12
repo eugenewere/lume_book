@@ -7,7 +7,6 @@ import {
   OrderInfoBar,
   StoryContent,
   EditorFooter,
-  StoryEditorGuide,
   GenerationStatus,
   PreviewBookInfo,
 } from "../components/editor";
@@ -55,9 +54,6 @@ export const EditorPreviewPage: React.FC = () => {
       <OrderInfoBar orderId={order._id} />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         <PreviewBookInfo />
-        <div className="my-8">
-          <StoryEditorGuide />
-        </div>
 
         <GenerationStatus />
 

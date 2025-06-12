@@ -13,7 +13,7 @@ import { paragraphSchema } from "../../../types/schemas/story.schema";
 import { ZodError } from "zod";
 import { GeneratedSocketPage } from "../../../hooks/useSocketImage";
 
-const MAX_CHARACTERS = 150;
+const MAX_CHARACTERS = 200;
 
 interface EditableStoryContentProps {
   generatedPagesMap: GeneratedPageMap;

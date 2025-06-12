@@ -28,7 +28,7 @@ export const TrustBadges: FC = () => {
     {
       icon: CreditCard,
       title: "Safe Payments",
-      description: "PCI-DSS compliant secure transactions",
+      description: "Stripe compliant secure transactions",
       color: "purple",
     },
     // {
@@ -213,7 +213,7 @@ export const TrustBadges: FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-purple-400 animate-pulse delay-700"></div>
-                <span>PCI-DSS Certified</span>
+                <span>Stripe Certified</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-orange-400 animate-pulse delay-1000"></div>

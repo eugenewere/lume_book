@@ -22,34 +22,27 @@ export const CategoryFilterComponent: React.FC<
   setFilteredStories,
   setAnimateCards,
 }) => {
-  // Make sure the initial filter is applied correctly
   useEffect(() => {
     if (selectedCategory === "all") {
       setFilteredStories(storyOptions);
     } else {
       handleCategorySelect(selectedCategory);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Handle category selection
   const handleCategorySelect = (category: string) => {
     setSelectedCategory(category);
 
-    // Filter stories based on the selected category
     if (category === "all") {
       setFilteredStories(storyOptions);
     } else {
-      // Find the selected topic
       const selectedTopic = bookTopics.find(
         (topic) => topic.category === category
       );
 
-      // If topic has no books, show empty state
       if (!selectedTopic || selectedTopic.books.length === 0) {
         setFilteredStories([]);
       } else {
-        // Filter stories by the selected category
         const filtered = storyOptions.filter(
           (story) => story.category === category
         );
@@ -57,7 +50,6 @@ export const CategoryFilterComponent: React.FC<
       }
     }
 
-    // Trigger animation
     setAnimateCards(false);
     setTimeout(() => setAnimateCards(true), 50);
   };

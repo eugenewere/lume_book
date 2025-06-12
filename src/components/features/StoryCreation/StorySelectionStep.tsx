@@ -171,7 +171,7 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredStories.map((story, index) => (
               <StoryCardComponent
-                key={story.id}
+                key={`${story.id}-${story.topic || "unknown"}`}
                 story={story}
                 index={index}
                 animateCards={animateCards}

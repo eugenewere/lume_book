@@ -7,7 +7,6 @@ import {
   EditorNoOrder,
   OrderInfoBar,
   EditorFooter,
-  StoryEditorGuide,
   GenerationStatus,
   BookPreviewModal,
   EditBookInfo,
@@ -85,9 +84,6 @@ export const EditStoryPage: React.FC = () => {
       <OrderInfoBar orderId={order._id} />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         <EditBookInfo />
-        <div className="my-8">
-          <StoryEditorGuide />
-        </div>
 
         <GenerationStatus />
 
