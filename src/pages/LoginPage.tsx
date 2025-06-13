@@ -31,7 +31,10 @@ export const LoginPage = () => {
   const [error, setError] = useState<string | null>(null);
 
   const handleSocialLogin = useCallback(async () => {
-    window.location.href = `${getBaseURl()}/auth/google`;
+    const redirectUrl = `${window.location.origin}/login-success`;
+    window.location.href = `${getBaseURl()}/auth/google?redirect_uri=${encodeURIComponent(
+      redirectUrl
+    )}`;
   }, []);
 
   const handleLoginSuccess = useCallback(

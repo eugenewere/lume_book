@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MAX_CHARACTERS } from "../../constants/editor.constants";
 
 /**
  * Schema for validating paragraph text in the story editor
@@ -8,7 +9,7 @@ import { z } from "zod";
  */
 export const paragraphSchema = z
   .string()
-  .max(150, "Maximum 150 characters allowed");
+  .max(MAX_CHARACTERS, `Maximum ${MAX_CHARACTERS} characters allowed`);
 
 /**
  * Use this version when saving the final text to trim trailing whitespace
@@ -19,4 +20,8 @@ export const finalParagraphSchema = z
     // Trim only leading and trailing whitespace while preserving internal spaces and line breaks
     return val.replace(/^\s+|\s+$/g, "");
   })
-  .pipe(z.string().max(150, "Maximum 150 characters allowed"));
+  .pipe(
+    z
+      .string()
+      .max(MAX_CHARACTERS, `Maximum ${MAX_CHARACTERS} characters allowed`)
+  );

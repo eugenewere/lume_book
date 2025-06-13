@@ -10,6 +10,7 @@ import {
   GenerationStatus,
   BookPreviewModal,
   EditBookInfo,
+  FloatingActionButton,
 } from "../components/editor";
 import { EditableStoryContent } from "../components/editor";
 import { editorActions } from "../store/editor/editor.actions";
@@ -20,8 +21,6 @@ import {
 } from "../types/orders/updateOrderStoryPages.type";
 import { formatPagesFromGeneratedPagesMap } from "../utils/story.utils";
 import { ApiResponse } from "../types/api-base";
-import { ArrowRight } from "../components/ui/icons";
-import { Button } from "../components/ui";
 
 export const EditStoryPage: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -89,19 +88,12 @@ export const EditStoryPage: React.FC = () => {
 
         <EditableStoryContent generatedPagesMap={generatedPagesMap} />
 
-        <div className="flex justify-center mt-8 mb-6">
-          <Button
-            onClick={handlePreviewClick}
-            variant="solid"
-            colorScheme="primary"
-            size="lg"
-            disabled={!isGenerationComplete}
-            rightIcon={<ArrowRight className="h-5 w-5" />}
-            className="py-4 px-10 text-lg uppercase tracking-wider"
-          >
-            Let's finish your order
-          </Button>
-        </div>
+        <FloatingActionButton
+          onClick={handlePreviewClick}
+          disabled={!isGenerationComplete}
+        >
+          ✨ Bring Story to Life!
+        </FloatingActionButton>
 
         {isBookPreviewModalOpen && <BookPreviewModal />}
       </div>

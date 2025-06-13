@@ -7,3 +7,4 @@ export { EditorFooter } from "./EditorFooter";
 export { EditorNoOrder } from "./EditorNoOrder";
 export { GenerationStatus } from "./GenerationStatus";
 export { OrderInfoBar } from "./OrderInfoBar";
+export { FloatingActionButton } from "./FloatingActionButton";

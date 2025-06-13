@@ -104,7 +104,7 @@ export const StoryCreationFlow: React.FC = () => {
     setIsBeforeLeavingWarningModalOpen(false);
   }, []);
 
-  const renderStepContent = () => {
+  const renderStepContent = useCallback(() => {
     switch (currentStep) {
       case BookCreationStep.CHILD_PROFILE:
         return <ChildProfileForm handleStepNavigation={handleStepNavigation} />;
@@ -133,7 +133,7 @@ export const StoryCreationFlow: React.FC = () => {
       default:
         return null;
     }
-  };
+  }, [currentStep, handleStepNavigation, handleLoginRedirect]);
 
   return (
     <>

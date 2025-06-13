@@ -191,6 +191,10 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
     dispatch(flowsActions.clearBookCreationChildProfile());
   }, [reset, dispatch]);
 
+  const handleLoginClick = useCallback(() => {
+    window.location.href = "/login";
+  }, []);
+
   return (
     <form
       onSubmit={handleSubmit(onFormSubmit)}
@@ -200,6 +204,29 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
         <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
           Child Profile
         </h2>
+
+        {/* Login section for unauthenticated users */}
+        {!isAuthenticated && (
+          <div className="mb-6">
+            <Card variant="outline">
+              <CardBody>
+                <div className="text-center space-y-4">
+                  <p className="text-gray-600 dark:text-gray-300">
+                    Sign in to save and manage multiple child profiles
+                  </p>
+                  <Button
+                    variant="solid"
+                    colorScheme="primary"
+                    onClick={handleLoginClick}
+                    size="sm"
+                  >
+                    Sign In
+                  </Button>
+                </div>
+              </CardBody>
+            </Card>
+          </div>
+        )}
 
         {/* Profile selector (show only when authenticated) */}
         {isAuthenticated && (

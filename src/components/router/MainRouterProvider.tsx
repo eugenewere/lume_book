@@ -17,6 +17,7 @@ import { EditorRouterWrapper } from "./RouterWrapper/EditorRouterWrapper";
 import { EditStoryPage } from "../../pages/EditStoryPage";
 import { FAQPage } from "../../pages/FAQPage";
 import { lazy, Suspense } from "react";
+import { LoginSuccessRedirect } from "../auth/LoginSuccessRedirect";
 
 // Conditionally import SandboxPage only in development using lazy loading
 const SandboxPage = import.meta.env.DEV
@@ -51,7 +52,8 @@ const AppRoutes = () => {
           </Layout>
         }
       >
-        <Route path={ROUTES.HOME} element={<HomePage />} />
+        <Route index element={<HomePage />} />
+        <Route path="login-success" element={<LoginSuccessRedirect />} />
 
         {/* Development-only Sandbox route */}
         {import.meta.env.DEV && SandboxPage && (

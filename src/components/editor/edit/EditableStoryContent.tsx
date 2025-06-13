@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
-import { PlusCircle, Trash2 } from "lucide-react";
-import { Card, CardBody, TextArea, Button } from "../../ui";
+import { PlusCircle } from "lucide-react";
+import { Card, CardBody, TextArea } from "../../ui";
 import { GeneratedPageMap } from "../../../store/editor/editor.types";
 import { useAppDispatch } from "../../../store";
 import { editorActions } from "../../../store/editor/editor.actions";
@@ -8,12 +8,10 @@ import { debounce } from "../../../utils/common.utils";
 import { isPageProcessing } from "../../../utils/story.utils";
 import { EditorCandidateImages } from "./EditorCandidateImages";
 import { StoryPreviewLoader } from "../preview/StoryContent/StoryPreviewList/StoryPreviewLoader";
-import { GeneratedPage } from "../../../models/order.model";
 import { paragraphSchema } from "../../../types/schemas/story.schema";
 import { ZodError } from "zod";
 import { GeneratedSocketPage } from "../../../hooks/useSocketImage";
-
-const MAX_CHARACTERS = 200;
+import { MAX_CHARACTERS } from "../../../constants/editor.constants";
 
 interface EditableStoryContentProps {
   generatedPagesMap: GeneratedPageMap;
@@ -26,27 +24,6 @@ export const EditableStoryContent = ({
 
   const [validationError, setValidationError] = useState<string | null>(null);
   const [localTexts, setLocalTexts] = useState<Record<string, string>>({});
-
-  const handleRemoveParagraph = useCallback(
-    (pageNumber: number, paragraphIndex: number) => {
-      dispatch(
-        editorActions.removePageParagraph({
-          pageNumber,
-          paragraphIndex,
-        })
-      );
-    },
-    []
-  );
-
-  const handleAddParagraph = useCallback((pageNumber: number) => {
-    dispatch(
-      editorActions.addPageParagraph({
-        pageNumber,
-        paragraphIndex: 0,
-      })
-    );
-  }, []);
 
   const editablePages = useMemo((): GeneratedSocketPage[] => {
     return Object.values(generatedPagesMap).slice(1);
