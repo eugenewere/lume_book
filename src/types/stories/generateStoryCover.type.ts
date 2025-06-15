@@ -9,6 +9,4 @@ export type GenerateStoryCoverRequest = {
 export type GenerateStoryCoverResponse = {
   profileInfo: ChildProfile;
   status: PredictionStatus;
-  regenerationCount: number;
-  regenerationLimit: number;
 };

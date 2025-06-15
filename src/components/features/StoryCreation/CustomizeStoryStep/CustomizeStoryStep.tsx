@@ -23,11 +23,12 @@ import {
 import { ApiResponse } from "../../../../types/api-base";
 import { CreatePreOrderResponse } from "../../../../types/orders/createPreOrder.type";
 import { ROUTES } from "../../../../constants/app";
-import { editorThunkActions } from "../../../../store/editor/editor-builders/editor.thunk-builder";
 
 const COVER_PAGE_INDEX = 0;
 
-export const CustomizeStoryStep: React.FC = () => {
+interface CustomizeStoryStepProps {}
+
+export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
@@ -35,12 +36,6 @@ export const CustomizeStoryStep: React.FC = () => {
   const selectedStoryId = useSelector(flowsSelectors.selectedStoryId);
   const isAuthenticated = useSelector(authSelectors.selectIsAuthenticated);
   const selectedPricingTier = useSelector(flowsSelectors.selectedPricingTier);
-  const coverRegenerationCount = useSelector(
-    flowsSelectors.coverRegenerationCount
-  );
-  const coverRegenerationLimit = useSelector(
-    flowsSelectors.coverRegenerationLimit
-  );
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isStarting, setIsStarting] = useState(false);
 
@@ -91,30 +86,20 @@ export const CustomizeStoryStep: React.FC = () => {
       return;
     }
 
-    try {
-      const response = await storiesApiService.generateStoryCover({
-        storyId: selectedStoryId.toString(),
-        profileInfo: childProfile,
-      });
+    const response = await storiesApiService.generateStoryCover({
+      storyId: selectedStoryId.toString(),
+      profileInfo: childProfile,
+    });
 
-      if (!response.isSucceeded || !response.data) {
-        setIsStarting(false);
-        return;
-      }
-
-      setIsStarting(true);
-      dispatch(
-        flowsActions.setBookCreationChildProfile(response.data.profileInfo)
-      );
-      dispatch(
-        flowsActions.setCoverRegenerationInfo({
-          count: response.data.regenerationCount,
-          limit: response.data.regenerationLimit,
-        })
-      );
-    } catch (error) {
+    if (!response.isSucceeded || !response.data) {
       setIsStarting(false);
+      return;
     }
+
+    setIsStarting(true);
+    dispatch(
+      flowsActions.setBookCreationChildProfile(response.data.profileInfo)
+    );
   }, [childProfile, selectedStoryId, isAuthenticated]);
 
   const coverImageOptionUrls = useMemo(() => {
@@ -149,12 +134,11 @@ export const CustomizeStoryStep: React.FC = () => {
 
     const createPreOrderResponse = (
       await dispatch(
-        editorThunkActions.createPreOrderThunk({
-          childProfile: childProfile,
+        editorActions.createPreOrderThunk({
+          childProfile,
           storyId: selectedStoryId,
           coverImageUrl: selectedImageUrl!,
           pricingTierType: selectedPricingTier.type,
-          coverRegenerationCount: coverRegenerationCount || 1,
         })
       )
     ).payload as ApiResponse<CreatePreOrderResponse>;
@@ -164,13 +148,7 @@ export const CustomizeStoryStep: React.FC = () => {
 
     navigate(`${ROUTES.EDITOR_PREVIEW}/${createPreOrderResponse.data._id}`);
     dispatch(flowsActions.resetBookCreation());
-  }, [
-    childProfile,
-    selectedStoryId,
-    selectedImageUrl,
-    selectedPricingTier,
-    coverRegenerationCount,
-  ]);
+  }, [childProfile, selectedStoryId, selectedImageUrl, selectedPricingTier]);
 
   if (!isAuthenticated) {
     return (
@@ -226,8 +204,6 @@ export const CustomizeStoryStep: React.FC = () => {
             childProfile={childProfile}
             generatedImages={coverImageOptionUrls}
             selectedImageUrl={selectedImageUrl}
-            regenerationCount={coverRegenerationCount}
-            regenerationLimit={coverRegenerationLimit}
           />
 
           {/* Image selection thumbnails */}
@@ -247,8 +223,6 @@ export const CustomizeStoryStep: React.FC = () => {
           onRegenerate={handleGenerateImage}
           onApprove={handleApprove}
           hasGeneratedImages={coverImageOptionUrls.length > 0}
-          regenerationCount={coverRegenerationCount}
-          regenerationLimit={coverRegenerationLimit}
         />
       </div>
     </div>

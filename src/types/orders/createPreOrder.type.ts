@@ -7,7 +7,6 @@ export type CreatePreOrderRequest = {
   storyId: number;
   coverImageUrl: string;
   pricingTierType: PricingTierType;
-  coverRegenerationCount?: number;
 };
 
 export type CreatePreOrderResponse = {} & Order;

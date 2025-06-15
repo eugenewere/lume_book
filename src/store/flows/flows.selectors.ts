@@ -18,12 +18,6 @@ const childProfile = (state: RootState) =>
 const selectedPricingTier = (state: RootState) =>
   state.flows.bookCreation.selectedPricingTier;
 
-const coverRegenerationCount = (state: RootState) =>
-  state.flows.bookCreation.coverRegenerationCount;
-
-const coverRegenerationLimit = (state: RootState) =>
-  state.flows.bookCreation.coverRegenerationLimit;
-
 export const flowsSelectors = {
   isBookCreationActive,
   selectedStoryId,
@@ -31,6 +25,4 @@ export const flowsSelectors = {
   childProfile,
   originalChildImageUrl,
   selectedPricingTier,
-  coverRegenerationCount,
-  coverRegenerationLimit,
 };

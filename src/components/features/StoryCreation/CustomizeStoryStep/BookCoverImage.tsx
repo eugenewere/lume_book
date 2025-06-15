@@ -9,8 +9,6 @@ interface BookCoverImageProps {
   childProfile: ChildProfile | undefined;
   generatedImages: string[];
   selectedImageUrl?: string;
-  regenerationCount?: number;
-  regenerationLimit?: number;
 }
 
 export const BookCoverImage: React.FC<BookCoverImageProps> = ({
@@ -19,8 +17,6 @@ export const BookCoverImage: React.FC<BookCoverImageProps> = ({
   childProfile,
   generatedImages,
   selectedImageUrl,
-  regenerationCount = 0,
-  regenerationLimit = 10,
 }) => {
   const renderContent = () => {
     if (isGenerating && !generateError) {
@@ -62,11 +58,6 @@ export const BookCoverImage: React.FC<BookCoverImageProps> = ({
           ? "Book Cover Preview"
           : "Ready to generate cover"}
       </p>
-      {generatedImages.length > 0 && regenerationCount > 0 && (
-        <p className="text-center text-amber-200 text-sm mt-1">
-          Generation {regenerationCount} of {regenerationLimit}
-        </p>
-      )}
     </>
   );
 };
