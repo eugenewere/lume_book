@@ -23,6 +23,7 @@ import {
 import { ApiResponse } from "../../../../types/api-base";
 import { CreatePreOrderResponse } from "../../../../types/orders/createPreOrder.type";
 import { ROUTES } from "../../../../constants/app";
+import { useGenerationLimit } from "../../../../hooks/useGenerationLimit";
 
 const COVER_PAGE_INDEX = 0;
 
@@ -38,6 +39,9 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
   const selectedPricingTier = useSelector(flowsSelectors.selectedPricingTier);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isStarting, setIsStarting] = useState(false);
+
+  const { limitStatus, canGenerate, updateLimitStatus, formatResetTime } =
+    useGenerationLimit();
 
   const {
     generatedPagesMap,
@@ -86,21 +90,51 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
       return;
     }
 
-    const response = await storiesApiService.generateStoryCover({
-      storyId: selectedStoryId.toString(),
-      profileInfo: childProfile,
-    });
-
-    if (!response.isSucceeded || !response.data) {
-      setIsStarting(false);
+    if (!canGenerate) {
       return;
     }
 
-    setIsStarting(true);
-    dispatch(
-      flowsActions.setBookCreationChildProfile(response.data.profileInfo)
-    );
-  }, [childProfile, selectedStoryId, isAuthenticated]);
+    try {
+      const response = await storiesApiService.generateStoryCover({
+        storyId: selectedStoryId.toString(),
+        profileInfo: childProfile,
+      });
+
+      if (!response.isSucceeded || !response.data) {
+        setIsStarting(false);
+
+        // Check if error is due to generation limit
+        if (response.error?.message?.includes("generation limit")) {
+          // The error middleware should have included the limit status
+          const errorData = response.error as any;
+          if (errorData.generationLimit) {
+            updateLimitStatus(errorData.generationLimit);
+          }
+        }
+        return;
+      }
+
+      // Update limit status from response
+      if (response.data.generationLimit) {
+        updateLimitStatus(response.data.generationLimit);
+      }
+
+      setIsStarting(true);
+      dispatch(
+        flowsActions.setBookCreationChildProfile(response.data.profileInfo)
+      );
+    } catch (error) {
+      setIsStarting(false);
+      console.error("Error generating cover:", error);
+      return;
+    }
+  }, [
+    childProfile,
+    selectedStoryId,
+    isAuthenticated,
+    canGenerate,
+    updateLimitStatus,
+  ]);
 
   const coverImageOptionUrls = useMemo(() => {
     return getCandidateImagesByPageNumber(COVER_PAGE_INDEX) || [];
@@ -223,6 +257,9 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
           onRegenerate={handleGenerateImage}
           onApprove={handleApprove}
           hasGeneratedImages={coverImageOptionUrls.length > 0}
+          canGenerate={canGenerate}
+          limitStatus={limitStatus}
+          formatResetTime={formatResetTime}
         />
       </div>
     </div>

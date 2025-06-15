@@ -53,6 +53,7 @@ export { PriceTag, type PriceTagProps } from "./molecules/PriceTag";
 // Additional UI Components
 export { Carousel, type CarouselProps } from "./Carousel";
 export { ToastContainer } from "./ToastContainer";
+export { GenerationLimitBadge } from "./GenerationLimitBadge";
 export { LanguageSwitcher } from "./LanguageSwitcher";
 export { ErrorBoundary } from "./ErrorBoundary";
 

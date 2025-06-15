@@ -11,6 +11,7 @@ import {
 import {
   GenerateStoryCoverRequest,
   GenerateStoryCoverResponse,
+  GenerationLimitStatus,
 } from "../../types/stories/generateStoryCover.type";
 import { REQUEST_TIMEOUT } from "../../constants/request-timeout.constants";
 
@@ -74,8 +75,22 @@ const generatePartialStoryWithAvatar = async (
   return response;
 };
 
+const getGenerationLimitStatus = async () => {
+  const options: AxiosRequestConfig = {
+    url: "/stories/generationLimit",
+    method: "get",
+    timeout: REQUEST_TIMEOUT,
+  };
+
+  const response = await storiesHttpInstance.managedRequest<{
+    generationLimit: GenerationLimitStatus;
+  }>(options);
+  return response.data?.generationLimit;
+};
+
 export const storiesApiService = {
   generateStory,
   generateStoryCover,
   generatePartialStoryWithAvatar,
+  getGenerationLimitStatus,
 };
