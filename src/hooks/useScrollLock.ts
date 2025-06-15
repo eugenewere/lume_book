@@ -4,6 +4,13 @@ export interface UseScrollLockOptions {
   preventScrollChaining?: boolean;
 }
 
+// Global state to handle nested scroll locks
+let scrollLockCount = 0;
+let globalOriginalStyles: {
+  overflow: string;
+  paddingRight: string;
+} | null = null;
+
 export const useScrollLock = <T extends HTMLElement = HTMLDivElement>(
   isLocked: boolean,
   options: UseScrollLockOptions = {}
@@ -12,6 +19,9 @@ export const useScrollLock = <T extends HTMLElement = HTMLDivElement>(
 } => {
   const { preventScrollChaining = false } = options;
   const scrollRef = useRef<T | null>(null);
+
+  // Track if this instance contributed to the lock count
+  const isContributingToLock = useRef(false);
 
   // Prevent scroll chaining on modal content
   const handleWheel = useCallback(
@@ -40,27 +50,55 @@ export const useScrollLock = <T extends HTMLElement = HTMLDivElement>(
     [preventScrollChaining]
   );
 
-  // Handle body scroll lock
+  // Handle body scroll lock with global counter
   useEffect(() => {
-    if (isLocked) {
-      const scrollbarWidth =
-        window.innerWidth - document.documentElement.clientWidth;
+    if (isLocked && !isContributingToLock.current) {
+      // This instance is now contributing to the lock
+      isContributingToLock.current = true;
+      scrollLockCount++;
 
-      document.body.style.overflow = "hidden";
+      // Only save original styles when transitioning from 0 to 1 locks
+      if (scrollLockCount === 1) {
+        globalOriginalStyles = {
+          overflow: document.body.style.overflow,
+          paddingRight: document.body.style.paddingRight,
+        };
 
-      if (scrollbarWidth > 0) {
-        document.body.style.paddingRight = `${scrollbarWidth}px`;
+        const scrollbarWidth =
+          window.innerWidth - document.documentElement.clientWidth;
+
+        document.body.style.overflow = "hidden";
+
+        if (scrollbarWidth > 0) {
+          document.body.style.paddingRight = `${scrollbarWidth}px`;
+        }
       }
-    } else {
-      // Explicitly restore when not locked
-      document.body.style.overflow = "";
-      document.body.style.paddingRight = "";
+    } else if (!isLocked && isContributingToLock.current) {
+      // This instance is no longer contributing to the lock
+      isContributingToLock.current = false;
+      scrollLockCount--;
+
+      // Only restore original styles when transitioning from 1 to 0 locks
+      if (scrollLockCount === 0 && globalOriginalStyles) {
+        document.body.style.overflow = globalOriginalStyles.overflow;
+        document.body.style.paddingRight = globalOriginalStyles.paddingRight;
+        globalOriginalStyles = null;
+      }
     }
 
     return () => {
-      // Always restore on cleanup
-      document.body.style.overflow = "";
-      document.body.style.paddingRight = "";
+      // Cleanup: If this instance was contributing to the lock, remove its contribution
+      if (isContributingToLock.current) {
+        isContributingToLock.current = false;
+        scrollLockCount--;
+
+        // Restore original styles if this was the last lock
+        if (scrollLockCount === 0 && globalOriginalStyles) {
+          document.body.style.overflow = globalOriginalStyles.overflow;
+          document.body.style.paddingRight = globalOriginalStyles.paddingRight;
+          globalOriginalStyles = null;
+        }
+      }
     };
   }, [isLocked]);
 
