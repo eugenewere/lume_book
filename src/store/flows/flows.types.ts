@@ -12,4 +12,6 @@ export interface BookCreationFlowState {
   currentStep?: BookCreationStep;
   childProfile?: ChildProfile;
   selectedPricingTier?: PricingTier;
+  coverRegenerationCount?: number;
+  coverRegenerationLimit?: number;
 }

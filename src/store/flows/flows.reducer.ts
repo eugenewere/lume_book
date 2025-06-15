@@ -74,6 +74,14 @@ export const flowsSlice = createSlice({
     resetBookCreation: (state) => {
       state.bookCreation = initialState.bookCreation;
     },
+
+    setCoverRegenerationInfo: (
+      state,
+      action: PayloadAction<{ count: number; limit: number }>
+    ) => {
+      state.bookCreation.coverRegenerationCount = action.payload.count;
+      state.bookCreation.coverRegenerationLimit = action.payload.limit;
+    },
   },
   extraReducers: flowsThunkActionsBuilder,
 });
