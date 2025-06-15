@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { FAQItem } from "./FAQItem";
 import { cn } from "../../../utils/cn";
 import { Button, H2, H3, Paragraph } from "../../ui";
 import { Helmet } from "react-helmet-async";
 import { HelpCircle, MessageCircle, Sparkles, ChevronDown } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "../../../constants/app";
 
 export interface FAQProps {
   title?: string;
@@ -30,11 +32,16 @@ export const FAQ = ({
   activeCategory,
   onCategoryChange,
 }: FAQProps) => {
+  const navigate = useNavigate();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const handleToggle = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
+
+  const handleContactSupport = useCallback(() => {
+    navigate(ROUTES.CONTACT);
+  }, []);
 
   // Enhanced structured data for FAQ SEO
   const faqStructuredData = {
@@ -212,6 +219,7 @@ export const FAQ = ({
                   for your child.
                 </Paragraph>
                 <Button
+                  onClick={handleContactSupport}
                   variant="solid"
                   colorScheme="primary"
                   size="lg"

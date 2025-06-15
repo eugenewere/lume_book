@@ -104,7 +104,7 @@ export const ContactUsPage = () => {
       </Helmet>
 
       <main
-        className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8"
+        className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 mt-8"
         id="main-content"
       >
         <article className="prose prose-slate max-w-none dark:prose-invert">
@@ -199,7 +199,7 @@ export const ContactUsPage = () => {
                           variant="solid"
                           colorScheme="primary"
                           isLoading={isSubmitting}
-                          className="px-8 py-3 text-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700"
+                          className="px-8 py-3 text-lg"
                         >
                           {t("form.submitButton")}
                         </Button>

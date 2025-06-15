@@ -1,9 +1,5 @@
 import { z } from "zod";
 
-/**
- * Contact form validation schema
- * Validates all fields required for the contact form
- */
 export const contactFormSchema = z.object({
   fullName: z.string().min(2, "Oh no! We need your magical name to proceed!"),
   email: z
