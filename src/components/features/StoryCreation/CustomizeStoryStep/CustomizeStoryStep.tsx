@@ -53,14 +53,6 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
   } = useSocketImage();
 
   useEffect(() => {
-    if (
-      generatedPagesMap[COVER_PAGE_INDEX]?.status === PredictionStatus.SUCCEEDED
-    )
-      return;
-    handleGenerateImage();
-  }, []);
-
-  useEffect(() => {
     if (!generatedPagesMap[COVER_PAGE_INDEX]) return;
 
     const selectedCandidateImageIndex = generatedPagesMap[
@@ -136,6 +128,15 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
     updateLimitStatus,
   ]);
 
+  // Clear existing images and regenerate cover when story changes
+  useEffect(() => {
+    if (selectedStoryId) {
+      // Clear all existing generated images when story changes
+      dispatch(editorActions.clearState());
+      handleGenerateImage();
+    }
+  }, [selectedStoryId]);
+
   const coverImageOptionUrls = useMemo(() => {
     return getCandidateImagesByPageNumber(COVER_PAGE_INDEX) || [];
   }, [getCandidateImagesByPageNumber]);
@@ -159,7 +160,9 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
 
   const onBack = useCallback(() => {
     dispatch(
-      flowsActions.setBookCreationFlowStep(BookCreationStep.STORY_SELECTION)
+      flowsActions.setBookCreationFlowStep(
+        BookCreationStep.CHOOSING_PRICING_TIER
+      )
     );
   }, []);
 

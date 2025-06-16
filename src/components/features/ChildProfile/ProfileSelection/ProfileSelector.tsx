@@ -23,6 +23,7 @@ export const ProfileSelector: React.FC<ProfileSelectorProps> = ({
 }) => {
   const dispatch = useAppDispatch();
   const childProfile = useSelector(flowsSelectors.childProfile);
+  const selectedStoryId = useSelector(flowsSelectors.selectedStoryId);
   const [profiles, setProfiles] = useState<ChildProfile[]>([]);
   const [selectedProfileId, setSelectedProfileId] = useState<string | null>(
     null
@@ -83,9 +84,21 @@ export const ProfileSelector: React.FC<ProfileSelectorProps> = ({
     if (!selectedProfileId) return;
 
     updateSelectedProfile(selectedProfileId);
-    onNavigateToNextStep &&
-      onNavigateToNextStep(BookCreationStep.STORY_SELECTION);
-  }, [selectedProfileId, onNavigateToNextStep, updateSelectedProfile]);
+
+    // Check if a story is already selected and skip STORY_SELECTION if so
+    if (selectedStoryId) {
+      onNavigateToNextStep &&
+        onNavigateToNextStep(BookCreationStep.STORY_PREVIEW);
+    } else {
+      onNavigateToNextStep &&
+        onNavigateToNextStep(BookCreationStep.STORY_SELECTION);
+    }
+  }, [
+    selectedProfileId,
+    onNavigateToNextStep,
+    updateSelectedProfile,
+    selectedStoryId,
+  ]);
 
   const handleClearSelection = useCallback(() => {
     setSelectedProfileId(null);

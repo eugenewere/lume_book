@@ -1,5 +1,7 @@
 import React, { useMemo } from "react";
 import { useSelector } from "react-redux";
+import { useAppDispatch } from "../../../../store";
+import { flowsActions } from "../../../../store/flows/flows.actions";
 import { Button, Card, CardBody, Badge, H2, H3, Paragraph } from "../../../ui";
 import { appConfigSelectors } from "../../../../store/appConfig/appConfig.selectors";
 import { flowsSelectors } from "../../../../store/flows/flows.selectors";
@@ -12,6 +14,7 @@ interface StoryPreviewStepProps {
 export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
   handleStepNavigation,
 }) => {
+  const dispatch = useAppDispatch();
   const selectedStoryId = useSelector(flowsSelectors.selectedStoryId);
   const storyCatalogue = useSelector(appConfigSelectors.bookCatalogue);
 
@@ -32,6 +35,7 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
   };
 
   const handleSelectAnotherStory = () => {
+    dispatch(flowsActions.clearSelectedStory());
     handleStepNavigation(BookCreationStep.STORY_SELECTION);
   };
 
