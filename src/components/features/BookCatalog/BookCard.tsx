@@ -21,7 +21,7 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
   }, [bookCatalogue.comingSoon, bookCatalogue.id, dispatch]);
 
   return (
-    <div className="group px-2 sm:px-4">
+    <div className="group px-1 sm:px-4">
       <Card
         variant="elevated"
         isPressable={!bookCatalogue.comingSoon}
@@ -68,7 +68,7 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
             {bookCatalogue.title}
           </H3>
           <div className="flex">
-            <span className="text-amber-400 font-semibold text-xs uppercase">
+            <span className="text-amber-400 font-semibold text-[10px] uppercase">
               TEACHES {category.toUpperCase()}
             </span>
           </div>

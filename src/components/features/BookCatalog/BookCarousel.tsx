@@ -132,7 +132,7 @@ export const BookCarousel: FC<BookCarouselProps> = ({
           {topic.books.map((book) => (
             <div
               key={book.id}
-              className="flex-shrink-0 px-2"
+              className="flex-shrink-0 px-3 sm:px-2"
               style={{ width: `${100 / visibleCount}%` }}
             >
               <BookCard bookCatalogue={book} category={topic.category} />
