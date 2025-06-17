@@ -7,8 +7,6 @@ import { BookCatalogue } from "../../../models/bookCatalogue.model";
 import { ArrowRight } from "../../ui/icons";
 import { H2 } from "../../ui";
 import { appConfigSelectors } from "../../../store/appConfig/appConfig.selectors";
-import { BookCategoryEnum } from "../../../enums/server.enum";
-
 const BookTopics: FC = () => {
   const bookTopics = useSelector(appConfigSelectors.bookTopics) || [];
 
@@ -19,30 +17,6 @@ const BookTopics: FC = () => {
   if (filteredTopics.length === 0) {
     return null;
   }
-
-  const convertToBookType = (book: BookCatalogue): BookCatalogue => {
-    const mappedCategories: BookCategoryEnum[] = book.category.map(
-      () => BookCategoryEnum.ADVENTURE
-    );
-
-    const mappedGenders: UIGender[] = book.gender.map((g) =>
-      g === "boy" ? UIGender.BOY : UIGender.GIRL
-    );
-
-    return {
-      id: book.id,
-      title: book.title,
-      image: {
-        default: book.image.default,
-      },
-      description: book.description,
-      comingSoon: book.comingSoon,
-      isBestseller: book.isBestseller,
-      category: mappedCategories,
-      ageGroup: book.ageGroup,
-      gender: mappedGenders,
-    };
-  };
 
   return (
     <section className="py-12 bg-gradient-to-b from-zinc-950 to-slate-900 text-white">
@@ -59,7 +33,7 @@ const BookTopics: FC = () => {
                 {topic.title}
               </H2>
               <Link
-                to={`/books?category=${topic.category}`}
+                to={`/books?category=${encodeURIComponent(topic.category)}`}
                 className="text-primary-200 hover:text-primary-300 dark:hover:text-primary-100 font-medium flex items-center transition-colors flex-shrink-0 self-start sm:self-center"
               >
                 Explore All

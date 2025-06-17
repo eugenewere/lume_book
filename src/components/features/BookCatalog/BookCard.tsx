@@ -3,11 +3,9 @@ import { Card, Badge, H3 } from "../../ui";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { useAppDispatch } from "../../../store";
 import { BookCatalogue } from "../../../models/bookCatalogue.model";
-import { BookCategoryEnum } from "../../../enums/server.enum";
-
 type BookCardProps = {
   bookCatalogue: BookCatalogue;
-  category: BookCategoryEnum;
+  category: string;
 };
 
 export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {

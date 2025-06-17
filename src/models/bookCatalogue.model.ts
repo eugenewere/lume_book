@@ -1,4 +1,3 @@
-import { BookCategoryEnum } from "../enums/server.enum";
 import { Gender } from "../types/index.type";
 
 export type BookImage = {
@@ -14,7 +13,7 @@ export type BookCatalogue = {
   description: string;
   comingSoon: boolean;
   isBestseller: boolean;
-  category: BookCategoryEnum[];
+  category: string[];
   ageGroup: number[];
   gender: Gender[];
 };

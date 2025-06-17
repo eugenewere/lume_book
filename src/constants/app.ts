@@ -21,6 +21,7 @@ export const ROUTES = {
   TERMS_OF_SERVICE: "/terms-of-service",
   FAQ: "/faq",
   SANDBOX: "/sandbox", // Development only
+  BOOKS: "/books",
 };
 
 export const NAV_LINKS = [

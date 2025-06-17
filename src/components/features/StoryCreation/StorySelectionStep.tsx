@@ -9,7 +9,7 @@ import { StoryCardComponent } from "./CategoryFilters/StoryCardComponent";
 import { appConfigSelectors } from "../../../store/appConfig/appConfig.selectors";
 import { BookTopicT } from "../../../models/bookTopic.model";
 import { BookCatalogue } from "../../../models/bookCatalogue.model";
-import { BookCategoryEnum } from "../../../enums/server.enum";
+
 import { useAppDispatch } from "../../../store";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
@@ -20,7 +20,7 @@ export interface StoryOption {
   description: string;
   coverImage: string;
   topic?: string;
-  category?: BookCategoryEnum;
+  category?: string;
 }
 
 interface StorySelectionStepProps {
@@ -48,7 +48,7 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
     title: book.title,
     description: book.description,
     coverImage: book.image.default,
-    category: topic.category as BookCategoryEnum,
+    category: topic.category,
     topic: topic.title,
   });
 
