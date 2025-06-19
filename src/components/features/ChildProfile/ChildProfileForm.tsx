@@ -21,6 +21,7 @@ import { useSelector } from "react-redux";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
 import { authSelectors } from "../../../store/auth/auth.selectors";
 import { ProfileSelector } from "./ProfileSelection";
+import { GuestSignInPrompt } from "./GuestSignInPrompt";
 import { ChildProfile } from "../../../types/child/child.types";
 import { flowsThunkActions } from "../../../store/flows/flows-builders/flows.thunk-builder";
 import { ApiResponse } from "../../../types/api-base";
@@ -191,10 +192,6 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
     dispatch(flowsActions.clearBookCreationChildProfile());
   }, [reset, dispatch]);
 
-  const handleLoginClick = useCallback(() => {
-    window.location.href = "/login";
-  }, []);
-
   return (
     <form
       onSubmit={handleSubmit(onFormSubmit)}
@@ -206,27 +203,7 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
         </h2>
 
         {/* Login section for unauthenticated users */}
-        {!isAuthenticated && (
-          <div className="mb-6">
-            <Card variant="outline">
-              <CardBody>
-                <div className="text-center space-y-4">
-                  <p className="text-gray-600 dark:text-gray-300">
-                    Sign in to save and manage multiple child profiles
-                  </p>
-                  <Button
-                    variant="solid"
-                    colorScheme="primary"
-                    onClick={handleLoginClick}
-                    size="sm"
-                  >
-                    Sign In
-                  </Button>
-                </div>
-              </CardBody>
-            </Card>
-          </div>
-        )}
+        {!isAuthenticated && <GuestSignInPrompt />}
 
         {/* Profile selector (show only when authenticated) */}
         {isAuthenticated && (

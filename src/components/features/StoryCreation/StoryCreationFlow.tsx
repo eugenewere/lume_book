@@ -15,6 +15,7 @@ import { AuthenticationStep } from "./AuthenticationStep";
 import { X } from "lucide-react";
 import { Button } from "../../ui";
 import { BeforeLeavingWarningModal } from "../../ui/modals";
+import { useResumableGuestStoryCreation } from "../../../hooks/useResumableGuestStoryCreation";
 
 export enum BookCreationStep {
   CHILD_PROFILE = "CHILD_PROFILE",
@@ -52,6 +53,7 @@ export const StoryCreationFlow: React.FC = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const currentStep = useSelector(flowsSelectors.bookCreationFlowStep);
+  const { clearGuestStoryCreationFlowState } = useResumableGuestStoryCreation();
 
   const [isOpen, setIsOpen] = useState(true);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -68,7 +70,8 @@ export const StoryCreationFlow: React.FC = () => {
 
   const handleCloseFlow = useCallback(() => {
     dispatch(flowsActions.closeBookCreation());
-  }, []);
+    clearGuestStoryCreationFlowState();
+  }, [clearGuestStoryCreationFlowState]);
 
   const handleCloseTransition = useCallback(() => {
     if (currentStep === BookCreationStep.CUSTOMIZE_STORY) {

@@ -4,7 +4,7 @@ import { Button, Card, CardBody, H2, Paragraph } from "../../ui";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
 import { BookCreationStep } from "./StoryCreationFlow";
-import { tempProfileStorage } from "../../../services/tempProfileStorage";
+import { useResumableGuestStoryCreation } from "../../../hooks/useResumableGuestStoryCreation";
 import { useAppDispatch } from "../../../store";
 
 interface AuthenticationStepProps {
@@ -16,13 +16,16 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
 }) => {
   const dispatch = useAppDispatch();
   const childProfile = useSelector(flowsSelectors.childProfile);
+  const selectedStoryId = useSelector(flowsSelectors.selectedStoryId);
+  const { saveStoryCreationState } = useResumableGuestStoryCreation();
 
   const handleLoginClick = useCallback(() => {
-    if (childProfile) {
-      tempProfileStorage.saveChildProfile(childProfile);
-    }
+    saveStoryCreationState({
+      selectedStoryId,
+      childProfile,
+    });
     onLoginRedirect();
-  }, [childProfile, onLoginRedirect]);
+  }, [childProfile, onLoginRedirect, saveStoryCreationState, selectedStoryId]);
 
   const handleBackClick = useCallback(() => {
     dispatch(

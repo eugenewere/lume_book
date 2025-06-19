@@ -3,6 +3,7 @@ import { Card, Badge, H3 } from "../../ui";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { useAppDispatch } from "../../../store";
 import { BookCatalogue } from "../../../models/bookCatalogue.model";
+
 type BookCardProps = {
   bookCatalogue: BookCatalogue;
   category: string;
@@ -16,7 +17,7 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
 
     dispatch(flowsActions.startBookCreation());
     dispatch(flowsActions.setSelectedStory(bookCatalogue.id));
-  }, [bookCatalogue.comingSoon, bookCatalogue.id, dispatch]);
+  }, [bookCatalogue.comingSoon, bookCatalogue.id]);
 
   return (
     <div className="group px-1 sm:px-4">
@@ -30,7 +31,7 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
       >
         <div className="relative overflow-hidden rounded-t-lg mb-3">
           <img
-            src={bookCatalogue.image?.default || undefined}
+            src={bookCatalogue.image?.default}
             alt={bookCatalogue.title}
             className="w-full h-40 md:h-48 lg:h-60 object-cover object-center transition-transform duration-300 group-hover:scale-105"
           />
