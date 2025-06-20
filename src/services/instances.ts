@@ -57,6 +57,7 @@ export const buildGeneralApiInstanceConfig = (baseURL: string) => {
   const config: CreateAxiosDefaults<any> = {
     baseURL,
     timeout,
+    withCredentials: true,
   };
 
   return config;
