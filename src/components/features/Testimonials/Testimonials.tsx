@@ -321,20 +321,6 @@ export const Testimonials = () => {
             ))}
           </div>
         </div>
-
-        {/* Call to action */}
-        <div className="mt-20 text-center">
-          <Paragraph variant="muted" align="center" className="mb-6">
-            Ready to create your own magical story?
-          </Paragraph>
-          <Button
-            variant="solid"
-            size="lg"
-            className="bg-gradient-to-r from-primary-500 to-pink-500 hover:from-primary-600 hover:to-pink-600 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-primary-500/25 transform hover:scale-105 transition-all duration-300"
-          >
-            Start Creating Now
-          </Button>
-        </div>
       </div>
     </section>
   );

@@ -35,7 +35,7 @@ export const GenerationLimitBadge: React.FC<GenerationLimitBadgeProps> = ({
 
   return (
     <div className={`flex flex-col items-center gap-2 ${className}`}>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-col items-center gap-3">
         <Badge
           variant="subtle"
           colorScheme={getBadgeColorScheme()}

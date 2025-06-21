@@ -32,6 +32,7 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
 }) => {
   const dispatch = useAppDispatch();
   const childProfile = useSelector(flowsSelectors.childProfile);
+  const selectedStoryId = useSelector(flowsSelectors.selectedStoryId);
   const bookTopics: BookTopicT[] =
     useSelector(appConfigSelectors.bookTopics) || [];
 
@@ -67,6 +68,12 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
 
     return options;
   }, [bookTopics]);
+
+  useEffect(() => {
+    if (!selectedStoryId) return;
+
+    handleStepNavigation(BookCreationStep.STORY_PREVIEW);
+  }, [selectedStoryId]);
 
   useEffect(() => {
     setFilteredStories(storyOptions);

@@ -235,7 +235,8 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
           size="lg"
           className="w-full md:w-auto text-sm md:text-lg"
         >
-          Continue to Format Selection
+          <span className="md:hidden">Continue</span>
+          <span className="hidden md:inline">Continue to Format Selection</span>
         </Button>
       </div>
     </div>

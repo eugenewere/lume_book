@@ -6,12 +6,14 @@ import { useRefreshToken } from "./hooks/useRefreshToken";
 import { useAppDispatch } from "./store";
 import { appConfigActions } from "./store/appConfig/appConfig.actions";
 import { ToastContainer } from "./components/ui/ToastContainer";
-
-import "./i18n/i18n";
-import "@stripe/stripe-js";
+import { StagewiseToolbar } from "@stagewise/toolbar-react";
+import { ReactPlugin } from "@stagewise-plugins/react";
 import { useSelector } from "react-redux";
 import { authSelectors } from "./store/auth/auth.selectors";
 import { useGuestFlowRestoration } from "./hooks/useGuestFlowRestoration";
+
+import "./i18n/i18n";
+import "@stripe/stripe-js";
 
 function App() {
   const dispatch = useAppDispatch();
@@ -36,6 +38,14 @@ function App() {
 
   return (
     <>
+      {import.meta.env.DEV && (
+        <StagewiseToolbar
+          enabled={true}
+          config={{
+            plugins: [ReactPlugin],
+          }}
+        />
+      )}
       <MainRouterProvider />
       <ToastContainer />
     </>

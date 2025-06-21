@@ -181,7 +181,7 @@ export const EditableStoryContent = ({
                       className="relative"
                     >
                       <TextArea
-                        rows={3}
+                        rows={6}
                         value={currentText}
                         onChange={(e) =>
                           handleTextChange(
