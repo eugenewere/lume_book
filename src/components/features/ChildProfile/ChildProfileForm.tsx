@@ -131,6 +131,11 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
     }
 
     if (selectedStoryId) {
+      if (!childProfile?._id) {
+        handleStepNavigation(BookCreationStep.PHOTO_UPLOAD);
+        return;
+      }
+
       handleStepNavigation(BookCreationStep.STORY_PREVIEW);
       return;
     }

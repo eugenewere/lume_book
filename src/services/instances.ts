@@ -58,9 +58,11 @@ export const buildGeneralApiInstanceConfig = (baseURL: string) => {
     baseURL,
     timeout,
     withCredentials: true,
-    headers: {
-      ["ngrok-skip-browser-warning"]: "true",
-    },
+    headers: import.meta.env.DEV
+      ? {
+          ["ngrok-skip-browser-warning"]: "true",
+        }
+      : {},
   };
 
   return config;
