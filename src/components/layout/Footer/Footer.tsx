@@ -43,12 +43,6 @@ export const Footer = () => {
 
   return (
     <>
-      {/* Gradient transition to footer */}
-      <div
-        className="w-full h-24 bg-gradient-to-b from-transparent to-gray-900 dark:to-black"
-        aria-hidden="true"
-      />
-
       <footer className="relative bg-black text-white">
         {/* Gradient overlay at the top of the footer for a smooth transition */}
         <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent to-black opacity-80"></div>
@@ -115,7 +109,6 @@ export const Footer = () => {
             {/* Right side - Legal links */}
             <div className="w-full md:w-1/3">
               <div className="text-center">
-                <h3 className="text-xl font-bold mb-4">Privacy Policy</h3>
                 <ul className="space-y-4">
                   {footerLinks.legal.map((link) => (
                     <li key={link.href}>

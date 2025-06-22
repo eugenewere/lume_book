@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, Sparkles, Code } from "lucide-react";
+import { Menu, X, Sparkles, Code, User } from "lucide-react";
 import { APP_NAME, NAV_LINKS, ROUTES } from "../../../constants/app";
 import { Button } from "../../../components/ui/Button";
 import Logo from "../../../assets/images/logos/Whimsy_logo_squre_transparent.png";
@@ -13,7 +13,6 @@ import { MobileMenu } from "./Menu/MobileMenu";
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
   const isAuthenticated = useSelector(authSelectors.selectIsAuthenticated);
   const dispatch = useAppDispatch();
   const headerRef = useRef<HTMLElement>(null);
@@ -125,104 +124,105 @@ export const Header = () => {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
-            {/* Logo and site name */}
-            <div className="flex-shrink-0 group">
-              <Link
-                to="/"
-                className="flex items-center space-x-3 transition-all duration-300 hover:scale-105"
-              >
-                <div className="relative">
-                  <img
-                    src={Logo}
-                    alt={`${APP_NAME} logo`}
-                    className="h-9 w-9 transition-all duration-300 group-hover:rotate-12"
-                  />
-                  {/* Subtle glow effect */}
-                  <div className="absolute inset-0 bg-primary-500/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"></div>
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xl font-bold bg-gradient-to-r from-primary-600 via-primary-700 to-blue-600 dark:from-primary-400 dark:via-primary-500 dark:to-blue-400 bg-clip-text text-transparent transition-all duration-300">
-                    {APP_NAME}
-                  </span>
-                  <span className="text-xs text-gray-500 dark:text-gray-400 opacity-0 group-hover:opacity-100 transition-all duration-300 -mt-1">
-                    AI Stories
-                  </span>
-                </div>
-              </Link>
-            </div>
+            {/* Logo and navigation together on the left */}
+            <div className="flex items-center space-x-4 lg:space-x-8">
+              {/* Logo and site name */}
+              <div className="flex-shrink-0 group">
+                <Link
+                  to={ROUTES.HOME}
+                  className="flex items-center space-x-2 lg:space-x-3 transition-all duration-300 hover:scale-105"
+                >
+                  <div className="relative">
+                    <img
+                      src={Logo}
+                      alt={`${APP_NAME} logo`}
+                      className="h-8 w-8 lg:h-9 lg:w-9 transition-all duration-300 group-hover:rotate-12"
+                    />
+                    {/* Subtle glow effect */}
+                    <div className="absolute inset-0 bg-primary-500/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"></div>
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-lg lg:text-xl font-bold bg-gradient-to-r from-primary-600 via-primary-700 to-blue-600 dark:from-primary-400 dark:via-primary-500 dark:to-blue-400 bg-clip-text text-transparent transition-all duration-300">
+                      {APP_NAME}
+                    </span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 opacity-0 group-hover:opacity-100 transition-all duration-300 -mt-1">
+                      AI Stories
+                    </span>
+                  </div>
+                </Link>
+              </div>
 
-            {/* Desktop navigation */}
-            <nav className="hidden md:block">
-              <ul className="flex items-center space-x-1">
-                {NAV_LINKS.map((link, index) => (
-                  <li key={link.href}>
-                    <Link
-                      to={link.href}
-                      className="relative px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 
+              {/* Desktop navigation */}
+              <nav className="hidden md:block">
+                <ul className="flex items-center space-x-1">
+                  {NAV_LINKS.map((link, index) => (
+                    <li key={link.href}>
+                      <Link
+                        to={link.href}
+                        className="relative px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 
                                transition-all duration-300 rounded-full hover:text-primary-600 dark:hover:text-primary-400
                                hover:bg-gray-50/50 dark:hover:bg-gray-800/50 backdrop-blur-sm
                                group"
-                      onMouseEnter={() => setHoveredLink(link.href)}
-                      onMouseLeave={() => setHoveredLink(null)}
-                    >
-                      <span className="relative z-10">{link.label}</span>
+                      >
+                        <span className="relative z-10">{link.label}</span>
 
-                      {/* Animated background */}
-                      <div
-                        className={`absolute inset-0 bg-gradient-to-r from-primary-500/10 to-blue-500/10 
+                        {/* Animated background */}
+                        <div
+                          className={`absolute inset-0 bg-gradient-to-r from-primary-500/10 to-blue-500/10 
                                      rounded-full scale-0 group-hover:scale-100 transition-transform duration-300 ease-out`}
-                      ></div>
+                        ></div>
 
-                      {/* Hover indicator */}
-                      <div
-                        className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 
+                        {/* Hover indicator */}
+                        <div
+                          className={`absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 
                                      bg-gradient-to-r from-primary-500 to-blue-500 rounded-full
                                      group-hover:w-3/4 transition-all duration-300 ease-out`}
-                      ></div>
+                        ></div>
 
-                      {/* Sparkle effect on hover */}
-                      <Sparkles
-                        className={`absolute top-1 right-1 h-3 w-3 text-primary-500 opacity-0 
+                        {/* Sparkle effect on hover */}
+                        <Sparkles
+                          className={`absolute top-1 right-1 h-3 w-3 text-primary-500 opacity-0 
                                           group-hover:opacity-100 transition-all duration-300 delay-100
                                           animate-pulse`}
-                      />
-                    </Link>
-                  </li>
-                ))}
+                        />
+                      </Link>
+                    </li>
+                  ))}
 
-                {/* Development-only Sandbox link */}
-                {import.meta.env.DEV && (
-                  <li>
-                    <Link
-                      to={ROUTES.SANDBOX}
-                      className="relative px-3 py-1.5 text-xs font-medium text-orange-600 dark:text-orange-400
+                  {/* Development-only Sandbox link */}
+                  {import.meta.env.DEV && (
+                    <li>
+                      <Link
+                        to={ROUTES.SANDBOX}
+                        className="relative px-3 py-1.5 text-xs font-medium text-orange-600 dark:text-orange-400
                                transition-all duration-300 rounded-full hover:text-orange-700 dark:hover:text-orange-300
                                hover:bg-orange-50/50 dark:hover:bg-orange-900/20 backdrop-blur-sm
                                border border-orange-300/50 dark:border-orange-600/50 hover:border-orange-500/70
                                group ml-2"
-                      title="Development Sandbox - Design System Components"
-                    >
-                      <span className="relative z-10 flex items-center gap-1">
-                        <Code className="h-3 w-3" />
-                        DEV
-                      </span>
+                        title="Development Sandbox - Design System Components"
+                      >
+                        <span className="relative z-10 flex items-center gap-1">
+                          <Code className="h-3 w-3" />
+                          DEV
+                        </span>
 
-                      {/* Animated background */}
-                      <div
-                        className="absolute inset-0 bg-gradient-to-r from-orange-500/10 to-red-500/10 
+                        {/* Animated background */}
+                        <div
+                          className="absolute inset-0 bg-gradient-to-r from-orange-500/10 to-red-500/10 
                                    rounded-full scale-0 group-hover:scale-100 transition-transform duration-300 ease-out"
-                      ></div>
+                        ></div>
 
-                      {/* Pulse animation */}
-                      <div
-                        className="absolute inset-0 border border-orange-400/30 rounded-full 
+                        {/* Pulse animation */}
+                        <div
+                          className="absolute inset-0 border border-orange-400/30 rounded-full 
                                    animate-ping group-hover:animate-none"
-                      ></div>
-                    </Link>
-                  </li>
-                )}
-              </ul>
-            </nav>
+                        ></div>
+                      </Link>
+                    </li>
+                  )}
+                </ul>
+              </nav>
+            </div>
 
             {/* Desktop CTA */}
             <div className="hidden md:flex items-center space-x-3">
@@ -270,7 +270,20 @@ export const Header = () => {
             </div>
 
             {/* Mobile menu button */}
-            <div className="flex md:hidden">
+            <div className="flex md:hidden items-center space-x-2">
+              {/* Authenticated user indicator */}
+              {isAuthenticated && (
+                <div
+                  className="flex items-center space-x-1 px-2 py-1 bg-primary-50/80 dark:bg-primary-900/30 
+                               border border-primary-200/50 dark:border-primary-700/50 rounded-full backdrop-blur-sm"
+                >
+                  <User className="w-3 h-3 text-primary-600 dark:text-primary-400" />
+                  <span className="text-xs font-medium text-primary-700 dark:text-primary-300">
+                    Signed In
+                  </span>
+                </div>
+              )}
+
               <Button
                 variant="ghost"
                 size="sm"

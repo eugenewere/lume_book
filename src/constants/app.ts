@@ -25,8 +25,12 @@ export const ROUTES = {
 };
 
 export const NAV_LINKS = [
-  { label: "About", href: ROUTES.ABOUT },
+  // { label: "About", href: ROUTES.ABOUT }, // Commented out for now
   { label: "Contact", href: ROUTES.CONTACT },
+  { label: "Privacy Policy", href: ROUTES.PRIVACY_POLICY },
+  { label: "Terms of Service", href: ROUTES.TERMS_OF_SERVICE },
+  { label: "Shipping Policy", href: ROUTES.SHIPPING_POLICY },
+  { label: "FAQ", href: ROUTES.FAQ },
 ];
 
 // Development-only navigation links

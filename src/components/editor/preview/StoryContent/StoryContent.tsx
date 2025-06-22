@@ -1,13 +1,10 @@
-import React, { useCallback } from "react";
+import React from "react";
 import { useSelector } from "react-redux";
-import { Lock, Sparkles, AlertCircle } from "lucide-react";
-import { PaymentService } from "../../../../services/http/payment.service";
-import { CreateCheckoutSessionRequest } from "../../../../types/payment/CheckoutSession.type";
-import { PaymentCurrencyEnum } from "../../../../enums/paymentCurrency.enum";
+import { Lock, AlertCircle } from "lucide-react";
 import { editorSelectors } from "../../../../store/editor/editor.selectors";
 import StoryPreviewList from "./StoryPreviewList/StoryPreviewList";
 import { GeneratedPageMap } from "../../../../store/editor/editor.types";
-import { Card, CardBody, Button } from "../../../ui";
+import { Card, CardBody } from "../../../ui";
 import { Text, Span } from "../../../ui/atoms/Text/Text";
 import { Heading } from "../../../ui/atoms/Heading/Heading";
 
@@ -18,25 +15,7 @@ interface StoryContentProps {
 export const StoryContent: React.FC<StoryContentProps> = ({
   generatedPagesMap,
 }) => {
-  const isGenerationComplete = useSelector(
-    editorSelectors.isGenerationComplete
-  );
   const order = useSelector(editorSelectors.order);
-
-  const handleUnlock = useCallback(async () => {
-    if (!order?._id) return;
-
-    const item: CreateCheckoutSessionRequest = {
-      orderId: order._id,
-      bookTitle: order?.storyDetails?.title || "Adventure Book",
-    };
-
-    const response = await PaymentService.createCheckoutSession(item);
-
-    if (!response.isSucceeded || !response.data) return;
-
-    window.location.href = response.data.url;
-  }, [order]);
 
   const generatedPages = Object.keys(generatedPagesMap).length;
   const generatedPagesValues = Object.values(generatedPagesMap);
@@ -49,7 +28,7 @@ export const StoryContent: React.FC<StoryContentProps> = ({
         variant="filled"
         className="mb-4 bg-amber-50 dark:bg-amber-900/30 border-amber-200 dark:border-amber-700"
       >
-        <CardBody className="p-3 flex items-center justify-between">
+        <CardBody className="p-3 flex items-center">
           <div className="flex items-center">
             <div className="bg-amber-100 dark:bg-amber-800 p-2 rounded-full mr-3">
               <Lock className="h-4 w-4 text-amber-600 dark:text-amber-300" />
@@ -69,16 +48,6 @@ export const StoryContent: React.FC<StoryContentProps> = ({
               </Text>
             </div>
           </div>
-          <Button
-            onClick={handleUnlock}
-            disabled={!isGenerationComplete}
-            variant="solid"
-            colorScheme="warning"
-            size="sm"
-            leftIcon={<Sparkles className="h-3 w-3" />}
-          >
-            Unlock
-          </Button>
         </CardBody>
       </Card>
 
@@ -149,20 +118,6 @@ export const StoryContent: React.FC<StoryContentProps> = ({
               </div>
             </div>
           )}
-
-          <div className="text-center mt-8">
-            <Button
-              onClick={handleUnlock}
-              disabled={!isGenerationComplete}
-              variant="solid"
-              colorScheme="warning"
-              size="lg"
-              leftIcon={<Sparkles className="h-5 w-5" />}
-              className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 mx-auto"
-            >
-              Unlock Full Story
-            </Button>
-          </div>
         </>
       )}
     </div>
