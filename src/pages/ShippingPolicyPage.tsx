@@ -43,7 +43,7 @@ export const ShippingPolicyPage = () => {
       </Helmet>
 
       <main
-        className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8"
+        className="mx-auto max-w-3xl px-4 py-12 mt-16 sm:px-6 lg:px-8"
         id="main-content"
       >
         <article className="prose prose-slate max-w-none dark:prose-invert">

@@ -6,6 +6,7 @@ import { loginSchema, type LoginFormValues } from "../../../types/schemas";
 import { ControlledInput, ControlledCheckbox } from "../controllers";
 import { useCallback } from "react";
 import { authApiService } from "../../../services/http/auth.service";
+import { ROUTES } from "../../../constants/app";
 
 interface ManualSignUpFormProps {
   isLoading: boolean;
@@ -22,7 +23,7 @@ export const ManualSignUpForm = ({
       email: "",
       phone: "",
       termsAccepted: true,
-      orderUpdatesConsent: false,
+      orderUpdatesConsent: true,
       promotionalConsent: false,
     },
   });
@@ -32,6 +33,10 @@ export const ManualSignUpForm = ({
       const loginResponse = await authApiService.login({
         email: data.email as string,
         phone: data.phone as string,
+        messageConsentPreferences: {
+          promotionalConsent: data.promotionalConsent ?? false,
+          orderUpdatesConsent: data.orderUpdatesConsent ?? false,
+        },
       });
 
       if (!loginResponse.isSucceeded || !loginResponse.data) {
@@ -76,14 +81,14 @@ export const ManualSignUpForm = ({
               <>
                 I agree to the{" "}
                 <Link
-                  to="/terms"
+                  to={ROUTES.TERMS_OF_SERVICE}
                   className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 underline"
                 >
                   Terms of Service
                 </Link>{" "}
                 and{" "}
                 <Link
-                  to="/privacy"
+                  to={ROUTES.PRIVACY_POLICY}
                   className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 underline"
                 >
                   Privacy Policy

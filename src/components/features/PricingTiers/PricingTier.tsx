@@ -207,13 +207,7 @@ export const PricingTier: FC<PricingTierProps> = ({
               className="text-white"
               label={isPrinted ? "per book" : "per download"}
             />
-            <div className="flex flex-col min-w-0 flex-1">
-              {isPrinted && (
-                <span className="text-green-400 text-xs font-medium">
-                  + Free shipping
-                </span>
-              )}
-            </div>
+            <div className="flex flex-col min-w-0 flex-1"></div>
           </div>
 
           {/* Value proposition */}

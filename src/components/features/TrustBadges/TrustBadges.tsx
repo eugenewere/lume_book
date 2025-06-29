@@ -142,11 +142,11 @@ export const TrustBadges: FC = () => {
           </div>
 
           {/* Enhanced badges grid with staggered animation */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6 max-w-7xl mx-auto">
+          <div className="flex flex-wrap justify-center gap-6 max-w-7xl mx-auto">
             {badges.map((badge, index) => (
               <div
                 key={index}
-                className="group"
+                className="group w-full sm:w-80 lg:w-72"
                 style={{
                   animationDelay: `${index * 100}ms`,
                 }}

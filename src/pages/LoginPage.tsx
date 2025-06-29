@@ -19,6 +19,7 @@ import { authApiService } from "../services/http/auth.service";
 import { LoggedInUser } from "../models/user.model";
 import { authActions } from "../store/auth/auth.actions";
 import { ROUTES } from "../constants/app";
+import { LoginRequest } from "../types/auth/login.type";
 
 export const LoginPage = () => {
   const isLoading = useSelector(globalSelectors.isLoading);
@@ -28,6 +29,12 @@ export const LoginPage = () => {
   const [userId, setUserId] = useState<string | null>(null);
   const [userEmail, setUserEmail] = useState<string>("");
   const [userPhone, setUserPhone] = useState<string>("");
+  const [messageConsentPreferences, setMessageConsentPreferences] = useState<
+    LoginRequest["messageConsentPreferences"]
+  >({
+    promotionalConsent: false,
+    orderUpdatesConsent: true,
+  });
   const [error, setError] = useState<string | null>(null);
 
   const handleSocialLogin = useCallback(async () => {
@@ -72,6 +79,7 @@ export const LoginPage = () => {
       const response = await authApiService.login({
         email: userEmail,
         phone: userPhone,
+        messageConsentPreferences,
       });
 
       if (!response.isSucceeded || !response.data) {
@@ -80,7 +88,7 @@ export const LoginPage = () => {
     } catch (_error) {
       setError("Failed to resend verification code. Please try again.");
     }
-  }, [userEmail, userPhone]);
+  }, [userEmail, userPhone, messageConsentPreferences]);
 
   const handleBackToLogin = useCallback(() => {
     setShowOTPVerification(false);
