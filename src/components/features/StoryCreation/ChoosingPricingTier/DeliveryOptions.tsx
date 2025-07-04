@@ -40,14 +40,14 @@ export const DeliveryOptions: React.FC<DeliveryOptionsProps> = ({
                 value="home"
                 checked={requiresPickup === false}
                 onChange={() => {}}
-                className="mt-1.5 w-4 h-4 text-blue-600 bg-transparent border-2 border-gray-400 focus:ring-blue-500 focus:ring-2"
+                className="mt-2 w-4 h-4 text-blue-600 bg-transparent border-2 border-gray-400 focus:ring-blue-500 focus:ring-2 flex-shrink-0"
               />
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
                     <Home className="w-5 h-5 text-blue-400" />
                   </div>
-                  <div>
+                  <div className="flex-1">
                     <Paragraph
                       size="md"
                       weight="semibold"
@@ -65,11 +65,7 @@ export const DeliveryOptions: React.FC<DeliveryOptionsProps> = ({
                     </Paragraph>
                   </div>
                 </div>
-                <Paragraph
-                  size="sm"
-                  variant="muted"
-                  className="text-gray-300 ml-13"
-                >
+                <Paragraph size="sm" variant="muted" className="text-gray-300">
                   📦 Your premium hardcover book will arrive in 7 business days
                   with free shipping
                 </Paragraph>
@@ -87,14 +83,14 @@ export const DeliveryOptions: React.FC<DeliveryOptionsProps> = ({
                 value="pickup"
                 checked={requiresPickup === true}
                 onChange={() => {}}
-                className="mt-1.5 w-4 h-4 text-blue-600 bg-transparent border-2 border-gray-400 focus:ring-blue-500 focus:ring-2"
+                className="mt-2 w-4 h-4 text-blue-600 bg-transparent border-2 border-gray-400 focus:ring-blue-500 focus:ring-2 flex-shrink-0"
               />
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
                     <MapPin className="w-5 h-5 text-green-400" />
                   </div>
-                  <div>
+                  <div className="flex-1">
                     <Paragraph
                       size="md"
                       weight="semibold"
@@ -112,11 +108,7 @@ export const DeliveryOptions: React.FC<DeliveryOptionsProps> = ({
                     </Paragraph>
                   </div>
                 </div>
-                <Paragraph
-                  size="sm"
-                  variant="muted"
-                  className="text-gray-300 ml-13"
-                >
+                <Paragraph size="sm" variant="muted" className="text-gray-300">
                   🏪 Ready for pickup in 5-7 business days from our store
                   location
                 </Paragraph>
