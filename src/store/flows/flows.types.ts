@@ -12,4 +12,5 @@ export interface BookCreationFlowState {
   currentStep?: BookCreationStep;
   childProfile?: ChildProfile;
   selectedPricingTier?: PricingTier;
+  requiresPickup?: boolean;
 }

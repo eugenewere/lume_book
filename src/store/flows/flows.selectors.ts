@@ -18,6 +18,9 @@ const childProfile = (state: RootState) =>
 const selectedPricingTier = (state: RootState) =>
   state.flows.bookCreation.selectedPricingTier;
 
+const requiresPickup = (state: RootState) =>
+  state.flows.bookCreation.requiresPickup;
+
 export const flowsSelectors = {
   isBookCreationActive,
   selectedStoryId,
@@ -25,4 +28,5 @@ export const flowsSelectors = {
   childProfile,
   originalChildImageUrl,
   selectedPricingTier,
+  requiresPickup,
 };

@@ -71,6 +71,10 @@ export const flowsSlice = createSlice({
       state.bookCreation.selectedPricingTier = undefined;
     },
 
+    setRequiresPickup: (state, action: PayloadAction<boolean>) => {
+      state.bookCreation.requiresPickup = action.payload;
+    },
+
     resetBookCreation: (state) => {
       state.bookCreation = initialState.bookCreation;
     },

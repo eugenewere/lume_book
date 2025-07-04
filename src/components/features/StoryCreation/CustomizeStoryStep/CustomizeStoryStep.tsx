@@ -4,8 +4,6 @@ import { BookCreationStep } from "../StoryCreationFlow";
 import { ArrowLeft } from "lucide-react";
 import { Button, H2 } from "../../../ui";
 import { storiesApiService } from "../../../../services/http/stories.service";
-import { authSelectors } from "../../../../store/auth/auth.selectors";
-import { AuthRequiredComponent } from "../AuthRequiredComponent";
 import { editorActions } from "../../../../store/editor/editor.actions";
 import { useAppDispatch } from "../../../../store";
 import { flowsActions } from "../../../../store/flows/flows.actions";
@@ -27,16 +25,14 @@ import { useGenerationLimit } from "../../../../hooks/useGenerationLimit";
 
 const COVER_PAGE_INDEX = 0;
 
-interface CustomizeStoryStepProps {}
-
-export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
+export const CustomizeStoryStep: React.FC = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
   const childProfile = useSelector(flowsSelectors.childProfile);
   const selectedStoryId = useSelector(flowsSelectors.selectedStoryId);
-  const isAuthenticated = useSelector(authSelectors.selectIsAuthenticated);
   const selectedPricingTier = useSelector(flowsSelectors.selectedPricingTier);
+  const requiresPickup = useSelector(flowsSelectors.requiresPickup);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isStarting, setIsStarting] = useState(false);
 
@@ -78,10 +74,6 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
       return;
     }
 
-    if (!isAuthenticated) {
-      return;
-    }
-
     if (!canGenerate) {
       return;
     }
@@ -120,13 +112,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
       console.error("Error generating cover:", error);
       return;
     }
-  }, [
-    childProfile,
-    selectedStoryId,
-    isAuthenticated,
-    canGenerate,
-    updateLimitStatus,
-  ]);
+  }, [childProfile, selectedStoryId, canGenerate, updateLimitStatus]);
 
   // Clear existing images and regenerate cover when story changes
   useEffect(() => {
@@ -176,6 +162,7 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
           storyId: selectedStoryId,
           coverImageUrl: selectedImageUrl!,
           pricingTierType: selectedPricingTier.type,
+          requiresPickup: requiresPickup,
         })
       )
     ).payload as ApiResponse<CreatePreOrderResponse>;
@@ -185,16 +172,13 @@ export const CustomizeStoryStep: React.FC<CustomizeStoryStepProps> = ({}) => {
 
     navigate(`${ROUTES.EDITOR_PREVIEW}/${createPreOrderResponse.data._id}`);
     dispatch(flowsActions.resetBookCreation());
-  }, [childProfile, selectedStoryId, selectedImageUrl, selectedPricingTier]);
-
-  if (!isAuthenticated) {
-    return (
-      <AuthRequiredComponent
-        onBack={onBack}
-        message="You need to be signed in to generate a personalized story cover. Please sign in to continue."
-      />
-    );
-  }
+  }, [
+    childProfile,
+    selectedStoryId,
+    selectedImageUrl,
+    selectedPricingTier,
+    requiresPickup,
+  ]);
 
   return (
     <div className="p-6 h-full w-full overflow-auto bg-gradient-to-b from-slate-800 to-slate-900">

@@ -7,6 +7,7 @@ export type CreatePreOrderRequest = {
   storyId: number;
   coverImageUrl: string;
   pricingTierType: PricingTierType;
+  requiresPickup?: boolean;
 };
 
 export type CreatePreOrderResponse = {} & Order;

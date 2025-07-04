@@ -103,8 +103,8 @@ export const PricingTier: FC<PricingTierProps> = ({
 }) => {
   const features = getTierFeatures(tier.type as TierType);
   const styling = getTierStyling(tier.type as TierType);
-  const isDisabled = tier.enabled === false;
   const isPrinted = tier.type === "printed";
+  const isDisabled = tier.enabled === false && !isPrinted;
 
   const handleClick = useCallback(() => {
     if (isDisabled) return;

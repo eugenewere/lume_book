@@ -1,4 +1,4 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Paragraph } from "../../../ui";
 import { flowsActions } from "../../../../store/flows/flows.actions";
@@ -9,6 +9,7 @@ import { PricingTier } from "../../../../models/countryPricing.model";
 import { PricingTierHeader } from "./PricingTierHeader";
 import { PricingTierCard } from "./PricingTierCard";
 import { PricingTierActions } from "./PricingTierActions";
+import { DeliveryOptions } from "./DeliveryOptions";
 
 interface ChoosingPricingTierProps {
   handleStepNavigation: (step: BookCreationStep) => void;
@@ -19,11 +20,13 @@ export const ChoosingPricingTier: React.FC<ChoosingPricingTierProps> = ({
 }) => {
   const dispatch = useDispatch();
   const selectedPricingTier = useSelector(flowsSelectors.selectedPricingTier);
+  const requiresPickup = useSelector(flowsSelectors.requiresPickup);
   const countryPricing = useSelector(appConfigSelectors.countryPricing);
 
   const handleTierSelect = useCallback(
     (pricingTier: PricingTier) => {
-      if (pricingTier.enabled) {
+      // Allow printed books regardless of backend enabled setting
+      if (pricingTier.enabled || pricingTier.type === "printed") {
         dispatch(flowsActions.setSelectedPricingTier(pricingTier));
       }
     },
@@ -40,6 +43,19 @@ export const ChoosingPricingTier: React.FC<ChoosingPricingTierProps> = ({
     handleStepNavigation(BookCreationStep.STORY_PREVIEW);
   }, [handleStepNavigation]);
 
+  const handleDeliveryOptionChange = useCallback((requiresPickup: boolean) => {
+    dispatch(flowsActions.setRequiresPickup(requiresPickup));
+  }, []);
+
+  useEffect(() => {
+    if (
+      selectedPricingTier?.type === "printed" &&
+      requiresPickup === undefined
+    ) {
+      dispatch(flowsActions.setRequiresPickup(false));
+    }
+  }, [selectedPricingTier, requiresPickup]);
+
   if (!countryPricing?.pricingTiers?.length) {
     return (
       <div className="flex justify-center items-center p-8">
@@ -49,11 +65,11 @@ export const ChoosingPricingTier: React.FC<ChoosingPricingTierProps> = ({
   }
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
+    <div className="max-w-3xl mx-auto space-y-4 px-4">
       <PricingTierHeader />
 
       {/* Tier Options */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto pt-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 max-w-2xl mx-auto pt-4 md:pt-8">
         {countryPricing.pricingTiers.map((tier) => (
           <PricingTierCard
             key={tier._id}
@@ -64,6 +80,14 @@ export const ChoosingPricingTier: React.FC<ChoosingPricingTierProps> = ({
           />
         ))}
       </div>
+
+      {/* Delivery Options - Show only for printed books */}
+      {selectedPricingTier?.type === "printed" && (
+        <DeliveryOptions
+          requiresPickup={requiresPickup}
+          onDeliveryOptionChange={handleDeliveryOptionChange}
+        />
+      )}
 
       <PricingTierActions
         selectedPricingTier={selectedPricingTier || null}

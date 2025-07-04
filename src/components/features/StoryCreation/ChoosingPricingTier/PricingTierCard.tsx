@@ -19,7 +19,7 @@ const getTierFeatures = (type: string) => {
   if (type === "printed") {
     return [
       "Premium hardcover",
-      "Free shipping",
+      "5-7 business days delivery",
       "Digital copy included",
       "Vibrant colors",
     ];
@@ -42,7 +42,8 @@ export const PricingTierCard: React.FC<PricingTierCardProps> = ({
   currency,
   onSelect,
 }) => {
-  const isDisabled = !tier.enabled;
+  const isPrinted = tier.type === "printed";
+  const isDisabled = !tier.enabled && !isPrinted;
   const IconComponent = getTierIcon(tier.type);
   const features = getTierFeatures(tier.type);
   const badge = getTierBadge(tier.type);
@@ -63,7 +64,7 @@ export const PricingTierCard: React.FC<PricingTierCardProps> = ({
     >
       {/* Badge - Only for enabled tiers */}
       {badge && !isDisabled && (
-        <div className="absolute -top-2 left-1/2 transform -translate-x-1/2 z-10">
+        <div className="absolute top-2 right-2 z-10">
           <Badge
             variant="solid"
             colorScheme="secondary"
@@ -75,11 +76,11 @@ export const PricingTierCard: React.FC<PricingTierCardProps> = ({
         </div>
       )}
 
-      <CardBody className="p-6 space-y-3">
+      <CardBody className="p-4 md:p-6 space-y-2 md:space-y-3">
         {/* Icon */}
         <div
           className={cn(
-            "w-10 h-10 mx-auto rounded-full flex items-center justify-center",
+            "w-8 h-8 md:w-10 md:h-10 mx-auto rounded-full flex items-center justify-center",
             isSelected && !isDisabled
               ? "bg-blue-100 dark:bg-blue-900/30"
               : isDisabled
@@ -88,11 +89,11 @@ export const PricingTierCard: React.FC<PricingTierCardProps> = ({
           )}
         >
           {isDisabled ? (
-            <Lock className="w-5 h-5 text-gray-400 dark:text-gray-500" />
+            <Lock className="w-4 h-4 md:w-5 md:h-5 text-gray-400 dark:text-gray-500" />
           ) : (
             <IconComponent
               className={cn(
-                "w-5 h-5",
+                "w-4 h-4 md:w-5 md:h-5",
                 isSelected
                   ? "text-blue-600 dark:text-blue-400"
                   : "text-gray-600 dark:text-gray-400"
@@ -102,19 +103,39 @@ export const PricingTierCard: React.FC<PricingTierCardProps> = ({
         </div>
 
         {/* Title and Description */}
-        <div className="text-center space-y-2">
+        <div className="text-center space-y-1 md:space-y-2">
           <H3 size="md" weight="semibold" variant="default">
             {tier.title}
           </H3>
           {!isDisabled && (
-            <Paragraph size="sm" variant="muted" className="leading-relaxed">
+            <Paragraph
+              size="sm"
+              variant="muted"
+              className="leading-tight md:leading-relaxed hidden md:block"
+            >
               {tier.type === "printed"
                 ? "Premium hardcover book delivered to your door"
                 : "Instant download, perfect for immediate reading"}
             </Paragraph>
           )}
+          {/* Mobile-optimized shorter description */}
+          {!isDisabled && (
+            <Paragraph
+              size="xs"
+              variant="muted"
+              className="leading-tight block md:hidden"
+            >
+              {tier.type === "printed"
+                ? "Hardcover delivery"
+                : "Instant download"}
+            </Paragraph>
+          )}
           {isDisabled && (
-            <Paragraph size="sm" variant="muted" className="leading-relaxed">
+            <Paragraph
+              size="sm"
+              variant="muted"
+              className="leading-tight md:leading-relaxed"
+            >
               This option will be available soon
             </Paragraph>
           )}
@@ -126,50 +147,54 @@ export const PricingTierCard: React.FC<PricingTierCardProps> = ({
             <PriceTag
               amount={tier.price}
               currency={currency}
-              size="lg"
+              size="md"
               variant={isSelected ? "primary" : "default"}
             />
           ) : (
             <Badge
               variant="outline"
               colorScheme="warning"
-              size="md"
-              className="px-4 py-2 font-bold"
+              size="sm"
+              className="px-3 py-1 font-bold"
             >
               Coming Soon
             </Badge>
           )}
         </div>
 
-        {/* Features */}
+        {/* Features - Condensed for mobile */}
         {!isDisabled && (
-          <div className="space-y-2">
-            {features.map((feature, index) => (
+          <div className="space-y-1 md:space-y-2">
+            {features.slice(0, 2).map((feature, index) => (
               <div key={index} className="flex items-center gap-2 text-left">
-                <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
+                <Check className="w-3 h-3 md:w-4 md:h-4 text-green-500 flex-shrink-0" />
                 <Paragraph
-                  size="sm"
+                  size="xs"
                   variant="muted"
-                  className="leading-relaxed"
+                  className="leading-tight md:text-sm"
                 >
                   {feature}
                 </Paragraph>
               </div>
             ))}
-          </div>
-        )}
-
-        {/* Selection Indicator */}
-        {isSelected && !isDisabled && (
-          <div className="flex items-center justify-center gap-2 pt-2">
-            <div className="w-2 h-2 bg-blue-500 rounded-full" />
-            <Paragraph
-              size="sm"
-              variant="default"
-              className="font-medium text-blue-600 dark:text-blue-400"
-            >
-              Selected
-            </Paragraph>
+            {/* Show remaining features only on desktop */}
+            <div className="hidden md:block space-y-2">
+              {features.slice(2).map((feature, index) => (
+                <div
+                  key={index + 2}
+                  className="flex items-center gap-2 text-left"
+                >
+                  <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
+                  <Paragraph
+                    size="sm"
+                    variant="muted"
+                    className="leading-relaxed"
+                  >
+                    {feature}
+                  </Paragraph>
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </CardBody>
