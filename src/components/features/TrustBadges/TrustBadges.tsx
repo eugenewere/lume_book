@@ -101,6 +101,9 @@ export const TrustBadges: FC = () => {
       <section className="relative py-20 overflow-hidden">
         {/* Enhanced background with depth */}
         <div className="absolute inset-0 bg-gradient-to-br from-black via-zinc-950 to-slate-900">
+          {/* Top gradient blend with hero component */}
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black to-transparent"></div>
+
           {/* Animated background elements */}
           <div className="absolute inset-0 opacity-20">
             <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary-500/10 rounded-full blur-3xl animate-pulse"></div>

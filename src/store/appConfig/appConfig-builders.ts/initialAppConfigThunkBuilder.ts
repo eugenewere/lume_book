@@ -20,6 +20,7 @@ export const initialAppConfigThunkBuilder = (
     state.bookCatalogue = action.payload.data.config.bookCatalogue;
     state.bookTopics = action.payload.data.config.bookTopics;
     state.countryPricing = action.payload.data.config.countryPricing;
+    state.heroImages = action.payload.data.config.heroImages || [];
 
     if (!action.payload.data.config.supportContact) {
       state.supportContact = {

@@ -3,6 +3,8 @@ import { Card, Badge, H3, Image } from "../../ui";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { useAppDispatch } from "../../../store";
 import { BookCatalogue } from "../../../models/bookCatalogue.model";
+import { useSkeletonLoader } from "../../../hooks/useSkeletonLoader";
+import { BookCardSkeleton } from "./BookCardSkeleton";
 
 type BookCardProps = {
   bookCatalogue: BookCatalogue;
@@ -12,12 +14,18 @@ type BookCardProps = {
 export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
   const dispatch = useAppDispatch();
 
+  const { showSkeleton } = useSkeletonLoader({
+    images: bookCatalogue.image?.default ? [bookCatalogue.image.default] : [],
+  });
+
   const handleBookClick = useCallback(() => {
     if (bookCatalogue.comingSoon) return;
 
     dispatch(flowsActions.startBookCreation());
     dispatch(flowsActions.setSelectedStory(bookCatalogue.id));
   }, [bookCatalogue.comingSoon, bookCatalogue.id]);
+
+  if (showSkeleton) return <BookCardSkeleton />;
 
   return (
     <div className="group px-1 sm:px-4">

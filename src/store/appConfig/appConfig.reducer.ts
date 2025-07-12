@@ -1,15 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { AppConfigState } from "./appConfig.state";
+import { AppConfigState, initialAppConfigState } from "./appConfig.state";
 import { appConfigThunkActionsBuilder } from "./appConfig.thunk-builder";
-
-const initialState: AppConfigState = {
-  bookCatalogue: [],
-  categories: [],
-};
 
 export const appConfigSlice = createSlice({
   name: "appConfig",
-  initialState,
+  initialState: initialAppConfigState,
   reducers: {},
   extraReducers: appConfigThunkActionsBuilder,
 });
