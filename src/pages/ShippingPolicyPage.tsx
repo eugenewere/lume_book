@@ -1,9 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet-async";
+import { useSelector } from "react-redux";
+import { appConfigSelectors } from "../store/appConfig/appConfig.selectors";
 import { MetaTags } from "../components/seo/MetaTags";
 
 export const ShippingPolicyPage = () => {
-  const { t, i18n } = useTranslation("shipping-policy");
+  const { t, i18n } = useTranslation("shippingPolicy");
+  const supportContact = useSelector(appConfigSelectors.selectSupportContact);
 
   // Get last updated date in ISO format for structured data
   const lastUpdatedDate = "2025-02-21"; // Extracted from translation data
@@ -225,7 +228,7 @@ export const ShippingPolicyPage = () => {
             <div className="mt-4 rounded-lg bg-gray-50 p-6 dark:bg-gray-800">
               <div className="mb-2">
                 <span className="font-semibold text-gray-900 dark:text-white">
-                  {t("shippingPolicy.contactUs.email")}
+                  Email: {supportContact?.email}
                 </span>
               </div>
               <div>

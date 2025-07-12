@@ -18,7 +18,7 @@ import { VerifyOTPAndLoginResponse } from "../types/auth/verifyOTPAndLogin.type"
 import { authApiService } from "../services/http/auth.service";
 import { LoggedInUser } from "../models/user.model";
 import { authActions } from "../store/auth/auth.actions";
-import { ROUTES } from "../constants/app";
+import { ROUTES } from "../constants/app.constants";
 import { LoginRequest } from "../types/auth/login.type";
 
 export const LoginPage = () => {

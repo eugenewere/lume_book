@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { APP_NAME, ROUTES } from "../../../constants/app";
+import { APP_NAME, ROUTES } from "../../../constants/app.constants";
 import Logo from "../../../assets/images/logos/Whimsy_logo_squre_transparent.png";
 import { VersionInfo } from "./VersionInfo";
 import {

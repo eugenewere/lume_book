@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../constants/app";
+import { ROUTES } from "../../constants/app.constants";
 import { useAppDispatch } from "../../store";
 import { authActions } from "../../store/auth/auth.actions";
 import { authApiService } from "../../services/http/auth.service";

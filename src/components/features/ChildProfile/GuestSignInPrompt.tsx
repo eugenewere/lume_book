@@ -4,7 +4,7 @@ import { Button, Card, CardBody } from "../../ui";
 import { useResumableGuestStoryCreation } from "../../../hooks/useResumableGuestStoryCreation";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../../constants/app";
+import { ROUTES } from "../../../constants/app.constants";
 import { useAppDispatch } from "../../../store";
 import { flowsActions } from "../../../store/flows/flows.actions";
 

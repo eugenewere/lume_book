@@ -1,9 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet-async";
+import { useSelector } from "react-redux";
+import { appConfigSelectors } from "../store/appConfig/appConfig.selectors";
 import { MetaTags } from "../components/seo/MetaTags";
 
 export const PrivacyPolicyPage = () => {
   const { t, i18n } = useTranslation("privacyPolicy");
+  const supportContact = useSelector(appConfigSelectors.selectSupportContact);
 
   // Generate Terms Definition List
   const renderDefinitionTerms = () => {
@@ -399,7 +402,7 @@ export const PrivacyPolicyPage = () => {
                   Email:{" "}
                 </span>
                 <span className="text-gray-700 dark:text-gray-300">
-                  support@whimsy-ai.com
+                  {supportContact?.email}
                 </span>
               </div>
               <div>

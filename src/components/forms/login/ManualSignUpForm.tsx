@@ -6,7 +6,7 @@ import { loginSchema, type LoginFormValues } from "../../../types/schemas";
 import { ControlledInput, ControlledCheckbox } from "../controllers";
 import { useCallback } from "react";
 import { authApiService } from "../../../services/http/auth.service";
-import { ROUTES } from "../../../constants/app";
+import { ROUTES } from "../../../constants/app.constants";
 
 interface ManualSignUpFormProps {
   isLoading: boolean;

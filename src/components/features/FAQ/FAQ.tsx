@@ -5,7 +5,7 @@ import { Button, H2, H3, Paragraph } from "../../ui";
 import { Helmet } from "react-helmet-async";
 import { HelpCircle, MessageCircle, Sparkles, ChevronDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../../constants/app";
+import { ROUTES } from "../../../constants/app.constants";
 
 export interface FAQProps {
   title?: string;

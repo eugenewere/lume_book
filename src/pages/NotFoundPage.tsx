@@ -1,11 +1,14 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { appConfigSelectors } from "../store/appConfig/appConfig.selectors";
 import { MetaTags } from "../components/seo/MetaTags";
 import { Button, Card, CardBody } from "../components/ui";
 import whimsyLogo from "../assets/images/logos/Whimsy_logo_squre_transparent_2.png";
 
 export const NotFoundPage = () => {
   const { t } = useTranslation();
+  const supportContact = useSelector(appConfigSelectors.selectSupportContact);
 
   return (
     <>
@@ -49,7 +52,7 @@ export const NotFoundPage = () => {
               </div>
               <div>
                 <span className="mr-2 text-primary-400">Email:</span>
-                <span className="text-white">support@Whimsy-AI.com</span>
+                <span className="text-white">{supportContact?.email}</span>
               </div>
             </CardBody>
           </Card>

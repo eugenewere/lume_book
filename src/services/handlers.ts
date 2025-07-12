@@ -9,7 +9,7 @@ import {
   RequestLoaderOptions,
 } from "../types/request-options.type";
 import { uiActions } from "../store/ui/ui.actions";
-import { APP_TOAST_DURATION } from "../constants/app";
+import { APP_TOAST_DURATION } from "../constants/app.constants";
 
 export const handleLoader = (
   loaderOptions?: RequestLoaderOptions,

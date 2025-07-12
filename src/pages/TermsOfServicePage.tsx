@@ -1,10 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet-async";
+import { useSelector } from "react-redux";
+import { appConfigSelectors } from "../store/appConfig/appConfig.selectors";
 import { MetaTags } from "../components/seo/MetaTags";
 import { Link } from "react-router-dom";
 
 export const TermsOfServicePage = () => {
   const { t, i18n } = useTranslation("termsOfService");
+  const supportContact = useSelector(appConfigSelectors.selectSupportContact);
 
   // Get last updated date in ISO format for structured data
   const lastUpdatedDate = "2025-02-21"; // Extracted from translation data
@@ -201,12 +204,10 @@ export const TermsOfServicePage = () => {
                 <li className="flex items-center">
                   <span className="mr-2 font-semibold">Email:</span>
                   <a
-                    href={`mailto:${t(
-                      "termsOfService.contactInformation.email"
-                    )}`}
+                    href={`mailto:${supportContact?.email}`}
                     className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
                   >
-                    {t("termsOfService.contactInformation.email")}
+                    {supportContact?.email}
                   </a>
                 </li>
                 <li className="flex items-center">

@@ -1,5 +1,5 @@
 import { FC, useCallback } from "react";
-import { Card, Badge, H3 } from "../../ui";
+import { Card, Badge, H3, Image } from "../../ui";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { useAppDispatch } from "../../../store";
 import { BookCatalogue } from "../../../models/bookCatalogue.model";
@@ -30,10 +30,12 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
         className="cursor-pointer overflow-visible"
       >
         <div className="relative overflow-hidden rounded-t-lg mb-3">
-          <img
+          <Image
             src={bookCatalogue.image?.default}
             alt={bookCatalogue.title}
-            className="w-full h-40 md:h-48 lg:h-60 object-cover object-center transition-transform duration-300 group-hover:scale-105"
+            className="w-full h-40 md:h-48 lg:h-60 transition-transform duration-300 group-hover:scale-105"
+            fallback="/placeholder-book.jpg"
+            aspectRatio="4:3"
           />
           {bookCatalogue.comingSoon && (
             <div className="absolute top-2 left-2">

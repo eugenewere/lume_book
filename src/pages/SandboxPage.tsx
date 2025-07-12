@@ -13,7 +13,7 @@ import {
   ArrowLeft,
   Home,
 } from "lucide-react";
-import { ROUTES } from "../constants/app";
+import { ROUTES } from "../constants/app.constants";
 
 type SandboxSection =
   | "typography"

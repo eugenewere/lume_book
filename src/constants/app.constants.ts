@@ -6,6 +6,7 @@ export const APP_DEFAULT_IMAGE = "/images/og-image.jpg";
 export const APP_TWITTER_HANDLE = "@yourhandle";
 export const APP_TOAST_DURATION = 1000 * 10;
 export const SESSION_ID_KEY = "session_id";
+export const DEFAULT_SUPPORT_EMAIL = "support@whimsy-ai.com";
 
 export const ROUTES = {
   HOME: "/",

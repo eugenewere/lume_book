@@ -4,7 +4,7 @@ import { orderApiService } from "../../../services/http/order.service";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { editorSelectors } from "../../../store/editor/editor.selectors";
-import { ROUTES } from "../../../constants/app";
+import { ROUTES } from "../../../constants/app.constants";
 import { GeneratedPage } from "../../../models/order.model";
 import { useToast } from "../../../hooks/useToast";
 import { formatLongText } from "../../../utils/common.utils";

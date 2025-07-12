@@ -10,7 +10,7 @@ import { flowsSelectors } from "../../../store/flows/flows.selectors";
 import { StoryPreviewStep } from "./StoryPreviewStep/StoryPreviewStep";
 import { ChoosingPricingTier } from "./ChoosingPricingTier/ChoosingPricingTier";
 import { Modal, H2 } from "../../ui";
-import { ROUTES } from "../../../constants/app";
+import { ROUTES } from "../../../constants/app.constants";
 import { AuthenticationStep } from "./AuthenticationStep";
 import { X } from "lucide-react";
 import { Button } from "../../ui";

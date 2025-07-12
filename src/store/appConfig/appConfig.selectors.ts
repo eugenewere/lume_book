@@ -9,9 +9,12 @@ const bookTopics = (state: RootState): BookTopicT[] | undefined =>
   state.appConfig.bookTopics;
 const countryPricing = (state: RootState): CountryPricing | undefined =>
   state.appConfig.countryPricing;
+export const selectSupportContact = (state: RootState) =>
+  state.appConfig.supportContact;
 
 export const appConfigSelectors = {
   bookCatalogue,
   bookTopics,
   countryPricing,
+  selectSupportContact,
 };

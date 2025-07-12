@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X, Sparkles, Code, User } from "lucide-react";
-import { APP_NAME, NAV_LINKS, ROUTES } from "../../../constants/app";
+import { APP_NAME, NAV_LINKS, ROUTES } from "../../../constants/app.constants";
 import { Button } from "../../../components/ui/Button";
 import Logo from "../../../assets/images/logos/Whimsy_logo_squre_transparent.png";
 import { useSelector } from "react-redux";

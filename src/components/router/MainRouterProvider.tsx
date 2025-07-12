@@ -12,7 +12,7 @@ import { RoutesWrapper } from "./RouterWrapper/RouterWrapper";
 import { ShippingPolicyPage } from "../../pages/ShippingPolicyPage";
 import { ContactUsPage } from "../../pages/ContactUsPage";
 import { AboutUsPage } from "../../pages/AboutUsPage";
-import { ROUTES } from "../../constants/app";
+import { ROUTES } from "../../constants/app.constants";
 import { EditorRouterWrapper } from "./RouterWrapper/EditorRouterWrapper";
 import { EditStoryPage } from "../../pages/EditStoryPage";
 import { FAQPage } from "../../pages/FAQPage";

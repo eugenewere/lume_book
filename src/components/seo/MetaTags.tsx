@@ -5,7 +5,7 @@ import {
   APP_NAME,
   APP_TWITTER_HANDLE,
   APP_URL,
-} from "../../constants/app";
+} from "../../constants/app.constants";
 
 interface MetaTagsProps {
   title?: string;

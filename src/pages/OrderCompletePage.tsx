@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { useSelector } from "react-redux";
 import { editorSelectors } from "../store/editor/editor.selectors";
+import { appConfigSelectors } from "../store/appConfig/appConfig.selectors";
 import { useAppDispatch } from "../store";
 import { editorActions } from "../store/editor/editor.actions";
 import {
@@ -18,6 +19,7 @@ import {
 export const OrderCompletePage: React.FC = () => {
   const dispatch = useAppDispatch();
   const order = useSelector(editorSelectors.order);
+  const supportContact = useSelector(appConfigSelectors.selectSupportContact);
   const navigate = useNavigate();
 
   const clearOrder = useCallback(() => {
@@ -138,10 +140,10 @@ export const OrderCompletePage: React.FC = () => {
             <Paragraph className="text-gray-600 dark:text-gray-400">
               Questions? Contact us at{" "}
               <a
-                href="mailto:support@whimsy-ai.com"
+                href={`mailto:${supportContact?.email}`}
                 className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 hover:underline"
               >
-                Support@whimsy-ai.com
+                {supportContact?.email}
               </a>
             </Paragraph>
           </div>

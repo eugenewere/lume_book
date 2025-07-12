@@ -7,5 +7,10 @@ export type GetConfigResponse = {
     bookCatalogue: BookCatalogue[];
     bookTopics: BookTopicT[];
     countryPricing: CountryPricing;
+    supportContact: SupportContact;
   };
 };
+
+export interface SupportContact {
+  email: string;
+}

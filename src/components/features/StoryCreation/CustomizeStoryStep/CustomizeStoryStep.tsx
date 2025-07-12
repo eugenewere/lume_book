@@ -20,7 +20,7 @@ import {
 } from "./";
 import { ApiResponse } from "../../../../types/api-base";
 import { CreatePreOrderResponse } from "../../../../types/orders/createPreOrder.type";
-import { ROUTES } from "../../../../constants/app";
+import { ROUTES } from "../../../../constants/app.constants";
 import { useGenerationLimit } from "../../../../hooks/useGenerationLimit";
 
 const COVER_PAGE_INDEX = 0;
@@ -41,7 +41,7 @@ export const CustomizeStoryStep: React.FC = () => {
 
   const {
     generatedPagesMap,
-    error,
+    error: errorSocketImage,
     selectImageFromImageOptions,
     getSelectedImageByPageNumber,
     getCandidateImagesByPageNumber,
@@ -133,8 +133,19 @@ export const CustomizeStoryStep: React.FC = () => {
 
   const isGenerating = useMemo(() => {
     const page = generatedPagesMap[COVER_PAGE_INDEX];
+
+    if (errorSocketImage) return false;
+
     return isStarting || page?.status === PredictionStatus.PROCESSING;
-  }, [isStarting, generatedPagesMap]);
+  }, [isStarting, generatedPagesMap, errorSocketImage]);
+
+  const showRegenerateButton = useMemo(() => {
+    const page = generatedPagesMap[COVER_PAGE_INDEX];
+    return (
+      page?.status === PredictionStatus.FAILED ||
+      coverImageOptionUrls.length > 0
+    );
+  }, [generatedPagesMap, coverImageOptionUrls]);
 
   const handleImageSelect = useCallback(
     (index: number) => {
@@ -200,7 +211,7 @@ export const CustomizeStoryStep: React.FC = () => {
         </H2>
       </div>
 
-      {error && <ErrorMessage message={error} />}
+      {errorSocketImage && <ErrorMessage message={errorSocketImage} />}
 
       <div className="flex flex-col items-center">
         {childProfile && (
@@ -221,7 +232,7 @@ export const CustomizeStoryStep: React.FC = () => {
         <div className="mb-8 mt-4 w-full max-w-sm mx-auto">
           <BookCoverImage
             isGenerating={isGenerating}
-            generateError={error || ""}
+            generateError={errorSocketImage || ""}
             childProfile={childProfile}
             generatedImages={coverImageOptionUrls}
             selectedImageUrl={selectedImageUrl}
@@ -243,7 +254,7 @@ export const CustomizeStoryStep: React.FC = () => {
           onBack={onBack}
           onRegenerate={handleGenerateImage}
           onApprove={handleApprove}
-          hasGeneratedImages={coverImageOptionUrls.length > 0}
+          hasGeneratedImages={showRegenerateButton}
           canGenerate={canGenerate}
           limitStatus={limitStatus}
           formatResetTime={formatResetTime}

@@ -1,6 +1,6 @@
 import React, { FC } from "react";
 import { Link } from "react-router-dom";
-import { NAV_LINKS, ROUTES } from "../../../../constants/app";
+import { NAV_LINKS, ROUTES } from "../../../../constants/app.constants";
 import { Button } from "../../../../components/ui/Button";
 import { useScrollLock } from "../../../../hooks/useScrollLock";
 
