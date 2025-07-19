@@ -1,6 +1,7 @@
 import React, { useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Printer, X } from "lucide-react";
 import { orderApiService } from "../../../services/http/order.service";
+import { OrderCompletionConfirmDialog } from "./OrderCompletionConfirmDialog";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { editorSelectors } from "../../../store/editor/editor.selectors";
@@ -34,13 +35,19 @@ export const BookPreviewModal: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isConfirmed, setIsConfirmed] = useState(false);
+  const [showConfirmationDialog, setShowConfirmationDialog] = useState(false);
 
   const bookTitle = storyDetails?.title || "Adventure Book";
   const childName = profileInfo?.name || "Child";
 
-  const handleCompleteOrder = useCallback(async () => {
+  const handleCompleteOrderClick = useCallback(() => {
+    setShowConfirmationDialog(true);
+  }, []);
+
+  const handleConfirmOrder = useCallback(async () => {
     if (!orderId) return;
 
+    setShowConfirmationDialog(false);
     setIsSubmitting(true);
     info("This operation may take a few moments to complete.");
 
@@ -54,7 +61,11 @@ export const BookPreviewModal: React.FC = () => {
 
     success("Order completed successfully!");
     navigate(ROUTES.ORDER_COMPLETE);
-  }, [orderId, success, info]);
+  }, [orderId, success, info, navigate]);
+
+  const handleCancelConfirmation = useCallback(() => {
+    setShowConfirmationDialog(false);
+  }, []);
 
   const handleNextPage = useCallback(() => {
     if (currentPage < storyDetails?.totalPageCount! - 1) {
@@ -194,130 +205,140 @@ export const BookPreviewModal: React.FC = () => {
   }, []);
 
   return (
-    <Modal isOpen={true} onClose={handleOnClose} size="full">
-      <ModalContent className="bg-gray-50 dark:bg-gray-900 max-w-5xl max-h-[95vh] my-2">
-        <ModalHeader className="bg-white dark:bg-gray-800 px-6 py-4 border-b border-gray-200 dark:border-gray-700 rounded-t-lg">
-          <div className="flex items-center justify-between w-full">
-            <Button
-              onClick={handleOnClose}
-              variant="ghost"
-              colorScheme="secondary"
-              size="sm"
-              isRound
-              aria-label="Close preview"
-              className="hover:bg-gray-100 dark:hover:bg-gray-700"
-            >
-              <X size={20} />
-            </Button>
-          </div>
-        </ModalHeader>
-
-        {/* Book content */}
-        <ModalBody className="flex-1 flex flex-col p-6 md:p-8 overflow-y-auto bg-gray-50 dark:bg-gray-900">
-          {/* Book page */}
-          {storyDetails?.pages[currentPage] && (
-            <div className="flex-1 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-              {currentPage === 0
-                ? renderCoverPage()
-                : renderContentPage(storyDetails?.pages[currentPage])}
-            </div>
-          )}
-
-          {/* Navigation controls - closer to book content */}
-          <div className="flex items-center justify-center gap-4 mt-4">
-            <Button
-              onClick={handlePrevPage}
-              disabled={currentPage === 0}
-              variant="outline"
-              colorScheme="secondary"
-              size="md"
-              leftIcon={<ChevronLeft size={18} />}
-              aria-label="Previous page"
-              className="shadow-sm hover:shadow-md transition-shadow"
-            >
-              <Text as="span" className="hidden sm:inline ml-1">
-                Previous
-              </Text>
-            </Button>
-
-            <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
-              <Text
-                as="span"
+    <>
+      <Modal isOpen={true} onClose={handleOnClose} size="full">
+        <ModalContent className="bg-gray-50 dark:bg-gray-900 max-w-5xl max-h-[95vh] my-2">
+          <ModalHeader className="bg-white dark:bg-gray-800 px-6 py-4 border-b border-gray-200 dark:border-gray-700 rounded-t-lg">
+            <div className="flex items-center justify-between w-full">
+              <Button
+                onClick={handleOnClose}
+                variant="ghost"
+                colorScheme="secondary"
                 size="sm"
-                className="text-gray-600 dark:text-gray-400 font-medium"
+                isRound
+                aria-label="Close preview"
+                className="hover:bg-gray-100 dark:hover:bg-gray-700"
               >
-                Page {currentPage + 1} of {storyDetails?.totalPageCount || 0}
-              </Text>
+                <X size={20} />
+              </Button>
             </div>
+          </ModalHeader>
 
-            <Button
-              onClick={handleNextPage}
-              disabled={currentPage === storyDetails?.totalPageCount! - 1}
-              variant="outline"
-              colorScheme="secondary"
-              size="md"
-              rightIcon={<ChevronRight size={18} />}
-              aria-label="Next page"
-              className="shadow-sm hover:shadow-md transition-shadow"
-            >
-              <Text as="span" className="hidden sm:inline mr-1">
-                Next
-              </Text>
-            </Button>
-          </div>
+          {/* Book content */}
+          <ModalBody className="flex-1 flex flex-col p-6 md:p-8 overflow-y-auto bg-gray-50 dark:bg-gray-900">
+            {/* Book page */}
+            {storyDetails?.pages[currentPage] && (
+              <div className="flex-1 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+                {currentPage === 0
+                  ? renderCoverPage()
+                  : renderContentPage(storyDetails?.pages[currentPage])}
+              </div>
+            )}
 
-          {/* Confirmation and action buttons - all in one row */}
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 mt-6">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-start">
-                <Checkbox
-                  checked={isConfirmed}
-                  onChange={(e) => setIsConfirmed(e.target.checked)}
-                  label="I confirm that the text and selected images are correct and I want to complete this order"
-                  size="md"
-                  colorScheme="success"
-                  className="text-sm leading-relaxed"
-                />
+            {/* Navigation controls - closer to book content */}
+            <div className="flex items-center justify-center gap-4 mt-4">
+              <Button
+                onClick={handlePrevPage}
+                disabled={currentPage === 0}
+                variant="outline"
+                colorScheme="secondary"
+                size="md"
+                leftIcon={<ChevronLeft size={18} />}
+                aria-label="Previous page"
+                className="shadow-sm hover:shadow-md transition-shadow"
+              >
+                <Text as="span" className="hidden sm:inline ml-1">
+                  Previous
+                </Text>
+              </Button>
+
+              <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+                <Text
+                  as="span"
+                  size="sm"
+                  className="text-gray-600 dark:text-gray-400 font-medium"
+                >
+                  Page {currentPage + 1} of {storyDetails?.totalPageCount || 0}
+                </Text>
               </div>
 
-              <div className="flex items-center gap-3">
-                <Button
-                  onClick={handleOnClose}
-                  variant="outline"
-                  colorScheme="secondary"
-                  disabled={isSubmitting}
-                  size="md"
-                  className="px-6 py-2 font-medium"
-                >
-                  <Text as="span" className="hidden sm:inline">
-                    Return to Edit
-                  </Text>
-                  <Text as="span" className="sm:hidden">
-                    Back
-                  </Text>
-                </Button>
+              <Button
+                onClick={handleNextPage}
+                disabled={currentPage === storyDetails?.totalPageCount! - 1}
+                variant="outline"
+                colorScheme="secondary"
+                size="md"
+                rightIcon={<ChevronRight size={18} />}
+                aria-label="Next page"
+                className="shadow-sm hover:shadow-md transition-shadow"
+              >
+                <Text as="span" className="hidden sm:inline mr-1">
+                  Next
+                </Text>
+              </Button>
+            </div>
 
-                <Button
-                  onClick={handleCompleteOrder}
-                  disabled={isSubmitting || !isConfirmed}
-                  variant="solid"
-                  colorScheme="success"
-                  isLoading={isSubmitting}
-                  size="md"
-                  className="px-6 py-2 font-medium shadow-sm hover:shadow-md transition-all"
-                >
-                  <Text as="span" className="hidden sm:inline">
-                    {isSubmitting ? "Processing..." : "Complete Order"}
-                  </Text>
-                  <Text as="span" className="sm:hidden">
-                    {isSubmitting ? "..." : "Done"}
-                  </Text>
-                </Button>
+            {/* Confirmation and action buttons - all in one row */}
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 mt-6">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-start">
+                  <Checkbox
+                    checked={isConfirmed}
+                    onChange={(e) => setIsConfirmed(e.target.checked)}
+                    label="I confirm that the text and selected images are correct and I want to complete this order"
+                    size="md"
+                    colorScheme="success"
+                    className="text-sm leading-relaxed"
+                  />
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <Button
+                    onClick={handleOnClose}
+                    variant="outline"
+                    colorScheme="secondary"
+                    disabled={isSubmitting}
+                    size="md"
+                    className="px-6 py-2 font-medium"
+                  >
+                    <Text as="span" className="hidden sm:inline">
+                      Return to Edit
+                    </Text>
+                    <Text as="span" className="sm:hidden">
+                      Back
+                    </Text>
+                  </Button>
+
+                  <Button
+                    onClick={handleCompleteOrderClick}
+                    disabled={isSubmitting || !isConfirmed}
+                    variant="solid"
+                    colorScheme="success"
+                    isLoading={isSubmitting}
+                    size="md"
+                    className="px-6 py-2 font-medium shadow-sm hover:shadow-md transition-all"
+                  >
+                    <Text as="span" className="hidden sm:inline">
+                      {isSubmitting ? "Processing..." : "Complete Order"}
+                    </Text>
+                    <Text as="span" className="sm:hidden">
+                      {isSubmitting ? "..." : "Done"}
+                    </Text>
+                  </Button>
+                </div>
               </div>
             </div>
-          </div>
-        </ModalBody>
-      </ModalContent>
-    </Modal>
+          </ModalBody>
+        </ModalContent>
+      </Modal>
+
+      {/* Confirmation Dialog */}
+      <OrderCompletionConfirmDialog
+        isOpen={showConfirmationDialog}
+        onClose={handleCancelConfirmation}
+        onConfirm={handleConfirmOrder}
+        isLoading={isSubmitting}
+      />
+    </>
   );
 };
