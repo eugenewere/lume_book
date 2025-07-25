@@ -19,11 +19,8 @@ import { FAQPage } from "../../pages/FAQPage";
 import { lazy, Suspense } from "react";
 import { LoginSuccessRedirect } from "../auth/LoginSuccessRedirect";
 import { CategoryBooksPage } from "../../pages/CategoryBooksPage";
-import {MyOrderPage} from "../../pages/MyOrders.tsx";
-import {useSelector} from "react-redux";
-import {authSelectors} from "../../store/auth/auth.selectors.ts";
+import {MyOrderPage} from "../../pages/MyOrdersPage.tsx";
 
-// Conditionally import SandboxPage only in development using lazy loading
 const SandboxPage = import.meta.env.DEV
   ? lazy(() =>
       import("../../pages/SandboxPage").then((module) => ({

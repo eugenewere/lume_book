@@ -1,7 +1,7 @@
-import { Modal, ModalBody, ModalHeader } from '../../ui/molecules/Modal';
-import { Carousel } from '../../ui/Carousel';
+import { Modal, ModalBody, ModalHeader } from '../../ui';
+import { Carousel } from '../../ui';
 import { cn } from '../../../utils/cn';
-import {H2, H3, H4, Image} from "../../ui";
+import {H2, H4, Image} from "../../ui";
 
 interface OrderDetailsModalProps {
   isOpen: boolean;
@@ -11,7 +11,6 @@ interface OrderDetailsModalProps {
     title: string;
     description: string;
     images: string[];
-    // Add more order details as needed
   };
 }
 

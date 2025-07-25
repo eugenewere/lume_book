@@ -16,10 +16,21 @@ import {
   CreatePreOrderResponse,
 } from "../../types/orders/createPreOrder.type";
 import { GetOrderByIdResponse } from "../../types/orders/getOrderById.type";
+import { GetUserOrdersResponse } from "../../types/orders/getUserOrders.type";
 
 const orderHttpInstance = createManagedAxiosInstance(
   buildGeneralApiInstanceConfig(getBaseURl())
 );
+
+const getUserOrders = async () => {
+  const options: AxiosRequestConfig = {
+    url: "/orders/user/me",
+    method: "get",
+  };
+
+  const response = await orderHttpInstance.managedRequest<GetUserOrdersResponse>(options);
+  return response;
+};
 
 const getOrderById = async (orderId: string) => {
   const options: AxiosRequestConfig = {
@@ -76,4 +87,5 @@ export const orderApiService = {
   updateOrderStoryPages,
   completeOrder,
   getOrderById,
+  getUserOrders,
 };
