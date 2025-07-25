@@ -23,6 +23,7 @@ export const ROUTES = {
   FAQ: "/faq",
   SANDBOX: "/sandbox", // Development only
   BOOKS: "/books",
+  MY_ORDERS: "/orders",
 };
 
 export const NAV_LINKS = [
@@ -32,6 +33,7 @@ export const NAV_LINKS = [
   { label: "Terms of Service", href: ROUTES.TERMS_OF_SERVICE },
   { label: "Shipping Policy", href: ROUTES.SHIPPING_POLICY },
   { label: "FAQ", href: ROUTES.FAQ },
+  { label: "My Orders", href: ROUTES.MY_ORDERS },
 ];
 
 // Development-only navigation links

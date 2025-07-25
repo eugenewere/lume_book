@@ -19,6 +19,7 @@ import { FAQPage } from "../../pages/FAQPage";
 import { lazy, Suspense } from "react";
 import { LoginSuccessRedirect } from "../auth/LoginSuccessRedirect";
 import { CategoryBooksPage } from "../../pages/CategoryBooksPage";
+import {MyOrderPage} from "../../pages/MyOrders.tsx";
 
 // Conditionally import SandboxPage only in development using lazy loading
 const SandboxPage = import.meta.env.DEV
@@ -100,6 +101,9 @@ const AppRoutes = () => {
 
         {/* Category Books page */}
         <Route path={ROUTES.BOOKS} element={<CategoryBooksPage />} />
+
+        {/* My Orders page */}
+        <Route path={ROUTES.MY_ORDERS} element={<MyOrderPage />} />
 
         {/* Protected routes example */}
         <Route
