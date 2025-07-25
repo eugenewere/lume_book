@@ -103,7 +103,14 @@ const AppRoutes = () => {
         <Route path={ROUTES.BOOKS} element={<CategoryBooksPage />} />
 
         {/* My Orders page */}
-        <Route path={ROUTES.MY_ORDERS} element={<MyOrderPage />} />
+        <Route
+          path={ROUTES.MY_ORDERS}
+          element={
+            <ProtectedRoute>
+              <MyOrderPage />
+            </ProtectedRoute>
+          }
+        />
 
         {/* Protected routes example */}
         <Route

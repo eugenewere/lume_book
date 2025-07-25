@@ -61,7 +61,7 @@ const sizeClasses = {
   md: "max-w-md",
   lg: "max-w-lg",
   xl: "max-w-xl",
-  "2xl": "max-w-[50%]",
+  "2xl": "max-w-[98%] lg:max-w-[50%] ",
   full: "max-w-full mx-4",
 };
 
