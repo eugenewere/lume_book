@@ -1,2 +1,2 @@
-export * from './ImageCard';
-export { default } from './ImageCard';
+export * from './MyOrdersCard.tsx';
+export { default } from './MyOrdersCard.tsx';

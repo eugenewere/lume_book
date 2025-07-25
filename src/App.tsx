@@ -40,7 +40,7 @@ function App() {
     <>
       {import.meta.env.DEV && (
         <StagewiseToolbar
-          enabled={true}
+          enabled={false}
           config={{
             plugins: [ReactPlugin],
           }}

@@ -61,6 +61,7 @@ const sizeClasses = {
   md: "max-w-md",
   lg: "max-w-lg",
   xl: "max-w-xl",
+  "2xl": "max-w-[50%]",
   full: "max-w-full mx-4",
 };
 
@@ -154,6 +155,7 @@ export const ModalBody = forwardRef<HTMLDivElement, ModalBodyProps>(
       md: "px-6 py-4",
       lg: "px-8 py-6",
       xl: "px-10 py-8",
+      "2xl": "px-10 py-8",
     };
 
     return (
