@@ -20,6 +20,8 @@ import { lazy, Suspense } from "react";
 import { LoginSuccessRedirect } from "../auth/LoginSuccessRedirect";
 import { CategoryBooksPage } from "../../pages/CategoryBooksPage";
 import {MyOrderPage} from "../../pages/MyOrders.tsx";
+import {useSelector} from "react-redux";
+import {authSelectors} from "../../store/auth/auth.selectors.ts";
 
 // Conditionally import SandboxPage only in development using lazy loading
 const SandboxPage = import.meta.env.DEV
@@ -31,6 +33,7 @@ const SandboxPage = import.meta.env.DEV
   : null;
 
 const AppRoutes = () => {
+
   return (
     <Routes>
       <Route path={ROUTES.LOGIN} element={<LoginPage />} />
@@ -103,14 +106,14 @@ const AppRoutes = () => {
         <Route path={ROUTES.BOOKS} element={<CategoryBooksPage />} />
 
         {/* My Orders page */}
-        <Route
-          path={ROUTES.MY_ORDERS}
-          element={
-            <ProtectedRoute>
-              <MyOrderPage />
-            </ProtectedRoute>
-          }
-        />
+         <Route
+            path={ROUTES.MY_ORDERS}
+            element={
+             <ProtectedRoute>
+                 <MyOrderPage />
+             </ProtectedRoute>
+            }
+          />
 
         {/* Protected routes example */}
         <Route

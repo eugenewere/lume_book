@@ -42,7 +42,7 @@ export const MobileMenu: FC<MobileMenuProps> = ({
         <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent rounded-xl"></div>
 
         <div className="relative space-y-1 p-6">
-          {NAV_LINKS.map((link, index) => (
+          {NAV_LINKS.filter(link => !(link.authRequired && !isAuthenticated)).map((link, index) => (
             <Link
               key={link.href}
               to={link.href}
