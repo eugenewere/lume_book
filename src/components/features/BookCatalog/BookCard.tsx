@@ -74,7 +74,7 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
             variant="default"
             className="mb-1 truncate"
           >
-            {bookCatalogue.id} {bookCatalogue.title}
+            {bookCatalogue.title}
           </H3>
           <div className="flex">
             <span className="text-amber-400 font-semibold text-[10px] uppercase">

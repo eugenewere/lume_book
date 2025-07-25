@@ -1,45 +1,24 @@
-import React, { ReactNode } from 'react';
+import React from 'react';
 import { Card, CardBody } from '../Card';
 import { cn } from '../../../../utils/cn';
+import {Image} from "../../atoms/Image";
+import {H3} from "../../atoms/Heading";
+
+interface OrderModel {
+    id: string;
+    title: string;
+    description: string;
+    images: string[];
+}
+
 
 export interface MyOrdersCardProps {
-  /**
-   * Image source URL
-   */
-  imageSrc: string;
-  /**
-   * Alt text for the image
-   */
-  imageAlt: string;
-  /**
-   * Content to display below the image
-   */
-  children?: ReactNode;
-  /**
-   * Additional class names for the card
-   */
-  className?: string;
-  /**
-   * Aspect ratio of the image (width/height)
-   * @default '16/9'
-   */
-  aspectRatio?: string;
-  /**
-   * Callback when the card is clicked
-   */
+  order: OrderModel;
   onClick?: () => void;
 }
 
-/**
- * A card component that displays an image with optional content below it.
- * Follows the project's design system and is fully customizable.
- */
 export const MyOrdersCard: React.FC<MyOrdersCardProps> = ({
-  imageSrc,
-  imageAlt,
-  children,
-  className,
-  aspectRatio = '16/9',
+    order,
   onClick,
 }) => {
   return (
@@ -49,30 +28,25 @@ export const MyOrdersCard: React.FC<MyOrdersCardProps> = ({
         'overflow-hidden transition-all duration-200 rounded-lg',
         'hover:shadow-lg hover:-translate-y-0.5',
         onClick && 'cursor-pointer',
-        className
       )}
       onClick={onClick}
       isHoverable={!!onClick}
       isPressable={!!onClick}
     >
-      <div 
-        className="relative w-full overflow-hidden rounded-lg"
-        style={{
-          aspectRatio,
-        }}
-      >
-        <img
-          src={imageSrc}
-          alt={imageAlt}
+      <div className="relative w-full overflow-hidden rounded-lg aspect-[4/3]" >
+        <Image
+          src={order.images[Math.floor(Math.random() * order.images.length)]}
+          alt={order.title}
           className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
           loading="lazy"
         />
       </div>
-      {children && (
-        <CardBody className="pt-4">
-          {children}
+      <CardBody className="pt-4">
+          <H3 size="md" className="font-semibold">{order.title}</H3>
+          <p className="text-gray-600 dark:text-gray-300 mt-2 line-clamp-2">
+            {order.description}
+          </p>
         </CardBody>
-      )}
     </Card>
   );
 };

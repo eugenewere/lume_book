@@ -109,9 +109,9 @@ const AppRoutes = () => {
          <Route
             path={ROUTES.MY_ORDERS}
             element={
-             <ProtectedRoute>
+             // <ProtectedRoute>
                  <MyOrderPage />
-             </ProtectedRoute>
+             // </ProtectedRoute>
             }
           />
 

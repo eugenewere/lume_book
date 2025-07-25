@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MetaTags } from "../components/seo/MetaTags.tsx";
 import { MyOrdersCard } from '../components/ui/molecules/ImageCard';
 import { OrderDetailsModal } from '../components/features/MyOrders/OrderDetailsModal';
+import {H1} from "../components/ui";
 
 interface Order {
   id: string;
@@ -45,9 +46,9 @@ export const MyOrderPage = () => {
       <MetaTags />
       <section className="relative py-20 overflow-hidden">
         <div className="text-center mb-12 pt-10">
-            <h1 className="text-5xl font-bold tracking-tight text-gray-900 dark:text-white">
+            <H1 size="3xl" className="text-center font-bold tracking-tight text-gray-900 dark:text-white">
               My Orders
-            </h1>
+            </H1>
             <p className="mt-4 text-xl text-gray-500 dark:text-gray-300">
               A List of all your orders
             </p>
@@ -56,16 +57,9 @@ export const MyOrderPage = () => {
           {orders.map((order) => (
             <MyOrdersCard
               key={order.id}
-              imageSrc={order.images[Math.floor(Math.random() * order.images.length)]} // Show first image as thumbnail
-              imageAlt={order.title}
-              aspectRatio="4/3"
+              order={order}
               onClick={() => handleCardClick(order)}
-            >
-              <h3 className="text-lg font-semibold">{order.title}</h3>
-              <p className="text-gray-600 dark:text-gray-300 mt-2 line-clamp-2">
-                {order.description}
-              </p>
-            </MyOrdersCard>
+            />
           ))}
         </div>
       </section>
