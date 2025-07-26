@@ -2,16 +2,12 @@ import { Modal, ModalBody, ModalHeader } from '../../ui';
 import { Carousel } from '../../ui';
 import { cn } from '../../../utils/cn';
 import {H2, H4, Image} from "../../ui";
+import {Order} from "../../../types/orders/order.type.ts";
 
 interface OrderDetailsModalProps {
   isOpen: boolean;
   onClose: () => void;
-  order: {
-    id: string;
-    title: string;
-    description: string;
-    images: string[];
-  };
+  order: Order;
 }
 
 export const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({

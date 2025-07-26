@@ -4,7 +4,8 @@ import { MetaTags } from "../components/seo/MetaTags.tsx";
 import { MyOrdersCard } from '../components/ui/molecules/ImageCard';
 import { OrderDetailsModal } from '../components/features/MyOrders/OrderDetailsModal';
 import { H1 } from "../components/ui";
-import { fetchOrders } from '../store/orders/order-builders/orders.thunks.ts';
+import { fetchOrdersData } from '../store/orders/order-builders/orders.thunks';
+import type { AppDispatch } from '../store';
 import { selectOrders, selectOrdersLoading } from '../store/orders/orders.selectors';
 import { Order } from '../types/orders/order.type';
 
@@ -12,15 +13,13 @@ export const MyOrderPage = () => {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const orders = useSelector(selectOrders);
   const loading = useSelector(selectOrdersLoading);
 
   useEffect(() => {
-    dispatch(fetchOrders());
+    dispatch(fetchOrdersData());
   }, [dispatch]);
-
-
 
   const handleCardClick = (order: Order) => {
     setSelectedOrder(order);
