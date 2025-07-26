@@ -33,7 +33,7 @@ export const NAV_LINKS = [
   { label: "Terms of Service", href: ROUTES.TERMS_OF_SERVICE, authRequired: false },
   { label: "Shipping Policy", href: ROUTES.SHIPPING_POLICY, authRequired: false },
   { label: "FAQ", href: ROUTES.FAQ, authRequired: false },
-  { label: "My Orders", href: ROUTES.MY_ORDERS, authRequired: false },
+  { label: "My Orders", href: ROUTES.MY_ORDERS, authRequired: true },
 ];
 
 // Development-only navigation links
