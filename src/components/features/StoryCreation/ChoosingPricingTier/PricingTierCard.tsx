@@ -8,6 +8,8 @@ interface PricingTierCardProps {
   tier: PricingTier;
   isSelected: boolean;
   currency: string;
+  requiresPickup?: boolean;
+  supportsPickup?: boolean;
   onSelect: (tier: PricingTier) => void;
 }
 
@@ -40,6 +42,8 @@ export const PricingTierCard: React.FC<PricingTierCardProps> = ({
   tier,
   isSelected,
   currency,
+  requiresPickup,
+  supportsPickup,
   onSelect,
 }) => {
   const isPrinted = tier.type === "printed";
@@ -47,6 +51,14 @@ export const PricingTierCard: React.FC<PricingTierCardProps> = ({
   const IconComponent = getTierIcon(tier.type);
   const features = getTierFeatures(tier.type);
   const badge = getTierBadge(tier.type);
+
+  // Determine which price to show based on delivery method
+  const displayPrice = (() => {
+    if (!isPrinted) return tier.price; // Digital books use standard price
+    if (!supportsPickup) return tier.price; // No pickup option, use standard price
+    if (requiresPickup && tier.pickupPrice) return tier.pickupPrice; // Use pickup price if available
+    return tier.price; // Fallback to standard price (home delivery)
+  })();
 
   return (
     <Card
@@ -145,7 +157,7 @@ export const PricingTierCard: React.FC<PricingTierCardProps> = ({
         <div className="text-center">
           {!isDisabled ? (
             <PriceTag
-              amount={tier.price}
+              amount={displayPrice}
               currency={currency}
               size="md"
               variant={isSelected ? "primary" : "default"}

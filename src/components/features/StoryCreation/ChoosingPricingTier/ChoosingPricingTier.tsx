@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { Home } from "lucide-react";
 import { Paragraph } from "../../../ui";
 import { flowsActions } from "../../../../store/flows/flows.actions";
 import { flowsSelectors } from "../../../../store/flows/flows.selectors";
@@ -48,13 +49,21 @@ export const ChoosingPricingTier: React.FC<ChoosingPricingTierProps> = ({
   }, []);
 
   useEffect(() => {
-    if (
-      selectedPricingTier?.type === "printed" &&
-      requiresPickup === undefined
-    ) {
-      dispatch(flowsActions.setRequiresPickup(false));
+    if (selectedPricingTier?.type === "printed") {
+      // If country doesn't support pickup, force home delivery
+      if (!countryPricing?.supportsPickup) {
+        dispatch(flowsActions.setRequiresPickup(false));
+      } else if (requiresPickup === undefined) {
+        // Default to home delivery if no option selected yet
+        dispatch(flowsActions.setRequiresPickup(false));
+      }
     }
-  }, [selectedPricingTier, requiresPickup]);
+  }, [
+    selectedPricingTier,
+    requiresPickup,
+    countryPricing?.supportsPickup,
+    dispatch,
+  ]);
 
   if (!countryPricing?.pricingTiers?.length) {
     return (
@@ -76,18 +85,46 @@ export const ChoosingPricingTier: React.FC<ChoosingPricingTierProps> = ({
             tier={tier}
             isSelected={selectedPricingTier?._id === tier._id}
             currency={countryPricing.currency}
+            requiresPickup={requiresPickup}
+            supportsPickup={countryPricing.supportsPickup}
             onSelect={handleTierSelect}
           />
         ))}
       </div>
 
-      {/* Delivery Options - Show only for printed books */}
-      {selectedPricingTier?.type === "printed" && (
-        <DeliveryOptions
-          requiresPickup={requiresPickup}
-          onDeliveryOptionChange={handleDeliveryOptionChange}
-        />
-      )}
+      {/* Delivery Options - Show only for printed books when pickup is supported */}
+      {selectedPricingTier?.type === "printed" &&
+        countryPricing?.supportsPickup && (
+          <DeliveryOptions
+            requiresPickup={requiresPickup}
+            onDeliveryOptionChange={handleDeliveryOptionChange}
+            selectedTier={selectedPricingTier}
+            currency={countryPricing.currencySymbol}
+          />
+        )}
+
+      {/* Show delivery info for countries without pickup support */}
+      {selectedPricingTier?.type === "printed" &&
+        !countryPricing?.supportsPickup && (
+          <div className="max-w-lg mx-auto mt-8">
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
+              <div className="flex items-center justify-center gap-2 mb-2">
+                <Home className="w-5 h-5 text-blue-600" />
+                <Paragraph
+                  size="md"
+                  weight="semibold"
+                  className="text-blue-900"
+                >
+                  Home Delivery Only
+                </Paragraph>
+              </div>
+              <Paragraph size="sm" className="text-blue-700">
+                📦 Your premium hardcover book will be delivered to your
+                doorstep in 7-10 business days
+              </Paragraph>
+            </div>
+          </div>
+        )}
 
       <PricingTierActions
         selectedPricingTier={selectedPricingTier || null}

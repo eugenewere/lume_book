@@ -1,16 +1,31 @@
 import React from "react";
 import { Home, MapPin } from "lucide-react";
-import { Paragraph, H4, Card, CardBody } from "../../../ui";
+import { Paragraph, H4, Card, CardBody, Badge } from "../../../ui";
 
 interface DeliveryOptionsProps {
   requiresPickup: boolean | undefined;
   onDeliveryOptionChange: (requiresPickup: boolean) => void;
+  selectedTier?: {
+    price: string;
+    pickupPrice?: string;
+  };
+  currency?: string;
 }
 
 export const DeliveryOptions: React.FC<DeliveryOptionsProps> = ({
   requiresPickup,
   onDeliveryOptionChange,
+  selectedTier,
+  currency = "$",
 }) => {
+  // Calculate savings if pickup is cheaper
+  const pickupSavings =
+    selectedTier?.pickupPrice && selectedTier?.price
+      ? (
+          parseFloat(selectedTier.price) - parseFloat(selectedTier.pickupPrice)
+        ).toFixed(2)
+      : null;
+  const hasSavings = pickupSavings && parseFloat(pickupSavings) > 0;
   return (
     <div className="max-w-lg mx-auto mt-8">
       <Card
@@ -48,14 +63,26 @@ export const DeliveryOptions: React.FC<DeliveryOptionsProps> = ({
                     <Home className="w-5 h-5 text-blue-400" />
                   </div>
                   <div className="flex-1">
-                    <Paragraph
-                      size="md"
-                      weight="semibold"
-                      variant="default"
-                      className="text-white"
-                    >
-                      Home Delivery
-                    </Paragraph>
+                    <div className="flex items-center justify-between w-full">
+                      <Paragraph
+                        size="md"
+                        weight="semibold"
+                        variant="default"
+                        className="text-white"
+                      >
+                        Home Delivery
+                      </Paragraph>
+                      {selectedTier && (
+                        <Paragraph
+                          size="md"
+                          weight="bold"
+                          className="text-blue-400"
+                        >
+                          {currency}
+                          {selectedTier.price}
+                        </Paragraph>
+                      )}
+                    </div>
                     <Paragraph
                       size="sm"
                       variant="muted"
@@ -91,14 +118,26 @@ export const DeliveryOptions: React.FC<DeliveryOptionsProps> = ({
                     <MapPin className="w-5 h-5 text-green-400" />
                   </div>
                   <div className="flex-1">
-                    <Paragraph
-                      size="md"
-                      weight="semibold"
-                      variant="default"
-                      className="text-white"
-                    >
-                      Self Pickup
-                    </Paragraph>
+                    <div className="flex items-center justify-between w-full">
+                      <Paragraph
+                        size="md"
+                        weight="semibold"
+                        variant="default"
+                        className="text-white"
+                      >
+                        Self Pickup
+                      </Paragraph>
+                      {selectedTier && (
+                        <Paragraph
+                          size="md"
+                          weight="bold"
+                          className="text-green-400"
+                        >
+                          {currency}
+                          {selectedTier.pickupPrice || selectedTier.price}
+                        </Paragraph>
+                      )}
+                    </div>
                     <Paragraph
                       size="sm"
                       variant="muted"
@@ -108,10 +147,27 @@ export const DeliveryOptions: React.FC<DeliveryOptionsProps> = ({
                     </Paragraph>
                   </div>
                 </div>
-                <Paragraph size="sm" variant="muted" className="text-gray-300">
-                  🏪 Ready for pickup in 5-7 business days from our store
-                  location
-                </Paragraph>
+                <div className="space-y-2">
+                  <Paragraph
+                    size="sm"
+                    variant="muted"
+                    className="text-gray-300"
+                  >
+                    🏪 Ready for pickup in 5-7 business days from our store
+                    location
+                  </Paragraph>
+                  {hasSavings && (
+                    <Badge
+                      variant="solid"
+                      colorScheme="success"
+                      size="sm"
+                      className="text-xs"
+                    >
+                      Save {currency}
+                      {pickupSavings}!
+                    </Badge>
+                  )}
+                </div>
               </div>
             </label>
           </div>
