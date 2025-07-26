@@ -6,13 +6,13 @@ import { ProfileCard } from "./ProfileCard";
 import { useSelector } from "react-redux";
 import { flowsActions } from "../../../../store/flows/flows.actions";
 import { flowsSelectors } from "../../../../store/flows/flows.selectors";
-import { BookCreationStep } from "../../StoryCreation/StoryCreationFlow";
 import { useAppDispatch } from "../../../../store";
 import { DeleteProfileModal } from "./DeleteProfileModal";
+import { BookCreationStepEnum } from "../../../../enums/bookCreationFlow.enum";
 
 interface ProfileSelectorProps {
   onCreateNewProfileClick: () => void;
-  onNavigateToNextStep: (step: BookCreationStep) => void;
+  onNavigateToNextStep: (step: BookCreationStepEnum) => void;
   onResetForm: () => void;
 }
 
@@ -88,10 +88,10 @@ export const ProfileSelector: React.FC<ProfileSelectorProps> = ({
     // Check if a story is already selected and skip STORY_SELECTION if so
     if (selectedStoryId) {
       onNavigateToNextStep &&
-        onNavigateToNextStep(BookCreationStep.STORY_PREVIEW);
+        onNavigateToNextStep(BookCreationStepEnum.STORY_PREVIEW);
     } else {
       onNavigateToNextStep &&
-        onNavigateToNextStep(BookCreationStep.STORY_SELECTION);
+        onNavigateToNextStep(BookCreationStepEnum.STORY_SELECTION);
     }
   }, [
     selectedProfileId,

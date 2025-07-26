@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useSelector } from "react-redux";
-import { BookCreationStep } from "./StoryCreationFlow";
 import { ArrowLeft } from "lucide-react";
 import { Button, H1, H2, Paragraph, Card, CardBody } from "../../ui";
 import { CategoryFilterComponent } from "./CategoryFilters/CategoryFilterComponent";
@@ -13,6 +12,7 @@ import { BookCatalogue } from "../../../models/bookCatalogue.model";
 import { useAppDispatch } from "../../../store";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
+import { BookCreationStepEnum } from "../../../enums/bookCreationFlow.enum";
 
 export interface StoryOption {
   id: string;
@@ -24,7 +24,7 @@ export interface StoryOption {
 }
 
 interface StorySelectionStepProps {
-  handleStepNavigation: (step: BookCreationStep) => void;
+  handleStepNavigation: (step: BookCreationStepEnum) => void;
 }
 
 export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
@@ -72,7 +72,7 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
   useEffect(() => {
     if (!selectedStoryId) return;
 
-    handleStepNavigation(BookCreationStep.STORY_PREVIEW);
+    handleStepNavigation(BookCreationStepEnum.STORY_PREVIEW);
   }, [selectedStoryId]);
 
   useEffect(() => {
@@ -91,13 +91,13 @@ export const StorySelectionStep: React.FC<StorySelectionStepProps> = ({
   const handleStorySelected = useCallback(
     (storyId: string) => {
       dispatch(flowsActions.setSelectedStory(+storyId));
-      handleStepNavigation(BookCreationStep.STORY_PREVIEW);
+      handleStepNavigation(BookCreationStepEnum.STORY_PREVIEW);
     },
     [handleStepNavigation]
   );
 
   const handleBack = useCallback(() => {
-    handleStepNavigation(BookCreationStep.CHILD_PROFILE);
+    handleStepNavigation(BookCreationStepEnum.CHILD_PROFILE);
   }, [handleStepNavigation]);
 
   return (

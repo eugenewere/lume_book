@@ -3,9 +3,9 @@ import { useSelector } from "react-redux";
 import { Button, Card, CardBody, H2, Paragraph } from "../../ui";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { flowsSelectors } from "../../../store/flows/flows.selectors";
-import { BookCreationStep } from "./StoryCreationFlow";
 import { useResumableGuestStoryCreation } from "../../../hooks/useResumableGuestStoryCreation";
 import { useAppDispatch } from "../../../store";
+import { BookCreationStepEnum } from "../../../enums/bookCreationFlow.enum";
 
 interface AuthenticationStepProps {
   onLoginRedirect: () => void;
@@ -29,7 +29,7 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
 
   const handleBackClick = useCallback(() => {
     dispatch(
-      flowsActions.setBookCreationFlowStep(BookCreationStep.CHILD_PROFILE)
+      flowsActions.setBookCreationFlowStep(BookCreationStepEnum.CHILD_PROFILE)
     );
   }, []);
 
@@ -37,7 +37,7 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
     <div className="h-full w-full flex flex-col bg-white dark:bg-gray-800">
       <div className="flex-1 overflow-auto p-6 space-y-6">
         <H2 size="2xl" weight="bold" variant="default" className="mb-4">
-          Sign In Required
+          🔐 Almost There! Let's Keep Your Magic Safe
         </H2>
 
         <div className="mb-6 flex justify-center">
@@ -62,7 +62,7 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
         <Card variant="outline">
           <CardBody>
             <Paragraph size="md" variant="muted" className="mb-4">
-              To create a personalized book, we need to:
+              To create your child's magical story, we need to:
             </Paragraph>
 
             <ul className="mb-4 space-y-2 text-gray-600 dark:text-gray-300">
@@ -81,7 +81,7 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
                     d="M5 13l4 4L19 7"
                   />
                 </svg>
-                Securely store your child's information
+                ✨ Keep your little one's info safe and secure
               </li>
               <li className="flex items-start">
                 <svg
@@ -98,7 +98,7 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
                     d="M5 13l4 4L19 7"
                   />
                 </svg>
-                Process your child's photo for personalized illustrations
+                🎨 Create beautiful personalized illustrations
               </li>
               <li className="flex items-start">
                 <svg
@@ -115,13 +115,13 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
                     d="M5 13l4 4L19 7"
                   />
                 </svg>
-                Save your books and order history for future reference
+                📚 Save your treasured stories forever
               </li>
             </ul>
 
             <Paragraph size="md" variant="muted">
-              Your profile information has been temporarily saved and will be
-              restored after you log in.
+              Don't worry! Your story progress is safely saved and waiting for
+              you. ✨
             </Paragraph>
           </CardBody>
         </Card>
@@ -136,12 +136,12 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
               weight="medium"
               className="mb-2 text-blue-800 dark:text-blue-300"
             >
-              Why do I need to sign in?
+              🛡️ Why do we need this?
             </Paragraph>
             <Paragraph size="sm" className="text-blue-700 dark:text-blue-400">
-              We require authentication to ensure the security and privacy of
-              your child's information. This also allows you to access your
-              personalized books on any device.
+              We're super careful with your family's precious memories! Signing
+              in keeps everything secure and lets you access your magical books
+              anywhere. 🏠📱💻
             </Paragraph>
           </CardBody>
         </Card>
@@ -156,7 +156,7 @@ export const AuthenticationStep: React.FC<AuthenticationStepProps> = ({
             size="lg"
             className="w-full max-w-xs"
           >
-            Sign In to Continue
+            🚀 Let's Continue the Magic!
           </Button>
 
           <Button

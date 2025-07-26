@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
-import { BookCreationStep } from "../StoryCreationFlow";
 import { ArrowLeft } from "lucide-react";
 import { Button, H2 } from "../../../ui";
 import { storiesApiService } from "../../../../services/http/stories.service";
@@ -22,6 +21,7 @@ import { ApiResponse } from "../../../../types/api-base";
 import { CreatePreOrderResponse } from "../../../../types/orders/createPreOrder.type";
 import { ROUTES } from "../../../../constants/app.constants";
 import { useGenerationLimit } from "../../../../hooks/useGenerationLimit";
+import { BookCreationStepEnum } from "../../../../enums/bookCreationFlow.enum";
 
 const COVER_PAGE_INDEX = 0;
 
@@ -158,7 +158,7 @@ export const CustomizeStoryStep: React.FC = () => {
   const onBack = useCallback(() => {
     dispatch(
       flowsActions.setBookCreationFlowStep(
-        BookCreationStep.CHOOSING_PRICING_TIER
+        BookCreationStepEnum.CHOOSING_PRICING_TIER
       )
     );
   }, []);

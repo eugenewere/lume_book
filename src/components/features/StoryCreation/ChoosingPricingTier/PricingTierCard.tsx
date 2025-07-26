@@ -35,7 +35,7 @@ const getTierFeatures = (type: string) => {
 };
 
 const getTierBadge = (type: string) => {
-  return type === "printed" ? "Most Popular" : null;
+  return type === "printed" ? "Most Popular" : "Best Value";
 };
 
 export const PricingTierCard: React.FC<PricingTierCardProps> = ({
@@ -88,30 +88,27 @@ export const PricingTierCard: React.FC<PricingTierCardProps> = ({
         </div>
       )}
 
-      <CardBody className="p-4 md:p-6 space-y-2 md:space-y-3">
+      <CardBody className="p-3 md:p-4 text-center space-y-3 md:space-y-4">
         {/* Icon */}
-        <div
-          className={cn(
-            "w-8 h-8 md:w-10 md:h-10 mx-auto rounded-full flex items-center justify-center",
-            isSelected && !isDisabled
-              ? "bg-blue-100 dark:bg-blue-900/30"
-              : isDisabled
-              ? "bg-gray-200 dark:bg-gray-700"
-              : "bg-gray-100 dark:bg-gray-800"
-          )}
-        >
-          {isDisabled ? (
-            <Lock className="w-4 h-4 md:w-5 md:h-5 text-gray-400 dark:text-gray-500" />
-          ) : (
+        <div className="flex justify-center">
+          <div
+            className={cn(
+              "w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center",
+              isSelected && !isDisabled
+                ? "bg-blue-100 dark:bg-blue-900"
+                : "bg-gray-100 dark:bg-gray-800",
+              isDisabled && "opacity-50"
+            )}
+          >
             <IconComponent
               className={cn(
-                "w-4 h-4 md:w-5 md:h-5",
-                isSelected
+                "w-5 h-5 md:w-6 md:h-6",
+                isSelected && !isDisabled
                   ? "text-blue-600 dark:text-blue-400"
                   : "text-gray-600 dark:text-gray-400"
               )}
             />
-          )}
+          </div>
         </div>
 
         {/* Title and Description */}
@@ -161,6 +158,7 @@ export const PricingTierCard: React.FC<PricingTierCardProps> = ({
               currency={currency}
               size="md"
               variant={isSelected ? "primary" : "default"}
+              label={tier.type === "printed" ? "starting from" : "per download"}
             />
           ) : (
             <Badge
@@ -176,36 +174,40 @@ export const PricingTierCard: React.FC<PricingTierCardProps> = ({
 
         {/* Features - Condensed for mobile */}
         {!isDisabled && (
-          <div className="space-y-1 md:space-y-2">
+          <div className="space-y-1 md:space-y-2 pt-2 md:pt-3 border-t border-gray-200 dark:border-gray-700">
             {features.slice(0, 2).map((feature, index) => (
-              <div key={index} className="flex items-center gap-2 text-left">
-                <Check className="w-3 h-3 md:w-4 md:h-4 text-green-500 flex-shrink-0" />
-                <Paragraph
-                  size="xs"
-                  variant="muted"
-                  className="leading-tight md:text-sm"
-                >
+              <div
+                key={index}
+                className="flex items-center text-left text-xs md:text-sm"
+              >
+                <Check className="w-3 h-3 md:w-4 md:h-4 text-green-500 mr-2 flex-shrink-0" />
+                <span className="text-gray-700 dark:text-gray-300 leading-tight">
                   {feature}
-                </Paragraph>
+                </span>
               </div>
             ))}
-            {/* Show remaining features only on desktop */}
-            <div className="hidden md:block space-y-2">
+            {/* Show remaining features on desktop only */}
+            <div className="hidden md:block space-y-1 md:space-y-2">
               {features.slice(2).map((feature, index) => (
                 <div
                   key={index + 2}
-                  className="flex items-center gap-2 text-left"
+                  className="flex items-center text-left text-xs md:text-sm"
                 >
-                  <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
-                  <Paragraph
-                    size="sm"
-                    variant="muted"
-                    className="leading-relaxed"
-                  >
+                  <Check className="w-3 h-3 md:w-4 md:h-4 text-green-500 mr-2 flex-shrink-0" />
+                  <span className="text-gray-700 dark:text-gray-300 leading-tight">
                     {feature}
-                  </Paragraph>
+                  </span>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* Selection Indicator */}
+        {isSelected && !isDisabled && (
+          <div className="flex justify-center">
+            <div className="w-5 h-5 bg-blue-500 rounded-full flex items-center justify-center">
+              <Check className="w-3 h-3 text-white" />
             </div>
           </div>
         )}

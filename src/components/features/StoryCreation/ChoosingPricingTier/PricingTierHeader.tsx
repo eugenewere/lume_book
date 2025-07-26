@@ -5,10 +5,10 @@ export const PricingTierHeader: React.FC = () => {
   return (
     <div className="text-center space-y-3">
       <H3 size="xl" weight="bold" variant="default">
-        Choose Your Book Format
+        🎁 Pick Your Perfect Book
       </H3>
       <Paragraph size="md" variant="muted" className="max-w-xl mx-auto">
-        Select how you'd like to receive your personalized story
+        How would you like to treasure your child's magical adventure?
       </Paragraph>
     </div>
   );

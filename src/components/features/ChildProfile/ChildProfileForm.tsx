@@ -14,7 +14,6 @@ import {
   childProfileSchema,
   ChildProfileFormData,
 } from "../../../types/schemas/child-profile.schema";
-import { BookCreationStep } from "../StoryCreation/StoryCreationFlow";
 import { useAppDispatch } from "../../../store";
 import { flowsActions } from "../../../store/flows/flows.actions";
 import { useSelector } from "react-redux";
@@ -26,9 +25,10 @@ import { ChildProfile } from "../../../types/child/child.types";
 import { flowsThunkActions } from "../../../store/flows/flows-builders/flows.thunk-builder";
 import { ApiResponse } from "../../../types/api-base";
 import { UpdateUserChildProfileResponse } from "../../../types/user/UpdateUserChildProfile.type";
+import { BookCreationStepEnum } from "../../../enums/bookCreationFlow.enum";
 
 interface ChildProfileFormProps {
-  handleStepNavigation: (step: BookCreationStep) => void;
+  handleStepNavigation: (step: BookCreationStepEnum) => void;
 }
 
 const hairColorOptions: SelectOption[] = [
@@ -126,26 +126,26 @@ export const ChildProfileForm: React.FC<ChildProfileFormProps> = ({
 
   const navigateToNextStep = useCallback(() => {
     if (!isAuthenticated) {
-      handleStepNavigation(BookCreationStep.AUTH);
+      handleStepNavigation(BookCreationStepEnum.AUTH);
       return;
     }
 
     if (selectedStoryId) {
       if (!childProfile?._id) {
-        handleStepNavigation(BookCreationStep.PHOTO_UPLOAD);
+        handleStepNavigation(BookCreationStepEnum.PHOTO_UPLOAD);
         return;
       }
 
-      handleStepNavigation(BookCreationStep.STORY_PREVIEW);
+      handleStepNavigation(BookCreationStepEnum.STORY_PREVIEW);
       return;
     }
 
     if (childProfile?._id) {
-      handleStepNavigation(BookCreationStep.STORY_SELECTION);
+      handleStepNavigation(BookCreationStepEnum.STORY_SELECTION);
       return;
     }
 
-    handleStepNavigation(BookCreationStep.PHOTO_UPLOAD);
+    handleStepNavigation(BookCreationStepEnum.PHOTO_UPLOAD);
   }, [handleStepNavigation, selectedStoryId, isAuthenticated, childProfile]);
 
   const handleSaveOrUpdateChildProfile = useCallback(

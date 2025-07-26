@@ -9,7 +9,14 @@ export interface EditorState {
   childProfile?: ChildProfile;
   generationProgress: StoryBatchProgress | null;
   bookPreviewModalInfo: BookPreviewModalInfo;
+  selectedDeliveryOption?: DeliveryOption;
 }
+
+export type DeliveryOption = {
+  deliveryMethod: "digital" | "printed";
+  requiresPickup?: boolean;
+  selectedAt: string; // ISO timestamp
+};
 
 export type BookPreviewModalInfo = {
   isOpen: boolean;

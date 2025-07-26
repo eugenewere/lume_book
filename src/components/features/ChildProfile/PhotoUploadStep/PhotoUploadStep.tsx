@@ -1,7 +1,6 @@
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import { useAppDispatch } from "../../../../store";
 import { flowsActions } from "../../../../store/flows/flows.actions";
-import { BookCreationStep } from "../../StoryCreation/StoryCreationFlow";
 import { useSelector } from "react-redux";
 import { flowsSelectors } from "../../../../store/flows/flows.selectors";
 import ImageCropper from "../ImageCropper";
@@ -10,6 +9,7 @@ import { UploadZone } from "./UploadZone";
 import { PhotoExamples } from "./PhotoExamples";
 import { flowsThunkActions } from "../../../../store/flows/flows-builders/flows.thunk-builder";
 import { Button } from "../../../ui";
+import { BookCreationStepEnum } from "../../../../enums/bookCreationFlow.enum";
 
 interface PhotoUploadState {
   isUploading: boolean;
@@ -20,7 +20,7 @@ interface PhotoUploadState {
 interface PhotoUploadStepProps {
   showBackButton?: boolean;
   isInFlow?: boolean;
-  handleStepNavigation: (step: BookCreationStep) => void;
+  handleStepNavigation: (step: BookCreationStepEnum) => void;
 }
 
 export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
@@ -106,7 +106,7 @@ export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
   );
 
   const handleBackToProfile = useCallback(() => {
-    handleStepNavigation(BookCreationStep.CHILD_PROFILE);
+    handleStepNavigation(BookCreationStepEnum.CHILD_PROFILE);
   }, [handleStepNavigation]);
 
   const handlePhotoUploaded = useCallback(
@@ -154,9 +154,9 @@ export const PhotoUploadStep: React.FC<PhotoUploadStepProps> = ({
     if (!uploadState.photoUrl) return;
 
     if (selectedStoryId) {
-      handleStepNavigation(BookCreationStep.STORY_PREVIEW);
+      handleStepNavigation(BookCreationStepEnum.STORY_PREVIEW);
     } else {
-      handleStepNavigation(BookCreationStep.STORY_SELECTION);
+      handleStepNavigation(BookCreationStepEnum.STORY_SELECTION);
     }
   }, [selectedStoryId, uploadState.photoUrl, handleStepNavigation]);
 

@@ -5,10 +5,10 @@ import { flowsActions } from "../../../../store/flows/flows.actions";
 import { Button, Card, CardBody, Badge, H2, H3, Paragraph } from "../../../ui";
 import { appConfigSelectors } from "../../../../store/appConfig/appConfig.selectors";
 import { flowsSelectors } from "../../../../store/flows/flows.selectors";
-import { BookCreationStep } from "../StoryCreationFlow";
+import { BookCreationStepEnum } from "../../../../enums/bookCreationFlow.enum";
 
 interface StoryPreviewStepProps {
-  handleStepNavigation: (step: BookCreationStep) => void;
+  handleStepNavigation: (step: BookCreationStepEnum) => void;
 }
 
 export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
@@ -31,12 +31,12 @@ export const StoryPreviewStep: React.FC<StoryPreviewStepProps> = ({
   }
 
   const handleContinue = () => {
-    handleStepNavigation(BookCreationStep.CHOOSING_PRICING_TIER);
+    handleStepNavigation(BookCreationStepEnum.CHOOSING_PRICING_TIER);
   };
 
   const handleSelectAnotherStory = () => {
     dispatch(flowsActions.clearSelectedStory());
-    handleStepNavigation(BookCreationStep.STORY_SELECTION);
+    handleStepNavigation(BookCreationStepEnum.STORY_SELECTION);
   };
 
   return (

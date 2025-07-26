@@ -1,6 +1,5 @@
 import React from "react";
 import { Button } from "../../../ui";
-import { BookCreationStep } from "../StoryCreationFlow";
 import { PricingTier } from "../../../../models/countryPricing.model";
 
 interface PricingTierActionsProps {
@@ -22,7 +21,7 @@ export const PricingTierActions: React.FC<PricingTierActionsProps> = ({
         onClick={onBack}
         className="order-2 sm:order-1"
       >
-        Back
+        ← Go Back
       </Button>
 
       <Button
@@ -33,7 +32,9 @@ export const PricingTierActions: React.FC<PricingTierActionsProps> = ({
         disabled={!selectedPricingTier}
         className="order-1 sm:order-2"
       >
-        Continue
+        {selectedPricingTier
+          ? "Let's Create Magic! ✨"
+          : "Choose Your Format First"}
       </Button>
     </div>
   );

@@ -6,4 +6,6 @@ export type CheckoutSessionResponse = {
 export type CreateCheckoutSessionRequest = {
   orderId: string;
   bookTitle: string;
+  deliveryMethod?: "digital" | "printed";
+  requiresPickup?: boolean;
 };

@@ -23,6 +23,7 @@ export const ROUTES = {
   FAQ: "/faq",
   SANDBOX: "/sandbox", // Development only
   BOOKS: "/books",
+  DELIVERY_SELECTION: "/delivery-selection",
 };
 
 export const NAV_LINKS = [

@@ -16,36 +16,27 @@ import { X } from "lucide-react";
 import { Button } from "../../ui";
 import { BeforeLeavingWarningModal } from "../../ui/modals";
 import { useResumableGuestStoryCreation } from "../../../hooks/useResumableGuestStoryCreation";
+import { StoryProgressStepsIndicator } from "./StoryProgressStepsIndicator";
+import { BookCreationStepEnum } from "../../../enums/bookCreationFlow.enum";
 
-export enum BookCreationStep {
-  CHILD_PROFILE = "CHILD_PROFILE",
-  AUTH = "AUTH",
-  PROFILE_SELECTION = "PROFILE_SELECTION",
-  PHOTO_UPLOAD = "PHOTO_UPLOAD",
-  STORY_PREVIEW = "STORY_PREVIEW",
-  STORY_SELECTION = "STORY_SELECTION",
-  CHOOSING_PRICING_TIER = "CHOOSING_PRICING_TIER",
-  CUSTOMIZE_STORY = "CUSTOMIZE_STORY",
-}
-
-const getStepTitle = (step?: BookCreationStep): string => {
+const getStepTitle = (step?: BookCreationStepEnum): string => {
   switch (step) {
-    case BookCreationStep.CHILD_PROFILE:
-      return "Create Child Profile";
-    case BookCreationStep.AUTH:
-      return "Authentication";
-    case BookCreationStep.PHOTO_UPLOAD:
-      return "Upload Photo";
-    case BookCreationStep.STORY_SELECTION:
-      return "Select Story";
-    case BookCreationStep.STORY_PREVIEW:
-      return "Preview Story";
-    case BookCreationStep.CHOOSING_PRICING_TIER:
-      return "Choose Format";
-    case BookCreationStep.CUSTOMIZE_STORY:
-      return "Customize Story";
+    case BookCreationStepEnum.CHILD_PROFILE:
+      return "✨ Meet Your Little Hero";
+    case BookCreationStepEnum.AUTH:
+      return "🔐 Quick Verification";
+    case BookCreationStepEnum.PHOTO_UPLOAD:
+      return "📸 Share Their Smile";
+    case BookCreationStepEnum.STORY_SELECTION:
+      return "📚 Pick an Adventure";
+    case BookCreationStepEnum.STORY_PREVIEW:
+      return "👀 Sneak Peek Time";
+    case BookCreationStepEnum.CHOOSING_PRICING_TIER:
+      return "🎁 Choose Your Magic";
+    case BookCreationStepEnum.CUSTOMIZE_STORY:
+      return "🎨 Create the Magic";
     default:
-      return "Create Your Story";
+      return "✨ Create Your Story";
   }
 };
 
@@ -63,7 +54,7 @@ export const StoryCreationFlow: React.FC = () => {
   useEffect(() => {
     if (!currentStep) {
       dispatch(
-        flowsActions.setBookCreationFlowStep(BookCreationStep.CHILD_PROFILE)
+        flowsActions.setBookCreationFlowStep(BookCreationStepEnum.CHILD_PROFILE)
       );
     }
   }, [currentStep]);
@@ -74,7 +65,7 @@ export const StoryCreationFlow: React.FC = () => {
   }, [clearGuestStoryCreationFlowState]);
 
   const handleCloseTransition = useCallback(() => {
-    if (currentStep === BookCreationStep.CUSTOMIZE_STORY) {
+    if (currentStep === BookCreationStepEnum.CUSTOMIZE_STORY) {
       setIsBeforeLeavingWarningModalOpen(true);
       return;
     }
@@ -88,7 +79,7 @@ export const StoryCreationFlow: React.FC = () => {
   }, []);
 
   const handleStepNavigation = useCallback(
-    (step: BookCreationStep) => {
+    (step: BookCreationStepEnum) => {
       handleIsTransition(true);
       dispatch(flowsActions.setBookCreationFlowStep(step));
       setTimeout(() => {
@@ -109,11 +100,11 @@ export const StoryCreationFlow: React.FC = () => {
 
   const renderStepContent = useCallback(() => {
     switch (currentStep) {
-      case BookCreationStep.CHILD_PROFILE:
+      case BookCreationStepEnum.CHILD_PROFILE:
         return <ChildProfileForm handleStepNavigation={handleStepNavigation} />;
-      case BookCreationStep.AUTH:
+      case BookCreationStepEnum.AUTH:
         return <AuthenticationStep onLoginRedirect={handleLoginRedirect} />;
-      case BookCreationStep.PHOTO_UPLOAD:
+      case BookCreationStepEnum.PHOTO_UPLOAD:
         return (
           <PhotoUploadStep
             handleStepNavigation={handleStepNavigation}
@@ -121,17 +112,17 @@ export const StoryCreationFlow: React.FC = () => {
             isInFlow={true}
           />
         );
-      case BookCreationStep.STORY_SELECTION:
+      case BookCreationStepEnum.STORY_SELECTION:
         return (
           <StorySelectionStep handleStepNavigation={handleStepNavigation} />
         );
-      case BookCreationStep.STORY_PREVIEW:
+      case BookCreationStepEnum.STORY_PREVIEW:
         return <StoryPreviewStep handleStepNavigation={handleStepNavigation} />;
-      case BookCreationStep.CHOOSING_PRICING_TIER:
+      case BookCreationStepEnum.CHOOSING_PRICING_TIER:
         return (
           <ChoosingPricingTier handleStepNavigation={handleStepNavigation} />
         );
-      case BookCreationStep.CUSTOMIZE_STORY:
+      case BookCreationStepEnum.CUSTOMIZE_STORY:
         return <CustomizeStoryStep />;
       default:
         return null;
@@ -151,6 +142,7 @@ export const StoryCreationFlow: React.FC = () => {
         className="max-w-4xl w-full mx-4 max-h-[90vh]"
       >
         <div className="flex flex-col max-h-[90vh] bg-white dark:bg-gray-900 rounded-lg overflow-hidden">
+          {/* Clean Header */}
           <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex-shrink-0">
             <H2
               size="lg"
@@ -164,7 +156,6 @@ export const StoryCreationFlow: React.FC = () => {
               variant="ghost"
               size="sm"
               colorScheme="neutral"
-              isRound
               onClick={handleCloseTransition}
               aria-label="Close modal"
               className="hover:bg-gray-100 dark:hover:bg-gray-800 flex-shrink-0 ml-4"
@@ -172,6 +163,8 @@ export const StoryCreationFlow: React.FC = () => {
               <X size={20} />
             </Button>
           </div>
+
+          <StoryProgressStepsIndicator currentStep={currentStep} />
 
           <div
             className={`flex-1 overflow-y-auto overflow-x-hidden bg-white dark:bg-gray-900 transition-opacity duration-300 min-h-0 ${

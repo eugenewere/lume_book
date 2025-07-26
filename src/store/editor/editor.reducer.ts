@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { EditorState } from "./editor.types";
+import { EditorState, DeliveryOption } from "./editor.types";
 import { editorThunkActionsBuilder } from "./editor-builders/editor.thunk-builder";
 import { Order } from "../../models/order.model";
 import { PredictionStatus } from "../../enums/prediction.enum";
@@ -131,8 +131,12 @@ export const editorSlice = createSlice({
     setOrder: (state, action: PayloadAction<Order>) => {
       state.order = action.payload;
     },
-    clearOrder: () => {
-      return { ...initialState };
+    clearOrder: (state) => {
+      state.order = undefined;
+      state.generatedPagesMap = {};
+      state.generationProgress = null;
+      state.selectedDeliveryOption = undefined;
+      state.bookPreviewModalInfo = { isOpen: false };
     },
     setGenerationProgress: (
       state,
@@ -147,6 +151,14 @@ export const editorSlice = createSlice({
     },
     closeBookPreviewModal: (state) => {
       state.bookPreviewModalInfo.isOpen = false;
+    },
+
+    // Delivery Options
+    setDeliveryOption: (state, action: PayloadAction<DeliveryOption>) => {
+      state.selectedDeliveryOption = action.payload;
+    },
+    clearDeliveryOption: (state) => {
+      state.selectedDeliveryOption = undefined;
     },
   },
   extraReducers: editorThunkActionsBuilder,

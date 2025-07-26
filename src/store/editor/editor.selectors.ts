@@ -29,6 +29,14 @@ const isGenerationComplete = (state: RootState): boolean =>
 const isBookPreviewModalOpen = (state: RootState): boolean =>
   state.editor.bookPreviewModalInfo.isOpen;
 
+const hasGeneratedPages = (state: RootState): boolean => {
+  const pagesMap = state.editor.generatedPagesMap;
+  return Object.keys(pagesMap).length > 1;
+};
+
+const selectedDeliveryOption = (state: RootState) =>
+  state.editor.selectedDeliveryOption;
+
 export const editorSelectors = {
   storyDetails,
   profileInfo,
@@ -41,4 +49,6 @@ export const editorSelectors = {
   isGenerating,
   isGenerationComplete,
   isBookPreviewModalOpen,
+  hasGeneratedPages,
+  selectedDeliveryOption,
 };
