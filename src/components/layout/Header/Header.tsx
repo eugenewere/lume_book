@@ -2,13 +2,14 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X, Sparkles, Code, User } from "lucide-react";
 import { APP_NAME, NAV_LINKS, ROUTES } from "../../../constants/app.constants";
-import { Button } from "../../../components/ui/Button";
+import { Button } from "../../ui";
 import Logo from "../../../assets/images/logos/Whimsy_logo_squre_transparent.png";
 import { useSelector } from "react-redux";
 import { authSelectors } from "../../../store/auth/auth.selectors";
 import { useAppDispatch } from "../../../store";
 import { authThunkActions } from "../../../store/auth/auth-builders/auth.thunk-builder";
 import { MobileMenu } from "./Menu/MobileMenu";
+import { CartButton } from "./CartButton";
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -226,6 +227,9 @@ export const Header = () => {
 
             {/* Desktop CTA */}
             <div className="hidden md:flex items-center space-x-3">
+              {/* Cart Button */}
+              <CartButton />
+
               {isAuthenticated ? (
                 <Button
                   size="sm"
@@ -271,6 +275,7 @@ export const Header = () => {
 
             {/* Mobile menu button */}
             <div className="flex md:hidden items-center space-x-2">
+              <CartButton />
               {/* Authenticated user indicator */}
               {isAuthenticated && (
                 <div

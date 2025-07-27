@@ -125,8 +125,10 @@ export const editorSlice = createSlice({
       state.generatedPagesMap[action.payload.pageNumber].imageUrl =
         action.payload.bookImage;
     },
-    clearState: () => {
-      return { ...initialState };
+    clearState: (state) => {
+      state.generatedPagesMap = {};
+      state.generationProgress = null;
+      state.bookPreviewModalInfo = { isOpen: false };
     },
     setOrder: (state, action: PayloadAction<Order>) => {
       state.order = action.payload;

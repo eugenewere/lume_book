@@ -15,7 +15,6 @@ export interface EditorState {
 export type DeliveryOption = {
   deliveryMethod: "digital" | "printed";
   requiresPickup?: boolean;
-  selectedAt: string; // ISO timestamp
 };
 
 export type BookPreviewModalInfo = {

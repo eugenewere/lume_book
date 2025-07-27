@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { FlowsState } from "./flows.types";
-import { BookCreationStep } from "../../components/features/StoryCreation/StoryCreationFlow";
+import { BookCreationStepEnum } from "../../enums/bookCreationFlow.enum";
 import { ChildProfile } from "../../types/child/child.types";
 import { PricingTier } from "../../models/countryPricing.model";
 import { flowsThunkActionsBuilder } from "./flows-builders/flows.thunk-builder";
@@ -26,7 +26,7 @@ export const flowsSlice = createSlice({
 
     setBookCreationFlowStep: (
       state,
-      action: PayloadAction<BookCreationStep>
+      action: PayloadAction<BookCreationStepEnum>
     ) => {
       state.bookCreation.currentStep = action.payload;
     },

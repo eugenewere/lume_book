@@ -10,7 +10,7 @@ import { PricingTierCard } from "./PricingTierCard";
 import { PricingTierActions } from "./PricingTierActions";
 import { DeliveryOptions } from "./DeliveryOptions";
 import { BookCreationStepEnum } from "../../../../enums/bookCreationFlow.enum";
-
+import { editorActions } from "../../../../store/editor/editor.actions";
 interface ChoosingPricingTierProps {
   handleStepNavigation: (step: BookCreationStepEnum) => void;
 }
@@ -25,12 +25,16 @@ export const ChoosingPricingTier: React.FC<ChoosingPricingTierProps> = ({
 
   const handleTierSelect = useCallback(
     (pricingTier: PricingTier) => {
-      // Allow printed books regardless of backend enabled setting
-      if (pricingTier.enabled || pricingTier.type === "printed") {
-        dispatch(flowsActions.setSelectedPricingTier(pricingTier));
-      }
+      dispatch(flowsActions.setSelectedPricingTier(pricingTier));
+      dispatch(
+        editorActions.setDeliveryOption({
+          deliveryMethod: pricingTier.type,
+          requiresPickup:
+            pricingTier.type === "printed" ? requiresPickup : undefined,
+        })
+      );
     },
-    [dispatch]
+    [dispatch, requiresPickup]
   );
 
   const handleContinue = useCallback(() => {
@@ -43,9 +47,12 @@ export const ChoosingPricingTier: React.FC<ChoosingPricingTierProps> = ({
     handleStepNavigation(BookCreationStepEnum.STORY_PREVIEW);
   }, [handleStepNavigation]);
 
-  const handleDeliveryOptionChange = useCallback((requiresPickup: boolean) => {
-    dispatch(flowsActions.setRequiresPickup(requiresPickup));
-  }, []);
+  const handleDeliveryOptionChange = useCallback(
+    (requiresPickup: boolean) => {
+      dispatch(flowsActions.setRequiresPickup(requiresPickup));
+    },
+    [dispatch]
+  );
 
   useEffect(() => {
     if (selectedPricingTier?.type === "printed") {
@@ -95,7 +102,7 @@ export const ChoosingPricingTier: React.FC<ChoosingPricingTierProps> = ({
       {selectedPricingTier?.type === "printed" && (
         <DeliveryOptions
           requiresPickup={requiresPickup}
-          selectedPricingTier={selectedPricingTier}
+          selectedTier={selectedPricingTier}
           currency={countryPricing.currency}
           onDeliveryOptionChange={handleDeliveryOptionChange}
         />

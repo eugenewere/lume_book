@@ -5,18 +5,25 @@ import { Helmet } from "react-helmet-async";
 import { PricingTier } from "./PricingTier";
 import { useAppDispatch } from "../../../store";
 import { flowsActions } from "../../../store/flows/flows.actions";
+import { useActiveOrderRedirect } from "../../../hooks/useActiveOrderRedirect";
 import { H2, H3, H4, Paragraph } from "../../ui";
 import { Star, Sparkles, Heart } from "lucide-react";
 import { PricingTier as PricingTierModel } from "../../../models/countryPricing.model";
 
 export const PricingTiers: FC = () => {
   const dispatch = useAppDispatch();
+  const { redirectIfHasOrder } = useActiveOrderRedirect();
   const countryPricing = useSelector(appConfigSelectors.countryPricing);
 
-  const handleTierClick = useCallback((pricingTier: PricingTierModel) => {
-    dispatch(flowsActions.startBookCreation());
-    dispatch(flowsActions.setSelectedPricingTier(pricingTier));
-  }, []);
+  const handleTierClick = useCallback(
+    (pricingTier: PricingTierModel) => {
+      redirectIfHasOrder(() => {
+        dispatch(flowsActions.startBookCreation());
+        dispatch(flowsActions.setSelectedPricingTier(pricingTier));
+      });
+    },
+    [redirectIfHasOrder, dispatch]
+  );
 
   if (!countryPricing?.pricingTiers?.length) return null;
 

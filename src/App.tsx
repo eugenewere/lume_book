@@ -38,14 +38,14 @@ function App() {
 
   return (
     <>
-      {import.meta.env.DEV && (
+      {/* {import.meta.env.DEV && (
         <StagewiseToolbar
           enabled={true}
           config={{
             plugins: [ReactPlugin],
           }}
         />
-      )}
+      )} */}
       <MainRouterProvider />
       <ToastContainer />
     </>

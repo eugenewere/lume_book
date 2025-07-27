@@ -4,6 +4,7 @@ import { flowsActions } from "../../../store/flows/flows.actions";
 import { useAppDispatch } from "../../../store";
 import { BookCatalogue } from "../../../models/bookCatalogue.model";
 import { useSkeletonLoader } from "../../../hooks/useSkeletonLoader";
+import { useActiveOrderRedirect } from "../../../hooks/useActiveOrderRedirect";
 import { BookCardSkeleton } from "./BookCardSkeleton";
 
 type BookCardProps = {
@@ -13,6 +14,7 @@ type BookCardProps = {
 
 export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
   const dispatch = useAppDispatch();
+  const { redirectIfHasOrder } = useActiveOrderRedirect();
 
   const { showSkeleton } = useSkeletonLoader({
     images: bookCatalogue.image?.default ? [bookCatalogue.image.default] : [],
@@ -21,9 +23,16 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
   const handleBookClick = useCallback(() => {
     if (bookCatalogue.comingSoon) return;
 
-    dispatch(flowsActions.startBookCreation());
-    dispatch(flowsActions.setSelectedStory(bookCatalogue.id));
-  }, [bookCatalogue.comingSoon, bookCatalogue.id]);
+    redirectIfHasOrder(() => {
+      dispatch(flowsActions.startBookCreation());
+      dispatch(flowsActions.setSelectedStory(bookCatalogue.id));
+    });
+  }, [
+    bookCatalogue.comingSoon,
+    bookCatalogue.id,
+    redirectIfHasOrder,
+    dispatch,
+  ]);
 
   if (showSkeleton) return <BookCardSkeleton />;
 

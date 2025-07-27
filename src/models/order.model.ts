@@ -9,6 +9,7 @@ export type Order = {
   createdAt?: Date;
   updatedAt?: Date;
   priceTierType: string;
+  requiresPickup?: boolean;
   storyDetails: StoryDetails;
   profileInfo: ChildProfile;
 };

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
-import { Package, Download, MapPin, Home, Check } from "lucide-react";
+import { Package } from "lucide-react";
 import { editorSelectors } from "../store/editor/editor.selectors";
 import { MetaTags } from "../components/seo/MetaTags";
 import {
@@ -161,83 +161,13 @@ export const EditorPreviewPage: React.FC = () => {
 
         <GenerationStatus />
 
-        {/* Delivery Option Indicator */}
-        {selectedDeliveryOption && (
-          <div className="mb-6">
-            <Card
-              variant="outline"
-              className="bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-800"
-            >
-              <CardBody className="p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
-                      {selectedDeliveryOption.deliveryMethod === "digital" ? (
-                        <Download className="w-5 h-5 text-green-600 dark:text-green-400" />
-                      ) : (
-                        <Package className="w-5 h-5 text-green-600 dark:text-green-400" />
-                      )}
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <Paragraph
-                          weight="semibold"
-                          className="text-green-800 dark:text-green-200"
-                        >
-                          {selectedDeliveryOption.deliveryMethod === "digital"
-                            ? "Digital Download Selected"
-                            : "Premium Hardcover Selected"}
-                        </Paragraph>
-                        <Check className="w-4 h-4 text-green-600 dark:text-green-400" />
-                      </div>
-                      {selectedDeliveryOption.deliveryMethod === "printed" && (
-                        <div className="flex items-center gap-2 mt-1">
-                          {selectedDeliveryOption.requiresPickup ? (
-                            <MapPin className="w-4 h-4 text-green-600 dark:text-green-400" />
-                          ) : (
-                            <Home className="w-4 h-4 text-green-600 dark:text-green-400" />
-                          )}
-                          <Paragraph
-                            size="sm"
-                            className="text-green-700 dark:text-green-300"
-                          >
-                            {selectedDeliveryOption.requiresPickup
-                              ? "Self Pickup"
-                              : "Home Delivery"}
-                          </Paragraph>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handleUnlock}
-                    className="text-green-600 dark:text-green-400 hover:bg-green-100 dark:hover:bg-green-900"
-                  >
-                    Change
-                  </Button>
-                </div>
-              </CardBody>
-            </Card>
-          </div>
-        )}
-
         <StoryContent generatedPagesMap={generatedPagesMap} />
 
         <FloatingActionButton
           onClick={handleUnlock}
           disabled={!isGenerationComplete}
         >
-          {selectedDeliveryOption
-            ? selectedDeliveryOption.deliveryMethod === "digital"
-              ? "💳 Proceed to Checkout - Digital Download"
-              : `💳 Proceed to Checkout - ${
-                  selectedDeliveryOption.requiresPickup
-                    ? "Self Pickup"
-                    : "Home Delivery"
-                }`
-            : "🔓 Unlock Full Story!"}
+          🔓 Unlock Full Story!
         </FloatingActionButton>
       </div>
       <EditorFooter />

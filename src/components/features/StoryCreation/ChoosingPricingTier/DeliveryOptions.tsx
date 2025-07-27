@@ -1,15 +1,13 @@
 import React from "react";
 import { Home, MapPin } from "lucide-react";
 import { Paragraph, H4, Card, CardBody, Badge } from "../../../ui";
+import { PricingTier } from "../../../../models/countryPricing.model";
 
 interface DeliveryOptionsProps {
   requiresPickup: boolean | undefined;
   onDeliveryOptionChange: (requiresPickup: boolean) => void;
-  selectedTier?: {
-    price: string;
-    pickupPrice?: string;
-  };
   currency?: string;
+  selectedTier?: PricingTier;
 }
 
 export const DeliveryOptions: React.FC<DeliveryOptionsProps> = ({
