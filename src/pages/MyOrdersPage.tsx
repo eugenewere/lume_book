@@ -3,10 +3,10 @@ import { MetaTags } from "../components/seo/MetaTags.tsx";
 import { MyOrdersCard } from '../components/ui/molecules/ImageCard';
 import { OrderDetailsModal } from '../components/features/MyOrders/OrderDetailsModal';
 import {H1, Paragraph} from "../components/ui";
-import { Order } from '../types/orders/order.type';
 import {orderApiService} from "../services/http/order.service.ts";
 import {useSelector} from "react-redux";
 import {globalSelectors} from "../store/global/global.selectors.ts";
+import {Order} from "../models/order.model.ts";
 
 export const MyOrderPage = () => {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);

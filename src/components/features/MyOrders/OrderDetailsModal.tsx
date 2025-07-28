@@ -1,8 +1,8 @@
-import {Modal, ModalBody, ModalHeader, Paragraph} from '../../ui';
+import {Modal, ModalBody, ModalHeader} from '../../ui';
 import { Carousel } from '../../ui';
 import { cn } from '../../../utils/cn';
 import {H2, H4, Image} from "../../ui";
-import {Order} from "../../../types/orders/order.type.ts";
+import {Order} from "../../../models/order.model.ts";
 
 interface OrderDetailsModalProps {
   isOpen: boolean;
@@ -20,12 +20,12 @@ export const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="xl">
       <ModalHeader onClose={onClose} className="flex items-center justify-between">
-        <H2 size="lg" className=" font-semibold">{order.title}</H2>
+        <H2 size="lg" className=" font-semibold">{order.storyDetails.title}</H2>
       </ModalHeader>
       <ModalBody className="space-y-6">
         <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800">
           <Carousel autoSlide={false} className="h-full">
-            {order.images.map((image, index) => (
+            {order.storyDetails.pages.map((page) => page.imageUrl).map((image, index) => (
               <div
                 key={index} 
                 className={cn(
@@ -35,7 +35,7 @@ export const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({
               >
                 <Image
                   src={image}
-                  alt={`${order.title} - ${index + 1}`}
+                  alt={`${order.storyDetails.title} - ${index + 1}`}
                   className="h-full w-full object-cover rounded-lg  "
                 />
               </div>
@@ -43,10 +43,7 @@ export const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({
           </Carousel>
         </div>
         <div className="space-y-3">
-          <H4 size="md" className="font-semibold text-gray-900 dark:text-white">Story Details</H4>
-          <Paragraph className="text-gray-600 dark:text-gray-300 leading-relaxed">
-            {order.description}
-          </Paragraph>
+          <H4 size="md" className="font-semibold text-gray-900 dark:text-white">{order.storyDetails.title}</H4>
         </div>
       </ModalBody>
     </Modal>
