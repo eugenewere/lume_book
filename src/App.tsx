@@ -5,7 +5,7 @@ import { reportWebVitals } from "./utils/webVitals";
 import { useRefreshToken } from "./hooks/useRefreshToken";
 import { useAppDispatch } from "./store";
 import { appConfigActions } from "./store/appConfig/appConfig.actions";
-import { ToastContainer } from "./components/ui/ToastContainer";
+import { ToastContainer } from "./components/ui";
 import { StagewiseToolbar } from "@stagewise/toolbar-react";
 import { ReactPlugin } from "@stagewise-plugins/react";
 import { useSelector } from "react-redux";

@@ -4,6 +4,7 @@ import { cn } from '../../../../utils/cn';
 import { Image } from "../../atoms/Image";
 import { H3 } from "../../atoms/Heading";
 import { Order } from '../../../../types/orders/order.type';
+import {Paragraph} from "../../atoms/Text";
 
 
 export interface MyOrdersCardProps {
@@ -37,9 +38,9 @@ export const MyOrdersCard: React.FC<MyOrdersCardProps> = ({
       </div>
       <CardBody className="p-4">
         <H3 size="md" className="font-semibold">{order.title}</H3>
-        <p className="text-gray-600 dark:text-gray-300 mt-2 line-clamp-2 text-sm">
+        <Paragraph className="text-gray-600 dark:text-gray-300 mt-2 line-clamp-2 text-sm">
           {order.description}
-        </p>
+        </Paragraph>
       </CardBody>
     </Card>
   );

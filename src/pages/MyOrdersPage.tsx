@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { MetaTags } from "../components/seo/MetaTags.tsx";
 import { MyOrdersCard } from '../components/ui/molecules/ImageCard';
 import { OrderDetailsModal } from '../components/features/MyOrders/OrderDetailsModal';
-import { H1 } from "../components/ui";
+import {H1, Paragraph} from "../components/ui";
 import { fetchOrdersData } from '../store/orders/order-builders/orders.thunks';
 import type { AppDispatch } from '../store';
 import { selectOrders, selectOrdersLoading } from '../store/orders/orders.selectors';
@@ -40,9 +40,9 @@ export const MyOrderPage = () => {
             <H1 size="3xl" className="text-center font-bold tracking-tight text-gray-900 dark:text-white mb-4">
               My Orders
             </H1>
-            <p className="text-xl text-gray-500 dark:text-gray-300">
+            <Paragraph className="text-center text-xl text-gray-500 dark:text-gray-300">
               A list of all your orders
-            </p>
+            </Paragraph>
           </div>
           
           {loading ? (
@@ -51,9 +51,9 @@ export const MyOrderPage = () => {
             </div>
           ) : orders.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-gray-500 dark:text-gray-400 text-lg">
+              <Paragraph className="text-center text-gray-500 dark:text-gray-400 text-lg">
                 You don't have any orders yet.
-              </p>
+              </Paragraph>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

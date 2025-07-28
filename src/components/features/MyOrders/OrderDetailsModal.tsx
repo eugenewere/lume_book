@@ -1,4 +1,4 @@
-import { Modal, ModalBody, ModalHeader } from '../../ui';
+import {Modal, ModalBody, ModalHeader, Paragraph} from '../../ui';
 import { Carousel } from '../../ui';
 import { cn } from '../../../utils/cn';
 import {H2, H4, Image} from "../../ui";
@@ -26,7 +26,7 @@ export const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({
         <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl bg-gray-100 dark:bg-gray-800">
           <Carousel autoSlide={false} className="h-full">
             {order.images.map((image, index) => (
-              <div 
+              <div
                 key={index} 
                 className={cn(
                   "h-full w-full flex-shrink-0 ",
@@ -44,9 +44,9 @@ export const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({
         </div>
         <div className="space-y-3">
           <H4 size="md" className="font-semibold text-gray-900 dark:text-white">Story Details</H4>
-          <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+          <Paragraph className="text-gray-600 dark:text-gray-300 leading-relaxed">
             {order.description}
-          </p>
+          </Paragraph>
         </div>
       </ModalBody>
     </Modal>
