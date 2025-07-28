@@ -40,6 +40,7 @@ const paddingClasses: Record<Size | "none", string> = {
   md: "p-4",
   lg: "p-6",
   xl: "p-8",
+  '2xl': "p-8",
 };
 
 const shadowClasses = {

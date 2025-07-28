@@ -156,7 +156,7 @@ export const Header = () => {
               {/* Desktop navigation */}
               <nav className="hidden md:block">
                 <ul className="flex items-center space-x-1">
-                  {NAV_LINKS.map((link, index) => (
+                  {NAV_LINKS.filter(link => !(link.authRequired && !isAuthenticated)).map((link, _index) => (
                     <li key={link.href}>
                       <Link
                         to={link.href}

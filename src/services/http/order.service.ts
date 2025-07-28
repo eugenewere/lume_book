@@ -16,10 +16,6 @@ import {
   CreatePreOrderResponse,
 } from "../../types/orders/createPreOrder.type";
 import { GetOrderByIdResponse } from "../../types/orders/getOrderById.type";
-import {
-  UpdateOrderPricingTierRequest,
-  UpdateOrderPricingTierResponse,
-} from "../../types/orders/updateOrderPricingTier.type";
 
 const orderHttpInstance = createManagedAxiosInstance(
   buildGeneralApiInstanceConfig(getBaseURl())
@@ -62,22 +58,6 @@ const updateOrderStoryPages = async (request: UpdateOrderStoryPagesRequest) => {
   return response;
 };
 
-const updateOrderPricingTier = async (
-  request: UpdateOrderPricingTierRequest
-) => {
-  const options: AxiosRequestConfig = {
-    url: `/orders/updatePricingTier`,
-    method: "post",
-    data: request,
-  };
-
-  const response =
-    await orderHttpInstance.managedRequest<UpdateOrderPricingTierResponse>(
-      options
-    );
-  return response;
-};
-
 const completeOrder = async (request: CompleteOrderRequest) => {
   const options: AxiosRequestConfig = {
     url: `/orders/completeOrder`,
@@ -94,7 +74,6 @@ const completeOrder = async (request: CompleteOrderRequest) => {
 export const orderApiService = {
   createPreOrder,
   updateOrderStoryPages,
-  updateOrderPricingTier,
   completeOrder,
   getOrderById,
 };

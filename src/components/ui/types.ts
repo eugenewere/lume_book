@@ -1,5 +1,5 @@
 // Shared types for the design system
-export type Size = "xs" | "sm" | "md" | "lg" | "xl";
+export type Size = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 export type Variant =
   | "primary"
   | "secondary"
