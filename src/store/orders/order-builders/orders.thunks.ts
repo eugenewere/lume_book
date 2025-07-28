@@ -1,7 +1,9 @@
-import {orderApiService} from "../../../services/http/order.service.ts";
-import {createAsyncThunk} from "@reduxjs/toolkit";
+import {ActionReducerMapBuilder} from "@reduxjs/toolkit";
+import {OrdersState} from "../orders.state.ts";
+import {getOrdersThunkBuilder} from "./getOrdersThunkBuilder.ts";
 
-
-export const fetchOrdersData = createAsyncThunk('orders/fetchOrdersData', async () => {
-  return await orderApiService.getUserOrders()
-})
+export const editorThunkActionBuilder = (
+    builder: ActionReducerMapBuilder<OrdersState>
+) => {
+    getOrdersThunkBuilder(builder);
+}

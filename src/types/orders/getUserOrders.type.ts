@@ -1,17 +1,3 @@
-import { ApiResponse } from "../api-base";
+import { Order } from "../../models/order.model";
 
-export interface Order {
-  id: string;
-  title: string;
-  description: string;
-  images: string[];
-  status: 'pending' | 'processing' | 'completed' | 'failed';
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface GetUserOrdersResponseData {
-  orders: Order[];
-}
-
-export type GetUserOrdersResponse = ApiResponse<GetUserOrdersResponseData>;
+export type GetUserOrdersResponse = Order[];
