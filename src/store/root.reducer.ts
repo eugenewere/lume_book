@@ -6,7 +6,6 @@ import flowsReducer from "./flows/flows.reducer";
 import appConfigReducer from "./appConfig/appConfig.reducer";
 import editorReducer from "./editor/editor.reducer";
 import modalsReducer from "./modals/modals.reducer";
-import ordersReducer from "./orders/orders.reducer.ts";
 
 const rootReducer = combineReducers({
   auth: authReducer,
@@ -16,7 +15,6 @@ const rootReducer = combineReducers({
   appConfig: appConfigReducer,
   editor: editorReducer,
   modals: modalsReducer,
-  orders: ordersReducer,
 });
 
 export type RootState = ReturnType<typeof rootReducer>;

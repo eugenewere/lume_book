@@ -1,24 +1,34 @@
 import { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { MetaTags } from "../components/seo/MetaTags.tsx";
 import { MyOrdersCard } from '../components/ui/molecules/ImageCard';
 import { OrderDetailsModal } from '../components/features/MyOrders/OrderDetailsModal';
 import {H1, Paragraph} from "../components/ui";
-import type { AppDispatch } from '../store';
-import { selectOrders } from '../store/orders/orders.selectors';
 import { Order } from '../types/orders/order.type';
-import {fetchOrdersData} from "../store/orders/order-builders/getOrdersThunkBuilder.ts";
+import {orderApiService} from "../services/http/order.service.ts";
+import {useSelector} from "react-redux";
+import {globalSelectors} from "../store/global/global.selectors.ts";
 
 export const MyOrderPage = () => {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
-  const dispatch = useDispatch<AppDispatch>();
-  const orders = useSelector(selectOrders);
+  const [orders, setOrders] = useState<Order[]>([])
+
+  const loading = useSelector(globalSelectors.isLoading);
+
+
 
   useEffect(() => {
-    dispatch(fetchOrdersData());
-  }, [dispatch]);
+    async function fetchOrders() {
+      try {
+        const res =  await orderApiService.getUserOrders()
+        setOrders(res.data)
+      } catch {
+        setOrders([]);
+      }
+    }
+
+    fetchOrders()
+  }, [])
 
   const handleCardClick = (order: Order) => {
     setSelectedOrder(order);
@@ -44,17 +54,18 @@ export const MyOrderPage = () => {
             </Paragraph>
           </div>
           
-          {
-            orders.length === 0 && (
-              <div className="text-center py-12">
-                <Paragraph className="text-center text-gray-500 dark:text-gray-400 text-lg">
-                  You don't have any orders yet.
-                </Paragraph>
-              </div>
-             )
-          }
-
-           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {loading ? (
+            <div className="flex justify-center items-center h-64">
+              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
+            </div>
+          ) : orders.length === 0 ? (
+            <div className="text-center py-12">
+              <Paragraph className="text-center text-gray-500 dark:text-gray-400 text-lg">
+                You don't have any orders yet.
+              </Paragraph>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {orders.map((order) => (
                 <MyOrdersCard
                   key={order.id}
@@ -63,6 +74,7 @@ export const MyOrderPage = () => {
                 />
               ))}
             </div>
+          )}
         </div>
       </section>
 
