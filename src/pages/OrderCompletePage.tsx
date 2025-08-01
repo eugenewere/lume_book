@@ -6,6 +6,7 @@ import { editorSelectors } from "../store/editor/editor.selectors";
 import { appConfigSelectors } from "../store/appConfig/appConfig.selectors";
 import { useAppDispatch } from "../store";
 import { editorActions } from "../store/editor/editor.actions";
+import { cartActions } from "../store/cart/cart.slice";
 import {
   Card,
   CardBody,
@@ -24,6 +25,7 @@ export const OrderCompletePage: React.FC = () => {
 
   const clearOrder = useCallback(() => {
     dispatch(editorActions.clearOrder());
+    dispatch(cartActions.clearCart());
   }, []);
 
   const handleCreateAnotherBook = useCallback(() => {

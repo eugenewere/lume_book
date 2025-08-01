@@ -160,17 +160,13 @@ export const DeliverySelectionPage: React.FC = () => {
           selectedDeliveryMethod === "printed" ? requiresPickup : undefined,
       };
 
-      console.log("checkoutData", checkoutData);
-
       const response = await PaymentService.createCheckoutSession(checkoutData);
 
-      console.log("response", response);
+      if (!response.isSucceeded || !response.data) {
+        throw new Error("Failed to create checkout session");
+      }
 
-      // if (!response.isSucceeded || !response.data) {
-      //   throw new Error("Failed to create checkout session");
-      // }
-
-      // window.location.href = response.data.url;
+      window.location.href = response.data.url;
     } catch (error) {
       console.error("Checkout error:", error);
     } finally {

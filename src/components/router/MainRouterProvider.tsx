@@ -5,6 +5,7 @@ import { HomePage } from "../../pages/HomePage";
 import { NotFoundPage } from "../../pages/NotFoundPage";
 import { LoginPage } from "../../pages/LoginPage";
 import { EditorPreviewPage } from "../../pages/EditorPreviewPage";
+import { DeliverySelectionPage } from "../../pages/DeliverySelectionPage";
 import { OrderCompletePage } from "../../pages/OrderCompletePage";
 import { PrivacyPolicyPage } from "../../pages/PrivacyPolicyPage";
 import { TermsOfServicePage } from "../../pages/TermsOfServicePage";
@@ -76,6 +77,12 @@ const AppRoutes = () => {
 
         {/* About Us page */}
         <Route path={ROUTES.ABOUT} element={<AboutUsPage />} />
+
+        {/* Delivery Selection page */}
+        <Route
+          path={ROUTES.DELIVERY_SELECTION}
+          element={<DeliverySelectionPage />}
+        />
 
         {/* Order complete page */}
         <Route path={ROUTES.ORDER_COMPLETE} element={<OrderCompletePage />} />
