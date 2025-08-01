@@ -20,6 +20,7 @@ const sizeClasses: Record<Size, string> = {
   md: "h-6",
   lg: "h-8",
   xl: "h-12",
+  "2xl": "h-16",
 };
 
 const aspectRatioClasses = {
