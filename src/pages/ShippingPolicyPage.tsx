@@ -5,7 +5,7 @@ import { appConfigSelectors } from "../store/appConfig/appConfig.selectors";
 import { MetaTags } from "../components/seo/MetaTags";
 
 export const ShippingPolicyPage = () => {
-  const { t, i18n } = useTranslation("shippingPolicy");
+  const { t, i18n } = useTranslation("shipping-policy");
   const supportContact = useSelector(appConfigSelectors.selectSupportContact);
 
   // Get last updated date in ISO format for structured data
