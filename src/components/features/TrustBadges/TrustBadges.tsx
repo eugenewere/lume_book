@@ -4,9 +4,6 @@ import {
   LockClosed,
   ShieldCheck,
   CreditCard,
-  Truck,
-  CheckCircleIcon,
-  ExternalLink,
 } from "../../ui/icons";
 import { Card, CardBody, H2, H3, Paragraph } from "../../ui";
 
