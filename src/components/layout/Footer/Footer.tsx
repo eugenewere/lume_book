@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Button, Input } from "../../ui";
 import { useState } from "react";
+import {cn} from "../../../utils/cn.ts";
 
 const footerLinks = {
   legal: [
@@ -24,26 +25,27 @@ const footerLinks = {
       label: "Facebook",
       href: "https://www.facebook.com/profile.php?id=61576015991916",
       icon: Facebook,
+      available: true,
     },
-    { label: "Instagram", href: "https://instagram.com", icon: Instagram },
-    { label: "Twitter", href: "https://twitter.com", icon: Twitter },
-    { label: "YouTube", href: "https://youtube.com", icon: Youtube },
+    { label: "Instagram", href: "https://instagram.com", icon: Instagram, available: false },
+    { label: "Twitter", href: "https://twitter.com", icon: Twitter, available: false  },
+    { label: "YouTube", href: "https://youtube.com", icon: Youtube, available: false  },
   ],
 };
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const [email, setEmail] = useState("");
+  // const [email, setEmail] = useState("");
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    // TODO: Implement newsletter subscription
-    console.log("Subscribe:", email);
-  };
+  // const handleSubscribe = (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   // TODO: Implement newsletter subscription
+  //   console.log("Subscribe:", email);
+  // };
 
   return (
     <>
-      <footer className="relative bg-black text-white">
+      <footer id="main-footer" className="relative bg-black text-white">
         {/* Gradient overlay at the top of the footer for a smooth transition */}
         <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent to-black opacity-80"></div>
 
@@ -69,41 +71,41 @@ export const Footer = () => {
               </div>
 
               {/* Stay Connected */}
-              <div className="mt-8 max-w-md mx-auto">
-                <h3 className="text-lg font-bold text-center">
-                  Stay Connected
-                </h3>
-                <p className="mt-2 text-center">
-                  Subscribe to our mailing list for new book releases, special
-                  offers, and more!
-                </p>
-                <form onSubmit={handleSubscribe} className="mt-4">
-                  <div className="flex items-center">
-                    <Input
-                      type="email"
-                      placeholder="Enter your email address"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      variant="outline"
-                      className="flex-1 rounded-r-none border-gray-600 bg-transparent text-white placeholder:text-gray-400 focus:border-primary-500 focus:ring-primary-500"
-                      rightAddon={
-                        <Button
-                          type="submit"
-                          variant="solid"
-                          colorScheme="primary"
-                          size="md"
-                          rightIcon={<ArrowRight size={16} />}
-                          className="rounded-l-none"
-                          aria-label="Subscribe to newsletter"
-                        >
-                          Subscribe
-                        </Button>
-                      }
-                    />
-                  </div>
-                </form>
-              </div>
+              {/*<div className="mt-8 max-w-md mx-auto">*/}
+              {/*  <h3 className="text-lg font-bold text-center">*/}
+              {/*    Stay Connected*/}
+              {/*  </h3>*/}
+              {/*  <p className="mt-2 text-center">*/}
+              {/*    Subscribe to our mailing list for new book releases, special*/}
+              {/*    offers, and more!*/}
+              {/*  </p>*/}
+              {/*  <form onSubmit={handleSubscribe} className="mt-4">*/}
+              {/*    <div className="flex items-center">*/}
+              {/*      <Input*/}
+              {/*        type="email"*/}
+              {/*        placeholder="Enter your email address"*/}
+              {/*        value={email}*/}
+              {/*        onChange={(e) => setEmail(e.target.value)}*/}
+              {/*        required*/}
+              {/*        variant="outline"*/}
+              {/*        className="flex-1 rounded-r-none border-gray-600 bg-transparent text-white placeholder:text-gray-400 focus:border-primary-500 focus:ring-primary-500"*/}
+              {/*        rightAddon={*/}
+              {/*          <Button*/}
+              {/*            type="submit"*/}
+              {/*            variant="solid"*/}
+              {/*            colorScheme="primary"*/}
+              {/*            size="md"*/}
+              {/*            rightIcon={<ArrowRight size={16} />}*/}
+              {/*            className="rounded-l-none"*/}
+              {/*            aria-label="Subscribe to newsletter"*/}
+              {/*          >*/}
+              {/*            Subscribe*/}
+              {/*          </Button>*/}
+              {/*        }*/}
+              {/*      />*/}
+              {/*    </div>*/}
+              {/*  </form>*/}
+              {/*</div>*/}
             </div>
 
             {/* Right side - Legal links */}
@@ -130,10 +132,10 @@ export const Footer = () => {
             {footerLinks.social.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
-                target="_blank"
+                href={!link.available ? '#main-footer' : link.href}
+                target={!link.available ? "_self" : "_blank"}
                 rel="noopener noreferrer"
-                className="text-white hover:text-teal-400"
+                className={cn(link.available ? "text-white hover:text-teal-400" : "text-gray-400")}
                 aria-label={link.label}
               >
                 {/* Render the Lucide icon component */}
