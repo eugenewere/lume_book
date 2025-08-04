@@ -50,7 +50,7 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
           <Image
             src={bookCatalogue.image?.default}
             alt={bookCatalogue.title}
-            className="w-full h-60 transition-transform duration-300 group-hover:scale-105"
+            className="w-full h-60 md:h-60 lg:h-60 transition-transform duration-300 group-hover:scale-105"
             fallback="/placeholder-book.jpg"
             aspectRatio="4:3"
           />
