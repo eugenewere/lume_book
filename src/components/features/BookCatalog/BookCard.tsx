@@ -37,7 +37,7 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
   if (showSkeleton) return <BookCardSkeleton />;
 
   return (
-    <div className="group px-1 sm:px-4">
+    <div className="group">
       <Card
         variant="elevated"
         isPressable={!bookCatalogue.comingSoon}
