@@ -75,7 +75,7 @@ export const CategoryBooksPage: React.FC = () => {
 
         {/* Books Grid */}
         {filteredBooks.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             {filteredBooks.map((book) => (
               <BookCard
                 key={book.id}
@@ -87,7 +87,7 @@ export const CategoryBooksPage: React.FC = () => {
         ) : (
           <div className="flex flex-col items-center justify-center min-h-[50vh] text-center">
             <div className="max-w-md">
-              <H2 className="text-2xl font-bold mb-4">No Books Found</H2>
+              <H2 className="text-2xl font-bold mb-4 text-center">No Books Found</H2>
               <Text className="text-slate-400 mb-6">
                 We couldn't find any books in the "
                 {formatCategoryName(category)}" category. Check back soon as
