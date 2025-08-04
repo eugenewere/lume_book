@@ -40,10 +40,13 @@ export const isFullStoryGenerationComplete = (
   totalPageCount: number
 ): boolean => {
   const pages = Object.values(generatedPagesMap);
+  // Filter out cover page (pageNumber: 0) for completion check
+  const contentPages = pages.filter((page) => page.pageNumber !== 0);
+  const expectedContentPageCount = totalPageCount - 1; // Exclude cover page from total
 
-  if (pages.length < totalPageCount) return false;
+  if (contentPages.length < expectedContentPageCount) return false;
 
-  if (pages.some(isPageProcessing)) return false;
+  if (contentPages.some(isPageProcessing)) return false;
 
   return true;
 };

@@ -31,6 +31,7 @@ const sizeClasses: Record<Size, string> = {
   md: "h-10 px-4 text-base",
   lg: "h-12 px-6 text-lg",
   xl: "h-14 px-8 text-xl",
+  "2xl": "h-16 px-10 text-2xl",
 };
 
 const iconSpacingClasses: Record<Size, string> = {
@@ -39,6 +40,7 @@ const iconSpacingClasses: Record<Size, string> = {
   md: "gap-2",
   lg: "gap-2.5",
   xl: "gap-3",
+  "2xl": "gap-4",
 };
 
 const getVariantClasses = (

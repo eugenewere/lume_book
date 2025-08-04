@@ -49,18 +49,7 @@ export const FAQPage = () => {
       </Helmet>
 
       <div className="bg-white dark:bg-gray-900">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 mt-16">
-          <div className="text-center mb-12">
-            <h1 className="text-5xl font-bold tracking-tight text-gray-900 dark:text-white">
-              {t("pageTitle")}
-            </h1>
-            <p className="mt-4 text-xl text-gray-500 dark:text-gray-300">
-              {t("pageSubtitle")}
-            </p>
-          </div>
-
           <HomeFAQ />
-        </div>
       </div>
     </>
   );

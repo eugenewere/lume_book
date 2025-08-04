@@ -26,6 +26,7 @@ const sizeClasses: Record<Size, string> = {
   md: "h-10 pl-4 pr-10 text-base",
   lg: "h-12 pl-5 pr-12 text-lg",
   xl: "h-14 pl-6 pr-14 text-xl",
+  "2xl": "h-16 pl-8 pr-16 text-2xl",
 };
 
 const variantClasses = {

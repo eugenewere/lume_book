@@ -18,6 +18,7 @@ const sizeClasses: Record<Size, string> = {
   md: "text-base",
   lg: "text-lg",
   xl: "text-xl",
+  "2xl": "text-2xl",
 };
 
 const variantClasses: Record<TextProps["variant"] & string, string> = {

@@ -18,6 +18,7 @@ const sizeClasses: Record<Size, string> = {
   md: "h-6 w-6",
   lg: "h-8 w-8",
   xl: "h-12 w-12",
+  "2xl": "h-16 w-16",
 };
 
 const colorClasses = {

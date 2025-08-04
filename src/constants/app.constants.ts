@@ -18,6 +18,7 @@ export const ROUTES = {
   EDITOR: "/editor",
   EDITOR_PREVIEW: "/editor/preview",
   EDITOR_EDIT: "/editor",
+  DELIVERY_SELECTION: "/delivery-selection",
   ORDER_COMPLETE: "/order-complete",
   TERMS_OF_SERVICE: "/terms-of-service",
   FAQ: "/faq",

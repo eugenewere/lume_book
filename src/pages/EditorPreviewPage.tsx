@@ -18,6 +18,7 @@ import { useSocketImage } from "../hooks/useSocketImage";
 import { useAppDispatch } from "../store";
 import { generatePartialStoryThunk } from "../store/editor/editor.thunks";
 import { editorActions } from "../store/editor/editor.actions";
+import { useBookPurchase } from "../hooks/useBookPurchase";
 import { ROUTES } from "../constants/app.constants";
 
 export const EditorPreviewPage: React.FC = () => {
@@ -33,6 +34,7 @@ export const EditorPreviewPage: React.FC = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { orderId } = useParams<{ orderId: string }>();
+  const { handlePurchase } = useBookPurchase();
 
   const [isRecoveringOrder, setIsRecoveringOrder] = useState(false);
   const [orderRecoveryError, setOrderRecoveryError] = useState<string | null>(
@@ -60,10 +62,10 @@ export const EditorPreviewPage: React.FC = () => {
     );
   }, [order, hasGeneratedPages]);
 
-  const handleUnlock = useCallback(() => {
+  const handleUnlock = useCallback(async () => {
     if (!order?._id) return;
-    navigate(`${ROUTES.DELIVERY_SELECTION}?orderId=${order._id}`);
-  }, [order, navigate]);
+    await handlePurchase();
+  }, [order, handlePurchase]);
 
   // Show loading state while recovering order
   if (isRecoveringOrder) {

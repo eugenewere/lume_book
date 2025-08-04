@@ -4,9 +4,6 @@ import {
   LockClosed,
   ShieldCheck,
   CreditCard,
-  Truck,
-  CheckCircleIcon,
-  ExternalLink,
 } from "../../ui/icons";
 import { Card, CardBody, H2, H3, Paragraph } from "../../ui";
 
@@ -204,7 +201,7 @@ export const TrustBadges: FC = () => {
           </div>
 
           {/* Enhanced trust indicators */}
-          <div className="mt-16 text-center">
+          <div className="mt-16 text-center hidden lg:block">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-8 text-sm text-gray-400">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
@@ -217,10 +214,6 @@ export const TrustBadges: FC = () => {
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-purple-400 animate-pulse delay-700"></div>
                 <span>Stripe Certified</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-orange-400 animate-pulse delay-1000"></div>
-                <span>99.9% Uptime</span>
               </div>
             </div>
           </div>
