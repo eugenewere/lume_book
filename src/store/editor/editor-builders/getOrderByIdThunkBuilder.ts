@@ -58,11 +58,17 @@ export const getOrderByIdThunkBuilder = (
         );
       }
 
+      // Filter out cover page (pageNumber: 0) for progress calculation
+      const contentPages = pages.filter((page) => page.pageNumber !== 0);
+      const contentPagesInMap = Object.values(generatedPagesMap).filter(
+        (page) => page.pageNumber !== 0
+      );
+
       state.generationProgress = {
         type: isPreviewMode ? "partial" : "full",
         status: isComplete ? "completed" : "generating",
-        completedPages: Object.keys(generatedPagesMap).length,
-        totalPages: totalPageCount,
+        completedPages: contentPagesInMap.length, // Only count content pages
+        totalPages: contentPages.length, // Only count content pages (should be 10)
       };
     }
   );
