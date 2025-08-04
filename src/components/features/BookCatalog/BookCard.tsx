@@ -37,7 +37,7 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
   if (showSkeleton) return <BookCardSkeleton />;
 
   return (
-    <div className="group px-1 sm:px-4">
+    <div className="group">
       <Card
         variant="elevated"
         isPressable={!bookCatalogue.comingSoon}
@@ -71,7 +71,7 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
           {!bookCatalogue.isBestseller && !bookCatalogue.comingSoon && (
             <div className="absolute top-2 right-2">
               <Badge variant="solid" colorScheme="danger" size="sm">
-                magic
+                Magic
               </Badge>
             </div>
           )}
@@ -86,7 +86,7 @@ export const BookCard: FC<BookCardProps> = ({ bookCatalogue, category }) => {
             {bookCatalogue.title}
           </H3>
           <div className="flex">
-            <span className="text-amber-400 font-semibold text-[10px] uppercase">
+            <span className="text-amber-400 font-semibold text-[10px] uppercase truncate">
               TEACHES {category.toUpperCase()}
             </span>
           </div>
