@@ -218,10 +218,6 @@ export const TrustBadges: FC = () => {
                 <div className="w-2 h-2 rounded-full bg-purple-400 animate-pulse delay-700"></div>
                 <span>Stripe Certified</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-orange-400 animate-pulse delay-1000"></div>
-                <span>99.9% Uptime</span>
-              </div>
             </div>
           </div>
         </div>
